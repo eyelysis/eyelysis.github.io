@@ -1,0 +1,640 @@
+/* ==========================================================================
+   EYELYSIS Tool 01 — ROAS & Ad Profit Calculator
+   Scoped Stylesheet | Logical RTL/LTR | Dark & Light WCAG AA | Print PDF
+   ========================================================================== */
+.roas-app {
+  --roas-success: #34D399;
+  --roas-warn: #FCD34D;
+  --roas-danger: #FCA5A5;
+  --roas-warn-bg: rgba(251, 191, 36, 0.11);
+  --roas-success-bg: rgba(52, 211, 153, 0.10);
+  --roas-danger-bg: rgba(248, 113, 113, 0.11);
+  --roas-neutral-bg: rgba(212, 170, 101, 0.12);
+  --roas-bar-track: rgba(197, 193, 184, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+[data-theme="light"] .roas-app {
+  --roas-success: #065F46;
+  --roas-warn: #78350F;
+  --roas-danger: #991B1B;
+  --roas-warn-bg: rgba(146, 64, 14, 0.10);
+  --roas-success-bg: rgba(6, 95, 70, 0.09);
+  --roas-danger-bg: rgba(153, 27, 27, 0.09);
+  --roas-neutral-bg: rgba(130, 91, 29, 0.10);
+  --roas-bar-track: rgba(56, 61, 70, 0.10);
+}
+
+.roas-print-header {
+  display: none;
+}
+
+/* Toolbar & Presets */
+.roas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-end: 16px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.roas-presets-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.roas-presets-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-inline-end: 4px;
+}
+
+.roas-preset-btn,
+.roas-util-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.roas-preset-btn:hover,
+.roas-util-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.roas-preset-btn.is-active {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  border-color: var(--accent-primary);
+}
+
+.roas-util-btn-muted {
+  color: var(--text-secondary);
+}
+
+.roas-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Alerts */
+.roas-alert-box {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-inline-start: 4px solid var(--danger);
+  background: var(--roas-danger-bg);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.roas-alert-box.is-warning {
+  border-inline-start-color: var(--roas-warn);
+  background: var(--roas-warn-bg);
+}
+
+/* Main Grid */
+.roas-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .roas-workspace-grid {
+    grid-template-columns: minmax(320px, 410px) minmax(0, 1fr);
+  }
+}
+
+.roas-inputs-panel,
+.roas-results-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Cards */
+.roas-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  min-width: 0;
+}
+
+.roas-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 16px;
+  color: var(--accent-primary);
+}
+
+.roas-card-head h2 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Inputs */
+.roas-field-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 480px) {
+  .roas-field-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .roas-field-full {
+    grid-column: 1 / -1;
+  }
+}
+
+.roas-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.roas-field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.roas-hint {
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.roas-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input, var(--border-strong));
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.roas-input:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+  border-color: var(--accent-primary);
+}
+
+/* KPI Dashboard */
+.roas-kpi-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.roas-kpi-header h2 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.roas-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--roas-success-bg);
+  color: var(--roas-success);
+  border: 1px solid currentColor;
+}
+
+.roas-status-badge.is-warning {
+  background: var(--roas-warn-bg);
+  color: var(--roas-warn);
+}
+
+.roas-status-badge.is-loss {
+  background: var(--roas-danger-bg);
+  color: var(--roas-danger);
+}
+
+.roas-status-badge.is-neutral {
+  background: var(--roas-neutral-bg);
+  color: var(--accent-primary);
+}
+
+.roas-kpi-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 520px) {
+  .roas-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .roas-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.roas-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.roas-kpi-featured {
+  border-color: var(--border-strong);
+  background: var(--bg-card);
+}
+
+.roas-kpi-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.roas-kpi-value {
+  font-size: 1.52rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.roas-kpi-featured .roas-kpi-value {
+  color: var(--accent-primary);
+}
+
+.roas-kpi-profit.is-positive .roas-kpi-value {
+  color: var(--roas-success);
+}
+
+.roas-kpi-profit.is-negative .roas-kpi-value {
+  color: var(--roas-danger);
+}
+
+.roas-kpi-sub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unit Strip */
+.roas-unit-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.roas-unit-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.roas-unit-label {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.roas-unit-val {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+
+/* Waterfall Chart */
+.roas-chart-head {
+  margin-block-end: 14px;
+}
+
+.roas-chart-head h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+
+.roas-chart-head p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.roas-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.roas-waterfall-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roas-wf-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.roas-wf-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.84rem;
+}
+
+.roas-wf-name {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.roas-wf-num {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.roas-wf-empty {
+  margin: 0;
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.roas-wf-svg {
+  display: block;
+  width: 100%;
+  height: 12px;
+}
+
+/* Sensitivity Table */
+.roas-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+  font-size: 0.9rem;
+}
+
+.roas-table th,
+.roas-table td {
+  padding: 11px 12px;
+  text-align: start;
+  border-block-end: 1px solid var(--border-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.roas-table th {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+}
+
+.roas-table tbody tr.is-baseline {
+  background: var(--roas-neutral-bg);
+  font-weight: 700;
+}
+
+.roas-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.roas-pill-profit {
+  background: var(--roas-success-bg);
+  color: var(--roas-success);
+}
+
+.roas-pill-be {
+  background: var(--roas-warn-bg);
+  color: var(--roas-warn);
+}
+
+.roas-pill-loss {
+  background: var(--roas-danger-bg);
+  color: var(--roas-danger);
+}
+
+/* Export Action Bar (AdSense-safe breathing room) */
+.roas-export-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block-start: 16px;
+  margin-block-end: 8px;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.roas-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.roas-btn-primary,
+.roas-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.roas-btn-primary {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  border: 1px solid var(--accent-primary);
+}
+
+.roas-btn-primary:hover {
+  opacity: 0.92;
+}
+
+.roas-btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.roas-btn-secondary:hover {
+  background: var(--bg-card-hover);
+}
+
+.roas-btn-primary:focus-visible,
+.roas-btn-secondary:focus-visible,
+.roas-preset-btn:focus-visible,
+.roas-util-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.roas-btn-primary:disabled,
+.roas-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.roas-empty-row {
+  text-align: center;
+  color: var(--text-secondary);
+  padding-block: 16px;
+}
+
+.roas-feedback {
+  min-height: 1.4em;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--roas-success);
+  margin: 0;
+}
+
+/* Clean 1-Page Executive Print / PDF Mode */
+@media print {
+  .roas-app {
+    --roas-success: #065F46;
+    --roas-warn: #78350F;
+    --roas-danger: #991B1B;
+    --roas-warn-bg: rgba(146, 64, 14, 0.10);
+    --roas-success-bg: rgba(6, 95, 70, 0.10);
+    --roas-danger-bg: rgba(153, 27, 27, 0.10);
+    --roas-neutral-bg: rgba(0, 0, 0, 0.05);
+    --roas-bar-track: rgba(0, 0, 0, 0.10);
+    gap: 10px !important;
+  }
+
+  .roas-print-header {
+    display: block;
+    padding-block-end: 8px;
+    margin-block-end: 6px;
+    border-block-end: 2px solid var(--text-primary);
+  }
+
+  .roas-print-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0 0 2px;
+  }
+
+  .roas-print-meta {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin: 0 0 4px;
+  }
+
+  .roas-print-inputs {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .roas-toolbar,
+  .roas-inputs-panel,
+  .roas-export-bar {
+    display: none !important;
+  }
+
+  .roas-workspace-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .roas-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .roas-card,
+  .roas-kpi-card,
+  .roas-unit-strip {
+    padding: 10px 12px !important;
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .roas-kpi-value {
+    font-size: 1.2rem !important;
+  }
+
+  .roas-table {
+    min-width: 0 !important;
+    font-size: 0.82rem !important;
+  }
+
+  .roas-table th,
+  .roas-table td {
+    padding: 6px 8px !important;
+  }
+}

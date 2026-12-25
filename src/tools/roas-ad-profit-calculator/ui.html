@@ -1,0 +1,235 @@
+<div class="roas-app" id="roas-app">
+  <!-- Print-only executive header & compact inputs summary -->
+  <div class="roas-print-header">
+    <p class="roas-print-title">{{i18n.printReportTitle}}</p>
+    <p class="roas-print-meta" id="roas-print-meta">{{i18n.printGeneratedLabel}}</p>
+    <p class="roas-print-inputs" id="roas-print-inputs"></p>
+  </div>
+
+  <!-- Top Presets & Utility Bar -->
+  <div class="roas-toolbar">
+    <div class="roas-presets-group" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="roas-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="roas-preset-btn is-active" data-roas-preset="dtc" aria-pressed="true">{{i18n.presetDtc}}</button>
+      <button type="button" class="roas-preset-btn" data-roas-preset="saas" aria-pressed="false">{{i18n.presetSaas}}</button>
+      <button type="button" class="roas-preset-btn" data-roas-preset="cod" aria-pressed="false">{{i18n.presetCod}}</button>
+    </div>
+    <div class="roas-toolbar-actions">
+      <button type="button" class="roas-util-btn" id="roas-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="roas-util-btn roas-util-btn-muted" id="roas-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Inline Validation & Margin Alerts -->
+  <div class="roas-alert-box" id="roas-alert-box" role="alert" hidden></div>
+
+  <!-- Main Workspace: Inputs + Live Executive KPIs -->
+  <div class="roas-workspace-grid">
+    <!-- Start Column: Structured Inputs -->
+    <form class="roas-inputs-panel" id="roas-form" novalidate>
+      <div class="roas-card">
+        <div class="roas-card-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+          <h2>{{i18n.sectionCampaign}}</h2>
+        </div>
+
+        <div class="roas-field-grid">
+          <div class="roas-field">
+            <label for="roas-currency">{{i18n.lblCurrency}}</label>
+            <select id="roas-currency" name="currency" class="roas-input">
+              <option value="USD">{{i18n.currUSD}}</option>
+              <option value="SAR">{{i18n.currSAR}}</option>
+              <option value="AED">{{i18n.currAED}}</option>
+              <option value="JOD">{{i18n.currJOD}}</option>
+              <option value="EGP">{{i18n.currEGP}}</option>
+              <option value="EUR">{{i18n.currEUR}}</option>
+              <option value="GBP">{{i18n.currGBP}}</option>
+            </select>
+          </div>
+
+          <div class="roas-field">
+            <label for="roas-ad-spend">{{i18n.lblAdSpend}}</label>
+            <input id="roas-ad-spend" name="adSpend" type="number" inputmode="decimal" min="0" step="any" value="4500" class="roas-input" dir="ltr">
+          </div>
+
+          <div class="roas-field">
+            <label for="roas-revenue">{{i18n.lblRevenue}}</label>
+            <input id="roas-revenue" name="revenue" type="number" inputmode="decimal" min="0" step="any" value="18900" class="roas-input" dir="ltr">
+          </div>
+
+          <div class="roas-field">
+            <label for="roas-orders">{{i18n.lblOrders}} <span class="roas-hint">({{i18n.hintOptional}})</span></label>
+            <input id="roas-orders" name="orders" type="number" inputmode="decimal" min="0" step="1" value="210" class="roas-input" dir="ltr">
+          </div>
+
+          <div class="roas-field roas-field-full">
+            <label for="roas-overhead">{{i18n.lblOverhead}} <span class="roas-hint">({{i18n.hintOptional}})</span></label>
+            <input id="roas-overhead" name="overhead" type="number" inputmode="decimal" min="0" step="any" value="600" class="roas-input" dir="ltr">
+          </div>
+        </div>
+      </div>
+
+      <div class="roas-card">
+        <div class="roas-card-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.7 0-3 1-3 2.2 0 1.4 1.3 1.9 3 2.3 1.7.4 3 1 3 2.3 0 1.3-1.3 2.2-3 2.2-1.2 0-2.3-.5-2.8-1.5"/><line x1="12" y1="6.5" x2="12" y2="17.5"/></svg>
+          <h2>{{i18n.sectionUnitEcon}}</h2>
+        </div>
+
+        <div class="roas-field-grid">
+          <div class="roas-field">
+            <label for="roas-cogs">{{i18n.lblCogs}}</label>
+            <input id="roas-cogs" name="cogsPct" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="32" class="roas-input" dir="ltr">
+          </div>
+
+          <div class="roas-field">
+            <label for="roas-payment-fee">{{i18n.lblPaymentFee}}</label>
+            <input id="roas-payment-fee" name="paymentFeePct" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="2.9" class="roas-input" dir="ltr">
+          </div>
+
+          <div class="roas-field">
+            <label for="roas-shipping">{{i18n.lblShipping}}</label>
+            <input id="roas-shipping" name="shippingPerOrder" type="number" inputmode="decimal" min="0" step="0.1" value="6.5" class="roas-input" dir="ltr">
+          </div>
+
+          <div class="roas-field">
+            <label for="roas-return-rate">{{i18n.lblReturnRate}}</label>
+            <input id="roas-return-rate" name="returnRatePct" type="number" inputmode="decimal" min="0" max="99" step="0.1" value="8" class="roas-input" dir="ltr">
+          </div>
+
+          <div class="roas-field roas-field-full">
+            <label for="roas-target-margin">{{i18n.lblTargetMargin}}</label>
+            <input id="roas-target-margin" name="targetMarginPct" type="number" inputmode="decimal" min="0" max="90" step="0.5" value="20" class="roas-input" dir="ltr">
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- End Column: Live Results Dashboard -->
+    <div class="roas-results-panel" aria-live="polite">
+      <div class="roas-kpi-header">
+        <h2>{{i18n.kpiSectionTitle}}</h2>
+        <span class="roas-status-badge" id="roas-status-badge">{{i18n.statusProfitable}}</span>
+      </div>
+
+      <!-- 6 Primary KPI Cards -->
+      <div class="roas-kpi-grid">
+        <div class="roas-kpi-card roas-kpi-featured">
+          <span class="roas-kpi-label">{{i18n.kpiGrossRoas}}</span>
+          <strong class="roas-kpi-value" id="roas-out-gross-roas" dir="ltr">4.20x</strong>
+          <span class="roas-kpi-sub" id="roas-out-net-roas-sub">{{i18n.kpiNetRoasSub}}: 3.86x</span>
+        </div>
+
+        <div class="roas-kpi-card">
+          <span class="roas-kpi-label">{{i18n.kpiBreakEvenRoas}}</span>
+          <strong class="roas-kpi-value" id="roas-out-be-roas" dir="ltr">1.90x</strong>
+          <span class="roas-kpi-sub" id="roas-out-be-full-sub">{{i18n.kpiFullBreakEvenSub}}: 2.15x</span>
+        </div>
+
+        <div class="roas-kpi-card roas-kpi-profit">
+          <span class="roas-kpi-label">{{i18n.kpiNetProfit}}</span>
+          <strong class="roas-kpi-value" id="roas-out-net-profit" dir="ltr">$4,854.59</strong>
+          <span class="roas-kpi-sub" id="roas-out-net-margin-sub">{{i18n.kpiNetMarginSub}}: 25.7%</span>
+        </div>
+
+        <div class="roas-kpi-card">
+          <span class="roas-kpi-label">{{i18n.kpiPoas}}</span>
+          <strong class="roas-kpi-value" id="roas-out-poas" dir="ltr">2.21x</strong>
+          <span class="roas-kpi-sub">{{i18n.kpiPoasSub}}</span>
+        </div>
+
+        <div class="roas-kpi-card">
+          <span class="roas-kpi-label">{{i18n.kpiTargetRoas}}</span>
+          <strong class="roas-kpi-value" id="roas-out-target-roas" dir="ltr">3.47x</strong>
+          <span class="roas-kpi-sub" id="roas-out-target-sub">{{i18n.kpiTargetSubInit}}</span>
+        </div>
+
+        <div class="roas-kpi-card">
+          <span class="roas-kpi-label">{{i18n.kpiAcos}}</span>
+          <strong class="roas-kpi-value" id="roas-out-acos" dir="ltr">23.8%</strong>
+          <span class="roas-kpi-sub">{{i18n.kpiAcosSub}}</span>
+        </div>
+      </div>
+
+      <!-- Unit Economics Strip -->
+      <div class="roas-unit-strip">
+        <div class="roas-unit-item">
+          <span class="roas-unit-label">{{i18n.unitAov}}</span>
+          <strong class="roas-unit-val" id="roas-out-aov" dir="ltr">$90.00</strong>
+        </div>
+        <div class="roas-unit-item">
+          <span class="roas-unit-label">{{i18n.unitCpa}}</span>
+          <strong class="roas-unit-val" id="roas-out-cpa" dir="ltr">$21.43</strong>
+        </div>
+        <div class="roas-unit-item">
+          <span class="roas-unit-label">{{i18n.unitMaxCpa}}</span>
+          <strong class="roas-unit-val" id="roas-out-max-cpa" dir="ltr">$47.40</strong>
+        </div>
+        <div class="roas-unit-item">
+          <span class="roas-unit-label">{{i18n.unitNetOrder}}</span>
+          <strong class="roas-unit-val" id="roas-out-net-order" dir="ltr">$23.12</strong>
+        </div>
+        <div class="roas-unit-item">
+          <span class="roas-unit-label">{{i18n.unitContribMargin}}</span>
+          <strong class="roas-unit-val" id="roas-out-cm-pct" dir="ltr">52.7%</strong>
+        </div>
+      </div>
+
+      <!-- Revenue-to-Profit Visual Breakdown (Inline SVG) -->
+      <div class="roas-card roas-chart-card">
+        <div class="roas-chart-head">
+          <h3>{{i18n.waterfallTitle}}</h3>
+          <p>{{i18n.waterfallSub}}</p>
+        </div>
+        <div class="roas-svg-wrap" id="roas-waterfall-chart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- What-If ROAS Sensitivity Table -->
+  <div class="roas-card roas-matrix-card">
+    <div class="roas-chart-head">
+      <h3>{{i18n.matrixTitle}}</h3>
+      <p>{{i18n.matrixSub}}</p>
+    </div>
+    <div class="table-scroll">
+      <table class="roas-table">
+        <thead>
+          <tr>
+            <th scope="col">{{i18n.colScenario}}</th>
+            <th scope="col">{{i18n.colRoas}}</th>
+            <th scope="col">{{i18n.colRevenue}}</th>
+            <th scope="col">{{i18n.colNetProfit}}</th>
+            <th scope="col">{{i18n.colNetMargin}}</th>
+            <th scope="col">{{i18n.colVerdict}}</th>
+          </tr>
+        </thead>
+        <tbody id="roas-sensitivity-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Action & Export Bar (Separated clearly from ads below) -->
+  <div class="roas-export-bar">
+    <div class="roas-export-actions">
+      <button type="button" class="roas-btn-primary" id="roas-copy-summary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>{{i18n.btnCopySummary}}</span>
+      </button>
+      <button type="button" class="roas-btn-secondary" id="roas-export-csv">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>{{i18n.btnExportCsv}}</span>
+      </button>
+      <button type="button" class="roas-btn-secondary" id="roas-print-pdf">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>{{i18n.btnPrintPdf}}</span>
+      </button>
+    </div>
+    <p class="roas-feedback" id="roas-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>

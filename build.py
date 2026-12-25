@@ -24,6 +24,37 @@ HUB_ICONS = {
 }
 
 
+UK_FLAG_SVG = (
+    '<svg class="flag-svg" viewBox="0 0 36 24" aria-hidden="true">'
+    '<rect width="36" height="24" fill="#012169"/>'
+    '<path d="M0 0L36 24M36 0L0 24" stroke="#FFFFFF" stroke-width="4.8"/>'
+    '<path d="M0 0L36 24M36 0L0 24" stroke="#C8102E" stroke-width="2.4"/>'
+    '<path d="M18 0V24M0 12H36" stroke="#FFFFFF" stroke-width="7.2"/>'
+    '<path d="M18 0V24M0 12H36" stroke="#C8102E" stroke-width="4.2"/>'
+    '</svg>'
+)
+
+JORDAN_FLAG_SVG = (
+    '<svg class="flag-svg" viewBox="0 0 36 24" aria-hidden="true">'
+    '<rect width="36" height="8" y="0" fill="#000000"/>'
+    '<rect width="36" height="8" y="8" fill="#FFFFFF"/>'
+    '<rect width="36" height="8" y="16" fill="#007A3D"/>'
+    '<polygon points="0,0 18,12 0,24" fill="#CE1126"/>'
+    '<polygon points="6.2,9.7 6.8,11.1 8.3,11.1 7.2,12.0 7.6,13.5 6.2,12.6 4.8,13.5 5.2,12.0 4.1,11.1 5.6,11.1" fill="#FFFFFF"/>'
+    '</svg>'
+)
+
+
+def render_flag_switcher(lang: str, en_href: str, ar_href: str, aria_group: str) -> str:
+    if lang == "en":
+        en_btn = f'<span class="flag-opt is-active" aria-current="page" title="English" aria-label="English">{UK_FLAG_SVG}</span>'
+        ar_btn = f'<a class="flag-opt" href="{ar_href}" hreflang="ar" title="العربية" aria-label="العربية">{JORDAN_FLAG_SVG}</a>'
+    else:
+        en_btn = f'<a class="flag-opt" href="{en_href}" hreflang="en" title="English" aria-label="English">{UK_FLAG_SVG}</a>'
+        ar_btn = f'<span class="flag-opt is-active" aria-current="page" title="العربية" aria-label="العربية">{JORDAN_FLAG_SVG}</span>'
+    return f'<div class="flag-switcher-pill" role="group" aria-label="{html.escape(aria_group)}">{en_btn}{ar_btn}</div>'
+
+
 def read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
@@ -252,6 +283,7 @@ def build_base_page(
     extra_head: str = "",
     extra_scripts: str = "",
     noindex: bool = False,
+    body_class: str = "",
 ) -> str:
     t = i18n[lang]
     other_lang = "en" if lang == "ar" else "ar"
@@ -265,10 +297,14 @@ def build_base_page(
         canonical_and_hreflang = ""
         canonical_url = full_url(base_url, "/404.html")
         counterpart = page_url(other_lang, "")
+        en_switch_href = "/"
+        ar_switch_href = "/ar/"
     else:
         robots_meta = '<meta name="robots" content="index, follow">'
         canonical_url = full_url(base_url, curr_path)
         counterpart = en_path if lang == "ar" else ar_path
+        en_switch_href = en_path
+        ar_switch_href = ar_path
         canonical_and_hreflang = "\n  ".join([
             f'<link rel="canonical" href="{canonical_url}">',
             f'<link rel="alternate" hreflang="en" href="{full_url(base_url, en_path)}">',
@@ -351,6 +387,8 @@ def build_base_page(
         "counterpart_lang": other_lang,
         "lang_switch_label": html.escape(t["langSwitchLabel"]),
         "lang_switch_title": html.escape(t["langSwitchTitle"]),
+        "flag_lang_switcher": render_flag_switcher(lang, en_switch_href, ar_switch_href, t["ariaLangSwitcher"]),
+        "body_class": html.escape(body_class),
         "theme_toggle_dark": html.escape(t["themeToggleDark"]),
         "theme_toggle_light": html.escape(t["themeToggleLight"]),
         "menu_open": html.escape(t["menuOpen"]),
@@ -502,6 +540,7 @@ def main() -> None:
                 "hub_desc": html.escape(desc),
                 "search_label": html.escape(t["searchLabel"]),
                 "search_placeholder": html.escape(t["searchPlaceholder"]),
+                "featured_title": html.escape(t["featuredTitle"]),
                 "hub_tools_html": render_tool_cards(site, t, hub_tools, lang),
                 "search_no_results": html.escape(t["searchNoResults"]),
             })
@@ -677,6 +716,7 @@ def main() -> None:
                 og_image_path=tool.get("ogImage", ""),
                 extra_head=extra_head,
                 extra_scripts=extra_scripts,
+                body_class="is-tool-page",
             )
             out_file = f'{lang_prefix(lang)}/tools/{slug}/index.html'.lstrip("/")
             write_page(out_file, out_html)

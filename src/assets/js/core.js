@@ -73,6 +73,18 @@
         toggle.focus();
       }
     });
+
+    drawer.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("a")) {
+        closeDrawer();
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1140 && !drawer.hasAttribute("hidden")) {
+        closeDrawer();
+      }
+    });
   }
 
   function initArabicSuggestionBanner() {

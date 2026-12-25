@@ -80,7 +80,8 @@
     "ariaMobileNav": "Mobile Navigation",
     "ariaBreadcrumb": "Breadcrumb",
     "ariaPlatformGuarantees": "Platform Guarantees",
-    "notFoundWorkspacesHeading": "Explore Active Workspaces"
+    "notFoundWorkspacesHeading": "Explore Active Workspaces",
+    "ariaLangSwitcher": "Language switcher"
   },
   "ar": {
     "lang": "ar",
@@ -163,6 +164,7 @@
     "ariaMobileNav": "قائمة التنقل للهاتف",
     "ariaBreadcrumb": "مسار التنقل",
     "ariaPlatformGuarantees": "ضمانات المنصة",
-    "notFoundWorkspacesHeading": "استكشف أقسام الأدوات المتاحة"
+    "notFoundWorkspacesHeading": "استكشف أقسام الأدوات المتاحة",
+    "ariaLangSwitcher": "مبدّل اللغة"
   }
 }

@@ -1,0 +1,118 @@
+<section>
+  <h2>How to Use the ROAS &amp; Ad Profit Calculator</h2>
+  <p>Platform-reported ROAS measures gross revenue efficiency, not whether your ads actually produce cash profit. Diagnose true campaign profitability in four steps:</p>
+  <ol>
+    <li><strong>Select a Preset or Enter Spend Data:</strong> Click <strong>E-Commerce DTC</strong>, <strong>High-Ticket B2B</strong>, <strong>COD Store (High RTO)</strong>, or <strong>Load Sample</strong> for instant benchmarks, or enter your <strong>Ad Spend</strong>, <strong>Attributed Ad Revenue</strong>, <strong>Total Orders</strong>, and <strong>Fixed Overhead</strong>.</li>
+    <li><strong>Enter Real Unit Costs:</strong> Pick your <strong>Currency</strong>, then set <strong>COGS (% of Net Revenue)</strong>, <strong>Payment / Gateway Fee (%)</strong>, <strong>Shipping &amp; Fulfillment / Order</strong>, <strong>Refund / Return (RTO) Rate (%)</strong>, and <strong>Target Net Profit Margin (%)</strong>.</li>
+    <li><strong>Inspect Profitability &amp; Sensitivity:</strong> Review <strong>Gross ROAS</strong>, <strong>Break-Even ROAS</strong>, <strong>POAS</strong>, <strong>Net Campaign Profit</strong>, the revenue breakdown chart, and the five-scenario sensitivity table.</li>
+    <li><strong>Export Reports:</strong> Click <strong>Copy Summary</strong> for team updates, <strong>Export CSV</strong> for Excel, or <strong>Print / Save PDF</strong> for a one-page executive brief.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Core Methodology and Accounting Formulas</h2>
+  <p>Ad dashboards report gross revenue per ad dollar while ignoring refunds, fulfillment, payment fees, and product cost of goods sold. This calculator uses contribution-margin accounting so every metric maps directly to net cash flow:</p>
+  <div class="formula-box" dir="ltr">
+    Gross ROAS = Attributed Ad Revenue / Ad Spend<br>
+    Net Revenue = Gross Revenue &times; (1 &minus; Return Rate)<br>
+    Gross Contribution = Net Revenue &minus; COGS &minus; Payment Fees &minus; Total Shipping<br>
+    Contribution Margin Ratio (CM%) = Gross Contribution / Gross Revenue<br>
+    Variable Break-Even ROAS = 1 / CM%<br>
+    Full Break-Even ROAS = (1 + Fixed Overhead / Ad Spend) / CM%<br>
+    POAS = Gross Contribution / Ad Spend<br>
+    Target ROAS = (1 + Fixed Overhead / Ad Spend) / (CM% &minus; Target Net Margin%)<br>
+    Net Campaign Profit = Gross Contribution &minus; Ad Spend &minus; Fixed Overhead
+  </div>
+  <p>Separating <strong>Variable Break-Even ROAS</strong> from <strong>Full Break-Even ROAS</strong> sharpens scaling decisions. Variable break-even marks the floor where each incremental ad dollar covers order costs, while full break-even includes monthly agency or creative retainers. <strong>POAS</strong> (Profit on Ad Spend) converts revenue multiples into real margin return: any POAS above 1.00x covers ad spend before fixed overhead.</p>
+</section>
+
+<section>
+  <h2>Worked Real-World Example: Direct-to-Consumer Store</h2>
+  <p>Suppose a direct-to-consumer store spends <strong>$4,500</strong> on paid social ads, generating <strong>$18,900</strong> in gross revenue across <strong>210 orders</strong> ($90.00 AOV) with <strong>$600</strong> in creative overhead. Inside the ad account, performance reads <strong>4.20x Gross ROAS</strong> (23.8% ACoS).</p>
+  <p>Real unit costs reveal actual profit. An <strong>8% return rate</strong> removes $1,512, leaving <strong>$17,388</strong> in net revenue (3.86x Net ROAS). Deducting <strong>32% COGS</strong> ($5,564.16), <strong>2.9% payment fees</strong> ($504.25), and <strong>$6.50 shipping across 210 orders</strong> ($1,365.00) leaves <strong>$9,954.59 in Gross Contribution</strong>—a <strong>52.7% contribution margin</strong>.</p>
+  <p>Variable Break-Even ROAS equals <strong>1.90x</strong>, rising to <strong>2.15x</strong> with the $600 overhead. Subtracting $4,500 ad spend and $600 overhead yields <strong>$4,854.59 Net Profit</strong> (25.7% net margin) and <strong>2.21x POAS</strong>. Because actual CPA ($21.43) sits far below the <strong>$47.40 Break-Even CPA</strong> and ROAS clears the <strong>3.47x Target ROAS</strong> for a 20% margin, scaling budgets is financially sound.</p>
+</section>
+
+<section>
+  <h2>Break-Even &amp; Target ROAS Reference Matrix</h2>
+  <p>This benchmark matrix shows how contribution margin sets the minimum ROAS needed to break even or earn a 15% net margin (before fixed overhead).</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Business Model</th>
+          <th scope="col">Typical CM%</th>
+          <th scope="col">Break-Even ROAS</th>
+          <th scope="col">ROAS for 15% Net</th>
+          <th scope="col">Primary Margin Risk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Electronics / Reseller</td>
+          <td dir="ltr">20% &ndash; 25%</td>
+          <td dir="ltr">4.00x &ndash; 5.00x</td>
+          <td dir="ltr">10.00x &ndash; 20.00x</td>
+          <td>Thin markup leaves zero buffer for rising CPCs</td>
+        </tr>
+        <tr>
+          <td>COD Regional E-Commerce</td>
+          <td dir="ltr">30% &ndash; 40%</td>
+          <td dir="ltr">2.50x &ndash; 3.33x</td>
+          <td dir="ltr">4.00x &ndash; 6.67x</td>
+          <td>RTO rejections and two-way shipping waste</td>
+        </tr>
+        <tr>
+          <td>DTC Apparel &amp; Home</td>
+          <td dir="ltr">45% &ndash; 55%</td>
+          <td dir="ltr">1.82x &ndash; 2.22x</td>
+          <td dir="ltr">2.50x &ndash; 3.33x</td>
+          <td>Size exchanges and seasonal discounting</td>
+        </tr>
+        <tr>
+          <td>Beauty &amp; Skincare</td>
+          <td dir="ltr">60% &ndash; 70%</td>
+          <td dir="ltr">1.43x &ndash; 1.67x</td>
+          <td dir="ltr">1.82x &ndash; 2.22x</td>
+          <td>High first-order CPA offset by repeat orders</td>
+        </tr>
+        <tr>
+          <td>B2B SaaS / Digital</td>
+          <td dir="ltr">75% &ndash; 85%</td>
+          <td dir="ltr">1.18x &ndash; 1.33x</td>
+          <td dir="ltr">1.43x &ndash; 1.67x</td>
+          <td>Long sales cycles and retainer overhead</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Common Mistakes and Pro Tips</h2>
+  <ul>
+    <li><strong>Copying Competitor ROAS Targets:</strong> A 2.5x ROAS thrives in skincare but loses money in electronics. Always anchor targets to your own Break-Even ROAS and Break-Even CPA.</li>
+    <li><strong>Excluding Shipping on Returned Orders:</strong> In COD and apparel stores, outbound shipping is incurred even when orders return. Applying shipping across all shipped orders keeps profit honest.</li>
+    <li><strong>Scaling Without Stress-Testing:</strong> Higher daily budgets usually lower marginal ROAS. Inspect the <strong>-10%</strong> and <strong>-20%</strong> rows in the sensitivity table before increasing spend.</li>
+    <li><strong>Evaluating Full-Funnel Context:</strong> Pair campaign profit analysis with our <a href="/data-analytics/">Data Analytics hub</a> and visual reporting tools in <a href="/integrated-studio/">Integrated Studio</a>.</li>
+  </ul>
+  <p>Results serve as analytical planning estimates; review our <a href="/disclaimer/">Disclaimer</a> and <a href="/about/">About Eyelysis</a> pages for methodology details.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>What is the difference between ROAS and POAS?</h3>
+  <p>ROAS measures gross attributed revenue generated per unit of ad spend without subtracting product costs, shipping, payment fees, or returns. POAS (Profit on Ad Spend) divides gross contribution profit by ad spend, showing whether your campaigns actually cover variable unit costs before fixed overhead.</p>
+
+  <h3>How do you calculate Break-Even ROAS accurately?</h3>
+  <p>Divide 1 by your true contribution margin ratio on gross revenue after accounting for return rates, COGS, payment processing fees, and per-order shipping. If fixed agency or creative overhead applies to the campaign, multiply the numerator by (1 + Fixed Overhead / Ad Spend) to find your full break-even threshold.</p>
+
+  <h3>Why can a 4.0x ROAS campaign still lose money?</h3>
+  <p>High return or cash-on-delivery rejection rates, expensive fulfillment, payment processing fees, and thin product margins can erode gross revenue before ad spend is even deducted. If your true contribution margin falls below 25%, a 4.0x gross ROAS produces a net loss.</p>
+
+  <h3>What is a good Target ROAS for e-commerce campaigns?</h3>
+  <p>There is no universal benchmark because unit economics vary widely across niches. A healthy Target ROAS equals your full break-even threshold plus enough margin buffer to cover your desired net profit percentage—typically 15% to 25% net margin for direct-to-consumer stores.</p>
+
+  <h3>Is my campaign revenue and cost data stored on a server?</h3>
+  <p>No. Every calculation, sensitivity table, chart update, and CSV export runs 100% locally inside your browser using JavaScript, so your confidential ad spend and margin figures never leave your device.</p>
+</section>
