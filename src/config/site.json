@@ -1,0 +1,68 @@
+{
+  "siteName": "EYELYSIS",
+  "tagline": "CREATIVE INTELLIGENCE",
+  "baseUrl": "https://eyelysis.com",
+  "defaultLang": "en",
+  "defaultTheme": "dark",
+  "contactEmail": "contact@eyelysis.com",
+  "contactForm": {
+    "provider": "formspree",
+    "actionUrl": "",
+    "noteEn": "To activate direct submissions, create a free Formspree or Web3Forms endpoint and paste its URL into src/config/site.json under contactForm.actionUrl.",
+    "noteAr": "لتفعيل الإرسال المباشر عبر النموذج، أنشئ رابطاً مجانياً على Formspree أو Web3Forms وألصقه في ملف src/config/site.json داخل contactForm.actionUrl."
+  },
+  "adsense": {
+    "enabled": false,
+    "clientId": "",
+    "slots": {
+      "toolAfterResults": "",
+      "editorialMid": ""
+    }
+  },
+  "logo": {
+    "src": "/assets/img/logo.png",
+    "webp": "/assets/img/logo.webp",
+    "width": 159,
+    "height": 96,
+    "icon512": "/assets/img/icon-512.png",
+    "ogDefault": "/assets/img/og-default.png"
+  },
+  "hubs": [
+    {
+      "id": "data-analytics",
+      "icon": "bar-chart",
+      "titleEn": "Data Analytics Tools",
+      "titleAr": "أدوات تحليل البيانات",
+      "shortEn": "Data Analytics",
+      "shortAr": "تحليل البيانات",
+      "descEn": "Free client-side calculators, CSV cleaners, SQL formatters, financial models, and statistical labs engineered for analysts and decision-makers.",
+      "descAr": "حاسبات تحليلية مجانية، منظفات CSV، منسقات SQL، ونماذج مالية وإحصائية تعمل محلياً بالكامل داخل متصفحك للمحللين وصناع القرار.",
+      "metaDescEn": "Explore free browser-based Data Analytics tools on Eyelysis: ROAS, profit margin, A/B testing, CSV cleaning, SQL formatting, and KPI scorecards.",
+      "metaDescAr": "تصفح أدوات تحليل البيانات المجانية على Eyelysis: حاسبة ROAS، هوامش الربح، اختبارات A/B، تنظيف CSV، تنسيق SQL، وبطاقات مؤشرات الأداء."
+    },
+    {
+      "id": "graphic-design",
+      "icon": "pen-tool",
+      "titleEn": "Graphic Design Utilities",
+      "titleAr": "أدوات التصميم الجرافيكي",
+      "shortEn": "Graphic Design",
+      "shortAr": "التصميم الجرافيكي",
+      "descEn": "Precision color contrast checkers, print DPI & bleed calculators, CMYK converters, social safe-zone guides, SVG optimizers, and private image tools.",
+      "descAr": "أدوات دقيقة لفحص تباين الألوان WCAG، حاسبات مقاسات الطباعة وDPI، محول CMYK، أمان الريلز والكاروسيل، تحسين SVG، وضغط الصور بخصوصية تامة.",
+      "metaDescEn": "Explore free Graphic Design utilities on Eyelysis: WCAG palette checker, print DPI calculator, CMYK/RGB converter, carousel splitter, and private image compressor.",
+      "metaDescAr": "تصفح أدوات التصميم الجرافيكي المجانية على Eyelysis: فاحص تباين الألوان، حاسبة مقاسات الطباعة وDPI، تحويل CMYK، تقسيم الكاروسيل، وضغط الصور محلياً."
+    },
+    {
+      "id": "integrated-studio",
+      "icon": "layers",
+      "titleEn": "Integrated Creative Studio",
+      "titleAr": "الاستوديو المتكامل",
+      "shortEn": "Integrated Studio",
+      "shortAr": "الاستوديو المتكامل",
+      "descEn": "Hybrid Creative Intelligence tools uniting analytical precision with executive visual clarity—export publication-ready charts and data cards in SVG or PNG.",
+      "descAr": "أدوات هجينة تجمع بين الدقة التحليلية والوضوح البصري لتوليد رسوم بيانية تنفيذية وبطاقات إنفوجرافيك إحصائية قابلة للتصدير بصيغ SVG وPNG.",
+      "metaDescEn": "Hybrid Data & Design tools on Eyelysis Integrated Studio: create executive SVG/PNG charts, data infographic cards, and branded KPI summaries in your browser.",
+      "metaDescAr": "أدوات الاستوديو المتكامل على Eyelysis: أنشئ رسوماً بيانية تنفيذية وبطاقات إنفوجرافيك إحصائية عالية الدقة مجاناً داخل متصفحك."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "contact",
+  "titleEn": "Contact EYELYSIS | Feedback, Bug Reports & Tool Suggestions",
+  "titleAr": "اتصل بنا | منصة EYELYSIS",
+  "descEn": "Contact the EYELYSIS team at contact@eyelysis.com to report a tool bug, verify a formula, or suggest a new Data Analytics or Graphic Design browser tool.",
+  "descAr": "تواصل مع فريق EYELYSIS عبر contact@eyelysis.com للإبلاغ عن خطأ تقني في إحدى الأدوات أو اقتراح أداة جديدة لتحليل البيانات أو التصميم الجرافيكي.",
+  "h1En": "Contact EYELYSIS",
+  "h1Ar": "اتصل بنا",
+  "updated": "2026-12-26",
+  "isContact": true,
+  "bodyEn": "\n<p>We welcome formula questions, bug reports, accessibility feedback, and ideas for new browser tools across Data Analytics and Graphic Design. We typically respond within <strong>2 business days</strong>.</p>\n<ul>\n  <li><strong>Official Email:</strong> <a href=\"mailto:contact@eyelysis.com\">contact@eyelysis.com</a></li>\n  <li><strong>Bug Reports:</strong> Please include the tool URL, your device/browser, and sample input values so we can reproduce and fix the issue quickly.</li>\n  <li><strong>Tool Suggestions:</strong> Tell us the workflow or calculation you repeat weekly and what export format (CSV, SVG, PNG, PDF) would save you the most time.</li>\n</ul>\n",
+  "bodyAr": "\n<p>نرحّب باستفساراتك حول المعادلات، والإبلاغ عن أي خطأ تقني، وملاحظات سهولة الاستخدام، واقتراحات الأدوات الجديدة في مجالي تحليل البيانات والتصميم الجرافيكي. نرد عادةً خلال <strong>يومي عمل</strong>.</p>\n<ul>\n  <li><strong>البريد الإلكتروني الرسمي:</strong> <a href=\"mailto:contact@eyelysis.com\">contact@eyelysis.com</a></li>\n  <li><strong>الإبلاغ عن خطأ:</strong> يُفضّل ذكر رابط الأداة ونوع الجهاز أو المتصفح وقيمة المدخلات التجريبية لتسريع المعالجة والإصلاح.</li>\n  <li><strong>اقتراح أداة جديدة:</strong> أخبرنا بالمهمة أو المعادلة التي تكررها أسبوعياً وصيغة التصدير الأنسب لعملك (CSV أو SVG أو PNG أو PDF).</li>\n</ul>\n"
+}

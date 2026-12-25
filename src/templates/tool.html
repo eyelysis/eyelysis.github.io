@@ -1,0 +1,25 @@
+<div class="container">
+  {{breadcrumb_html}}
+  <section class="page-intro">
+    <h1>{{tool_h1}}</h1>
+    <p>{{tool_summary}}</p>
+  </section>
+
+  <section class="tool-workspace-shell" aria-label="{{tool_h1}}">
+    {{tool_ui_html}}
+    <div class="tool-privacy-strip">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span>{{privacy_badge}}</span>
+    </div>
+  </section>
+
+  {{ad_after_tool}}
+
+  <article class="prose-card">
+    <div class="prose-content">
+      {{tool_editorial_html}}
+    </div>
+  </article>
+
+  {{related_tools_section}}
+</div>
