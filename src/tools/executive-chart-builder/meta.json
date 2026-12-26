@@ -1,0 +1,193 @@
+{
+  "slug": "executive-chart-builder",
+  "category": "integrated-studio",
+  "version": "1.1.0",
+  "titleEn": "Executive Chart Builder — Free SVG & PNG Maker | Eyelysis",
+  "titleAr": "صانع الرسوم البيانية التنفيذية بتصدير SVG وPNG | Eyelysis",
+  "h1En": "Executive Chart Builder (SVG & PNG Export)",
+  "h1Ar": "صانع الرسوم البيانية التنفيذية (SVG وPNG)",
+  "descriptionEn": "Create boardroom-ready Bar, Horizontal Bar, Line/Area, and Donut charts from CSV or manual rows. Export watermark-free SVG and 2x PNG locally.",
+  "descriptionAr": "أنشئ رسوماً بيانية تنفيذية عالية الدقة (أعمدة، خطي، حلقي) من بيانات CSV أو الإدخال المباشر، وصدّرها مجاناً بصيغ SVG وPNG 2x دون علامة مائية داخل متصفحك.",
+  "summaryEn": "Turn raw numbers or pasted CSV into publication-grade Bar, Line, and Donut charts styled in Obsidian & Gold or Porcelain editorial themes, exporting watermark-free SVG and 2x PNG.",
+  "summaryAr": "حوّل أرقامك أو بيانات CSV إلى رسوم بيانية تنفيذية (أعمدة، خطي، حلقي) بهوية بصرية فاخرة مع تصدير فوري بصيغ SVG المتجهية وPNG عالية الدقة دون علامة مائية.",
+  "keywordsEn": [
+    "executive chart maker SVG PNG",
+    "free chart builder no watermark",
+    "CSV to SVG chart generator",
+    "business presentation bar chart maker",
+    "donut chart generator browser",
+    "private client-side chart maker"
+  ],
+  "keywordsAr": [
+    "صانع رسوم بيانية مجاني",
+    "تصميم رسم بياني SVG و PNG",
+    "تحويل CSV إلى رسم بياني",
+    "مخطط أعمدة للتقارير التنفيذية",
+    "رسم بياني بدون علامة مائية",
+    "أداة رسوم بيانية للعروض التقديمية"
+  ],
+  "ogImage": "/assets/img/og/executive-chart-builder.png",
+  "thumbnail": "/assets/img/tools/executive-chart-builder.webp",
+  "relatedSlugs": [
+    "roas-ad-profit-calculator",
+    "csv-cleaner-auditor",
+    "ecommerce-aov-ltv-calculator",
+    "brand-color-wcag-checker"
+  ],
+  "faqEn": [
+    {
+      "q": "What chart types can I build and export in Executive Chart Builder?",
+      "a": "You can create publication-ready Vertical Bar Charts, Horizontal Bar Charts, Line & Area Trend Charts, and Donut Charts—each rendered in crisp vector SVG with instant 2x high-resolution PNG and SVG downloads."
+    },
+    {
+      "q": "Can I paste spreadsheet or CSV data directly into the chart builder?",
+      "a": "Yes. Paste two-column CSV, semicolon-separated, or Excel tab-separated (TSV) rows into the Quick Paste CSV box and click Apply Data to populate labels and values immediately without manual typing."
+    },
+    {
+      "q": "Which export format is better: Vector SVG or High-Res PNG?",
+      "a": "Download Vector SVG for Figma, Illustrator, Keynote, or sharp responsive web pages because SVG scales infinitely without pixelation. Download 2x PNG for PowerPoint slides, LinkedIn posts, Notion docs, and email newsletters."
+    },
+    {
+      "q": "Are watermarks added to exported charts or do I need an account?",
+      "a": "No. Every SVG and PNG chart exports completely watermark-free with zero sign-ups, paywalls, or external server uploads."
+    },
+    {
+      "q": "How does the builder keep sensitive financial data private?",
+      "a": "Chart layout calculation, SVG rendering, and HTML5 Canvas PNG rasterization execute 100% client-side inside your web browser—your revenue, budget, and KPI numbers never leave your device."
+    }
+  ],
+  "faqAr": [
+    {
+      "q": "ما أنواع الرسوم البيانية التي يمكنني بناؤها وتصديرها في هذه الأداة؟",
+      "a": "يمكنك إنشاء 4 أنواع تنفيذية جاهزة للنشر: الأعمدة الرأسية (Bar)، الأعمدة الأفقية (Horizontal Bar)، المخطط الخطي والمساحي للاتجاهات (Line/Area)، والمخطط الحلقي (Donut) بتصدير SVG متجهي وPNG عالي الدقة."
+    },
+    {
+      "q": "هل يمكنني لصق بيانات من Excel أو CSV مباشرة في صانع الرسوم؟",
+      "a": "نعم، الصق عمودين من ملف CSV أو مباشرة من جدول Excel (بفواصل أو Tab) في خانة اللصق السريع واضغط «تطبيق البيانات» ليُرسم المخطط فوراً دون إدخال يدوي."
+    },
+    {
+      "q": "أيهما أفضل للتصدير: ملف SVG المتجهي أم صورة PNG عالية الدقة؟",
+      "a": "اختر SVG المتجهي لتصاميم Figma وIllustrator ومواقع الويب لأنه يقبل التكبير بلا حدود دون بكسلة، واختر PNG بدقة 2x لعروض PowerPoint ومنشورات لينكدإن والنشرات البريدية وتقارير Word."
+    },
+    {
+      "q": "هل توضع علامة مائية على الرسوم المُصدّرة أو يلزم تسجيل حساب؟",
+      "a": "لا، تُصدّر جميع الرسوم البيانية بصيغتي SVG وPNG مجاناً بالكامل ودون أي علامة مائية أو تسجيل حساب."
+    },
+    {
+      "q": "كيف تحمي الأداة سرية أرقام المبيعات والميزانيات؟",
+      "a": "تُنفّذ جميع عمليات الرسم المتجهي SVG والتحويل إلى صورة PNG عبر Canvas محلياً 100% داخل متصفحك، فلا تُرسل أرقام شركتك لأي خادم خارجي."
+    }
+  ],
+  "uiStrings": {
+    "en": {
+      "presetsLabel": "Executive Templates",
+      "presetRev": "Quarterly Revenue ($K)",
+      "presetRoas": "Channel ROAS (x)",
+      "presetBudget": "Budget Mix (%)",
+      "btnLoadSample": "Load Sample",
+      "btnReset": "Reset",
+      "secChartConfig": "Chart Styling & Framing",
+      "lblType": "Chart Type",
+      "typeBar": "Vertical Bar Chart",
+      "typeHbar": "Horizontal Bar Chart",
+      "typeLine": "Line & Area Trend",
+      "typeDonut": "Donut Proportional Chart",
+      "lblTheme": "Visual Theme",
+      "themeObsidian": "Eyelysis Obsidian & Gold (Dark)",
+      "themePorcelain": "Porcelain Editorial (Light)",
+      "themeMono": "Monochrome Slate (Print)",
+      "lblAspect": "Export Ratio",
+      "asp169": "16:9 Slide (1200×675)",
+      "asp43": "4:3 Report (1200×900)",
+      "asp11": "1:1 Social (1080×1080)",
+      "lblTitle": "Chart Headline",
+      "lblSub": "Subtitle / Context",
+      "lblSource": "Source Footnote",
+      "lblPrefix": "Value Prefix (e.g. $)",
+      "lblSuffix": "Value Suffix (e.g. %, x, K)",
+      "optLabels": "Show value labels",
+      "optGrid": "Show subtle gridlines",
+      "secData": "Chart Data Rows",
+      "colLabel": "Category / Label",
+      "colValue": "Numeric Value",
+      "btnAddRow": "Add Row",
+      "btnDelRow": "Remove",
+      "lblPasteCsv": "Quick Paste CSV / Excel (Label, Value)",
+      "btnApplyCsv": "Apply Pasted Data",
+      "btnDlPng": "Download High-Res PNG (2x)",
+      "btnDlSvg": "Download Vector SVG",
+      "btnDlCsv": "Export Data CSV",
+      "btnPrint": "Print / Save PDF",
+      "errNeedData": "Add at least 2 valid rows with numeric values to render the chart.",
+      "errDonutPos": "Donut charts require positive values (> 0). Negative rows were ignored.",
+      "fbPng": "High-resolution 2x PNG chart downloaded.",
+      "fbSvg": "Vector SVG chart downloaded.",
+      "fbCsv": "Chart dataset CSV exported.",
+      "fbApplied": "Loaded {n} rows from pasted CSV.",
+      "defaultTitle": "Quarterly Revenue Growth",
+      "defaultSub": "Net recognized revenue across fiscal quarters (USD thousands)",
+      "defaultSource": "Source: Internal Finance Analytics · eyelysis.com",
+      "donutTotalLabel": "TOTAL",
+      "btnSortDesc": "Sort High → Low",
+      "btnSortAsc": "Sort Low → High",
+      "btnUploadCsv": "Upload CSV File",
+      "errPngExport": "Unable to render PNG in this browser; please download Vector SVG instead.",
+      "errFileRead": "Could not read uploaded CSV file (max 5 MB)."
+    },
+    "ar": {
+      "presetsLabel": "قوالب تنفيذية جاهزة",
+      "presetRev": "نمو الإيرادات الفصلي ($K)",
+      "presetRoas": "عائد القنوات ROAS (x)",
+      "presetBudget": "توزيع الميزانية (%)",
+      "btnLoadSample": "تحميل مثال جاهز",
+      "btnReset": "إعادة تعيين",
+      "secChartConfig": "تنسيق وتأطير الرسم البياني",
+      "lblType": "نوع الرسم البياني",
+      "typeBar": "أعمدة رأسية (Bar)",
+      "typeHbar": "أعمدة أفقية (Horizontal Bar)",
+      "typeLine": "خطي ومساحي (Line / Area)",
+      "typeDonut": "حلقي نسبي (Donut)",
+      "lblTheme": "الهوية البصرية للرسم",
+      "themeObsidian": "أوبسيديان وذهبي Eyelysis (داكن)",
+      "themePorcelain": "بورسلين تحريري (فاتح)",
+      "themeMono": "رمادي طباعي أحادي (Print)",
+      "lblAspect": "مقاس التصدير",
+      "asp169": "16:9 عروض (1200×675)",
+      "asp43": "4:3 تقارير (1200×900)",
+      "asp11": "1:1 سوشيال (1080×1080)",
+      "lblTitle": "عنوان الرسم البياني",
+      "lblSub": "العنوان الفرعي / السياق",
+      "lblSource": "المصدر أسفل الرسم",
+      "lblPrefix": "بادئة الرقم (مثل $)",
+      "lblSuffix": "لاحقة الرقم (مثل % أو x أو K)",
+      "optLabels": "إظهار قيم الأرقام على الرسم",
+      "optGrid": "إظهار خطوط الشبكة الخفيفة",
+      "secData": "بيانات الرسم البياني",
+      "colLabel": "الفئة / التسمية",
+      "colValue": "القيمة الرقمية",
+      "btnAddRow": "إضافة صف",
+      "btnDelRow": "حذف",
+      "lblPasteCsv": "لصق سريع من CSV أو Excel (التسمية، القيمة)",
+      "btnApplyCsv": "تطبيق البيانات الملصقة",
+      "btnDlPng": "تنزيل صورة PNG عالية الدقة (2x)",
+      "btnDlSvg": "تنزيل ملف SVG متجهي",
+      "btnDlCsv": "تصدير البيانات CSV",
+      "btnPrint": "طباعة / حفظ PDF",
+      "errNeedData": "أضف صفّين صالحين على الأقل بقيم رقمية لعرض الرسم البياني.",
+      "errDonutPos": "المخطط الحلقي يتطلب قيماً موجبة أكبر من 0؛ تم تجاوز القيم غير الموجبة.",
+      "fbPng": "تم تنزيل صورة الرسم البياني PNG بدقة 2x.",
+      "fbSvg": "تم تنزيل الرسم البياني المتجهي SVG.",
+      "fbCsv": "تم تصدير جدول بيانات الرسم بصيغة CSV.",
+      "fbApplied": "تم استيراد {n} صفوف من البيانات الملصقة.",
+      "defaultTitle": "نمو الإيرادات الفصلي",
+      "defaultSub": "صافي الإيرادات المحققة عبر الأرباع المالية (بالألف دولار)",
+      "defaultSource": "المصدر: تحليلات الأداء المالي · eyelysis.com",
+      "donutTotalLabel": "الإجمالي",
+      "btnSortDesc": "ترتيب تنازلي",
+      "btnSortAsc": "ترتيب تصاعدي",
+      "btnUploadCsv": "رفع ملف CSV",
+      "errPngExport": "تعذّر توليد صورة PNG في هذا المتصفح؛ يمكنك تنزيل ملف SVG المتجهي بدلاً منها.",
+      "errFileRead": "تعذّرت قراءة ملف CSV المرفوع (الحد الأقصى 5 ميجابايت)."
+    }
+  }
+}

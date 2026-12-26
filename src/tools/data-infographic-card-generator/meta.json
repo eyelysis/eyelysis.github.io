@@ -1,0 +1,161 @@
+{
+  "slug": "data-infographic-card-generator",
+  "category": "integrated-studio",
+  "version": "1.1.0",
+  "titleEn": "Data Infographic Stat Card Generator — SVG & PNG | Eyelysis",
+  "titleAr": "مولد بطاقات الإنفوجرافيك الإحصائية (SVG وPNG) | Eyelysis",
+  "h1En": "Data Infographic Stat Card Generator",
+  "h1Ar": "مولد بطاقات الإنفوجرافيك الإحصائية (SVG وPNG)",
+  "descriptionEn": "Design executive stat infographic cards for LinkedIn, slides, and reports. Switch layouts, themes, sparklines, and export watermark-free SVG and 2x PNG.",
+  "descriptionAr": "صمّم بطاقات إنفوجرافيك إحصائية فاخرة للينكدإن والعروض والتقارير مع 3 تخطيطات وهويات بصرية وتصدير فوري بصيغ SVG وPNG 2x دون علامة مائية محلياً.",
+  "summaryEn": "Turn headline KPIs and milestones into polished infographic stat cards (Hero Stat, 3-Metric Strip, or 2x2 Grid) with trend badges, sparklines, RTL support, and 2x PNG/SVG export.",
+  "summaryAr": "حوّل مؤشراتك وإنجازاتك الرقمية إلى بطاقات إنفوجرافيك احترافية (رقم بطولي، شريط 3 مؤشرات، أو شبكة 2×2) بشارات اتجاه ودعم عربي RTL وتصدير SVG وPNG 2x.",
+  "keywordsEn": [
+    "infographic stat card generator",
+    "KPI social graphic maker SVG PNG",
+    "LinkedIn stat card generator free",
+    "data highlight card maker no watermark",
+    "executive metric card builder",
+    "Arabic RTL infographic card maker"
+  ],
+  "keywordsAr": [
+    "مولد بطاقات إنفوجرافيك",
+    "تصميم بطاقة أرقام وإحصائيات",
+    "بطاقة مؤشرات أداء للينكدإن",
+    "صانع إنفوجرافيك بدون علامة مائية",
+    "تصدير بطاقة بيانات SVG و PNG",
+    "تصميم تقارير أرقام تنفيذية"
+  ],
+  "ogImage": "/assets/img/og/data-infographic-card-generator.png",
+  "thumbnail": "/assets/img/tools/data-infographic-card-generator.webp",
+  "relatedSlugs": [
+    "executive-chart-builder",
+    "kpi-scorecard-builder",
+    "variance-growth-calculator",
+    "social-carousel-safezone-studio"
+  ],
+  "faqEn": [
+    {
+      "q": "What stat card layouts and aspect ratios can I export?",
+      "a": "You can build Single Hero Stat cards (with an optional trend sparkline), 3-Metric Executive Strip cards, and 2x2 KPI Grid cards—exported in 16:9 Slide (1200x675), 1:1 Social Square (1080x1080), or 4:5 Portrait (1080x1350) formats."
+    },
+    {
+      "q": "Are exported infographic cards watermark-free and high resolution?",
+      "a": "Yes. Both Vector SVG and 2x Retina PNG downloads (up to 2400px wide) export cleanly with zero watermarks, zero login barriers, and full client-side privacy."
+    },
+    {
+      "q": "Does the card generator support right-to-left (RTL) Arabic typography?",
+      "a": "Yes. Typing Arabic headlines or using the Arabic interface automatically switches text anchoring, accent stripes, and badge placement to authentic right-to-left layout inside both SVG and PNG exports."
+    },
+    {
+      "q": "When should I use a Stat Infographic Card instead of a full chart?",
+      "a": "Use a Stat Infographic Card when one headline milestone or 3 to 4 summary KPIs tell the entire story—such as LinkedIn milestone posts, investor email headers, or executive summary slide 1 before diving into granular charts."
+    },
+    {
+      "q": "Does any financial metric or headline I type get sent to a server?",
+      "a": "Never. SVG generation and 2x HTML5 Canvas PNG rendering run 100% locally inside your web browser."
+    }
+  ],
+  "faqAr": [
+    {
+      "q": "ما تخطيطات ونسب أبعاد بطاقات الإنفوجرافيك المتاحة للتصدير؟",
+      "a": "يمكنك تصميم بطاقة رقم رئيسي واحد (مع خط اتجاه مصغّر)، أو شريط 3 مؤشرات تنفيذية، أو شبكة 2×2 لأربعة مؤشرات، وتصديرها بنسب 16:9 للعروض (1200×675) أو 1:1 للسوشيال (1080×1080) أو 4:5 الطولي (1080×1350)."
+    },
+    {
+      "q": "هل تُصدّر بطاقات الإنفوجرافيك بدقة عالية وبدون علامة مائية؟",
+      "a": "نعم، تُصدّر جميع البطاقات بصيغة SVG المتجهية وصورة PNG بدقة مضاعفة 2x (حتى عرض 2400 بكسل) مجاناً بالكامل ودون أي علامة مائية أو تسجيل حساب."
+    },
+    {
+      "q": "هل يدعم المولّد المحاذاة العربية الصحيحة (RTL) داخل الصور المصدّرة؟",
+      "a": "نعم، عند الكتابة بالعربية أو استخدام الواجهة العربية، تتكيّف المحاذاة والخط الذهبي والشارات تلقائياً من اليمين إلى اليسار داخل ملفي SVG وPNG."
+    },
+    {
+      "q": "متى أستخدم بطاقة الإنفوجرافيك الإحصائية بدلاً من رسم بياني كامل؟",
+      "a": "استخدم بطاقة الإنفوجرافيك عندما يلخص رقم رئيسي واحد أو 3–4 مؤشرات القصة بالكامل؛ مثل منشورات الإنجازات على لينكدإن أو الشريحة الافتتاحية لعروض مجلس الإدارة والنشرات البريدية."
+    },
+    {
+      "q": "هل تُرسل أرقام شركتي أو العناوين التي أكتبها إلى أي خادم خارجي؟",
+      "a": "أبداً، تعمل عمليات بناء SVG وتصدير PNG عبر HTML5 Canvas محلياً 100% داخل متصفحك."
+    }
+  ],
+  "uiStrings": {
+    "en": {
+      "presetsLabel": "Ready Card Templates",
+      "presetGrowth": "Revenue Milestone (Hero)",
+      "presetStrip": "Q4 Marketing Snapshot (3-Up)",
+      "presetGrid": "Annual Executive Grid (2×2)",
+      "btnLoadSample": "Load Sample",
+      "btnReset": "Reset",
+      "secStyle": "Layout, Theme & Ratio",
+      "lblLayout": "Card Layout",
+      "layHero": "Single Hero Stat + Sparkline",
+      "layStrip": "3-Metric Executive Strip",
+      "layGrid": "2×2 KPI Summary Grid",
+      "lblTheme": "Visual Theme",
+      "thObsidian": "Obsidian & Gold (Dark)",
+      "thPorcelain": "Porcelain Editorial (Light)",
+      "thMidnight": "Deep Midnight Navy",
+      "lblAspect": "Export Dimensions",
+      "asp169": "16:9 Slide (1200×675)",
+      "asp11": "1:1 LinkedIn / IG (1080×1080)",
+      "asp45": "4:5 Portrait (1080×1350)",
+      "lblTag": "Category Kicker Tag",
+      "lblHeadline": "Card Headline",
+      "lblFooter": "Source / Brand Footnote",
+      "secMetrics": "Stat Values & Trend Badges",
+      "lblMVal": "Stat Value",
+      "lblMLabel": "Metric Label",
+      "lblMDelta": "Trend Badge (e.g. +38% YoY)",
+      "lblSpark": "Sparkline Series (comma numbers, Hero mode)",
+      "btnDlPng": "Download High-Res PNG (2x)",
+      "btnDlSvg": "Download Vector SVG",
+      "btnPrint": "Print / Save PDF",
+      "errPng": "Unable to render PNG in this browser; please download Vector SVG instead.",
+      "fbPng": "High-resolution 2x PNG stat card downloaded.",
+      "fbSvg": "Vector SVG stat card downloaded.",
+      "lblAccent": "Accent Color Override",
+      "btnCopySvg": "Copy SVG Code",
+      "fbCopiedSvg": "Vector SVG markup copied to clipboard.",
+      "fbCopyErr": "Clipboard blocked. Please copy manually."
+    },
+    "ar": {
+      "presetsLabel": "قوالب بطاقات جاهزة",
+      "presetGrowth": "إنجاز إيرادات (رقم بطولي)",
+      "presetStrip": "ملخص تسويق الربع الرابع (3 مؤشرات)",
+      "presetGrid": "لوحة الأداء السنوية (شبكة 2×2)",
+      "btnLoadSample": "تحميل مثال جاهز",
+      "btnReset": "إعادة تعيين",
+      "secStyle": "التخطيط والهوية والمقاس",
+      "lblLayout": "تخطيط البطاقة",
+      "layHero": "رقم رئيسي واحد + خط اتجاه",
+      "layStrip": "شريط 3 مؤشرات تنفيذية",
+      "layGrid": "شبكة 2×2 لأربعة مؤشرات",
+      "lblTheme": "الهوية البصرية",
+      "thObsidian": "أوبسيديان وذهبي (داكن)",
+      "thPorcelain": "بورسلين تحريري (فاتح)",
+      "thMidnight": "كحلي تنفيذي داكن",
+      "lblAspect": "أبعاد التصدير",
+      "asp169": "16:9 عروض (1200×675)",
+      "asp11": "1:1 لينكدإن / إنستغرام (1080×1080)",
+      "asp45": "4:5 طولي (1080×1350)",
+      "lblTag": "وسم التصنيف العلوي",
+      "lblHeadline": "عنوان البطاقة",
+      "lblFooter": "المصدر / التوقيع السفلي",
+      "secMetrics": "الأرقام وشارات الاتجاه",
+      "lblMVal": "القيمة الرقمية",
+      "lblMLabel": "تسمية المؤشر",
+      "lblMDelta": "شارة التغير (مثل +38% سنوياً)",
+      "lblSpark": "سلسلة خط الاتجاه (أرقام بفواصل لوضع الرقم الواحد)",
+      "btnDlPng": "تنزيل صورة PNG عالية الدقة (2x)",
+      "btnDlSvg": "تنزيل ملف SVG متجهي",
+      "btnPrint": "طباعة / حفظ PDF",
+      "errPng": "تعذّر توليد PNG في هذا المتصفح؛ يرجى تنزيل ملف SVG المتجهي بدلاً منها.",
+      "fbPng": "تم تنزيل بطاقة الإنفوجرافيك PNG بدقة 2x.",
+      "fbSvg": "تم تنزيل بطاقة الإنفوجرافيك المتجهية SVG.",
+      "lblAccent": "لون التمييز المخصص",
+      "btnCopySvg": "نسخ كود SVG",
+      "fbCopiedSvg": "تم نسخ كود SVG المتجهي إلى الحافظة.",
+      "fbCopyErr": "تعذّر النسخ التلقائي؛ يرجى النسخ يدوياً."
+    }
+  }
+}

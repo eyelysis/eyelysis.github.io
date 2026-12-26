@@ -1,0 +1,100 @@
+<section>
+  <h2>How to Use the CMYK, RGB, HEX &amp; HSL Color Converter</h2>
+  <p>Translating brand colors accurately between digital screens and commercial offset presses prevents costly reprints and inconsistent identity guidelines. Convert and audit any color in four steps:</p>
+  <ol>
+    <li><strong>Pick a Brand Preset or Enter Any Format:</strong> Click <strong>Eyelysis Gold</strong>, <strong>Obsidian Slate</strong>, <strong>Process Cyan</strong>, <strong>Editorial Crimson</strong>, or <strong>Matte Forest</strong>, or edit any <strong>HEX</strong>, <strong>RGB</strong>, <strong>CMYK</strong>, or <strong>HSL</strong> input directly—all spaces recalculate live in both directions.</li>
+    <li><strong>Verify Pre-Press Ink Coverage (TAC):</strong> Inspect the live <strong>Total Ink Coverage (TAC)</strong> gauge and gamut alert to confirm your CMYK mixture stays within safe offset limits before exporting print artwork.</li>
+    <li><strong>Grab Code Snippets &amp; Tints/Shades:</strong> Click <strong>Copy</strong> on any formatted code string or click any swatch inside the <strong>9-Step Tints &amp; Shades Scale</strong> (100–900) for instant design-system tokens.</li>
+    <li><strong>Export Brand Specs:</strong> Click <strong>Copy All Specs</strong>, <strong>Copy CSS Scale</strong>, <strong>Export CSV</strong>, <strong>Download SVG Card</strong>, or <strong>Print / Save PDF</strong>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Color Space Conversion Equations &amp; TAC Formula</h2>
+  <p>Digital displays emit red, green, and blue light (additive RGB), whereas printing presses layer cyan, magenta, yellow, and black inks (subtractive CMYK). Standard device-independent conversion normalizes 8-bit RGB channels into the 0–1 range before separating key black (K) and chromatic channels:</p>
+  <div class="formula-box" dir="ltr">
+    R' = R / 255,  G' = G / 255,  B' = B / 255<br>
+    K = 1 &minus; max(R', G', B')<br>
+    C = (1 &minus; R' &minus; K) / (1 &minus; K)  |  M = (1 &minus; G' &minus; K) / (1 &minus; K)  |  Y = (1 &minus; B' &minus; K) / (1 &minus; K)<br>
+    RGB from CMYK: R = 255 &times; (1 &minus; C) &times; (1 &minus; K)<br>
+    Total Ink Coverage (TAC %) = C% + M% + Y% + K%
+  </div>
+  <p>Keeping <strong>TAC at or below 300%</strong> protects coated magazines and brochures from wet-ink offset onto adjacent sheets, while uncoated letterheads and packaging board typically cap TAC around <strong>240%–260%</strong>.</p>
+</section>
+
+<section>
+  <h2>Worked Real-World Example: Eyelysis Gold Brand Identity</h2>
+  <p>Take Eyelysis Gold (<code>#D4AA65</code>), whose sRGB channels equal <strong>R:212, G:170, B:101</strong> (normalized: 0.831, 0.667, 0.396). Because the brightest channel is red at 0.831, key black equals <code>1 &minus; 0.831 = 17%</code>.</p>
+  <p>Solving the chromatic separation yields <strong>C:0%, M:20%, Y:52%, K:17%</strong>—a clean, warm metallic-gold print recipe with a very safe <strong>Total Ink Coverage of 89%</strong>, zero risk of muddiness, and identical reproduction across coated business cards and uncoated stationery. In CSS and UI systems, the same tone maps to <strong>hsl(37°, 56%, 61%)</strong> and <strong>hsv(37°, 52%, 83%)</strong>, achieving a <strong>9.85:1</strong> contrast ratio with dark text (ideal for primary buttons) and generating a full 100–900 tint/shade ramp ready for design tokens.</p>
+</section>
+
+<section>
+  <h2>Print Ink Limit &amp; Color Space Reference Matrix</h2>
+  <p>Reference these standard media ceilings when preparing brand manuals, packaging dielines, and digital style guides:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Output Medium</th>
+          <th scope="col">Primary Model</th>
+          <th scope="col">Max Safe TAC</th>
+          <th scope="col">Recommended Black Recipe</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Websites, Apps &amp; Social Media</td>
+          <td>HEX / sRGB / HSL</td>
+          <td dir="ltr">N/A (Light)</td>
+          <td dir="ltr">#191C22 or #111111</td>
+        </tr>
+        <tr>
+          <td>Coated Offset (Brochures, Cards)</td>
+          <td>CMYK (FOGRA39 / GRACoL)</td>
+          <td dir="ltr">300%</td>
+          <td dir="ltr">Rich Black: C40 M30 Y30 K100 (200%)</td>
+        </tr>
+        <tr>
+          <td>Uncoated Stationery &amp; Books</td>
+          <td>CMYK (Uncoated)</td>
+          <td dir="ltr">240% &ndash; 260%</td>
+          <td dir="ltr">Body Text: C0 M0 Y0 K100 (100%)</td>
+        </tr>
+        <tr>
+          <td>Newsprint / Kraft Packaging</td>
+          <td>CMYK (High Absorption)</td>
+          <td dir="ltr">220% &ndash; 240%</td>
+          <td dir="ltr">C0 M0 Y0 K100 (avoid heavy builds)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Common Print &amp; Digital Color Mistakes and Pro Tips</h2>
+  <ul>
+    <li><strong>Using Four-Color Registration Black for Text:</strong> Setting small typography to <code>C100 M100 Y100 K100</code> (400% TAC) causes blurry colored halos and soaked paper. Always use pure <code>K:100%</code> for body copy.</li>
+    <li><strong>Assuming Screen Neons Match Print Inks:</strong> Electric greens and cobalt blues exceed CMYK gamut. Check the gamut note here and request a physical press proof before approving brand packaging.</li>
+    <li><strong>Completing Your Pre-Press &amp; Accessibility Pipeline:</strong> Pair converted color codes with our <a href="/tools/brand-color-wcag-checker/">Brand Color &amp; WCAG Contrast Checker</a> and <a href="/tools/print-dpi-bleed-calculator/">Print Size, DPI &amp; Bleed Calculator</a> inside our <a href="/graphic-design/">Graphic Design hub</a>.</li>
+  </ul>
+  <p>For commercial offset runs, confirm final ICC profiles with your print house; see our <a href="/disclaimer/">Disclaimer</a>.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>Why do bright RGB colors look slightly muted when converted to CMYK?</h3>
+  <p>RGB is an additive light model used by backlit screens that can produce neon greens, electric blues, and vivid magentas. CMYK is a subtractive ink model on physical paper with a narrower color gamut, so out-of-gamut screen tones naturally shift slightly softer in print.</p>
+
+  <h3>What is Total Ink Coverage (TAC) and why do printers limit it?</h3>
+  <p>Total Ink Coverage (TAC) equals the sum of Cyan, Magenta, Yellow, and Black percentages (C + M + Y + K). Exceeding 300% on coated offset paper or 240% on uncoated stock causes slow drying, ink smudging, and paper warping.</p>
+
+  <h3>Should I use 100% K or Rich Black for large dark backgrounds in print?</h3>
+  <p>Keep small body text at 100% K only (C:0 M:0 Y:0 K:100) so letters stay razor-sharp without registration halos. For large dark areas, printers recommend a balanced Rich Black such as C:40 M:30 Y:30 K:100 (TAC 200%) for deeper velvet tone.</p>
+
+  <h3>What is the difference between HSL and HSV (HSB) color models?</h3>
+  <p>Both use Hue (0°–360°), but HSL places pure white at 100% Lightness and pure saturated colors at 50% Lightness, making CSS tint/shade ramps intuitive. HSV (or HSB in Photoshop) places pure saturated colors at 100% Brightness/Value and 100% Saturation.</p>
+
+  <h3>Does browser CMYK conversion replace a print house ICC profile?</h3>
+  <p>Mathematical CMYK conversion provides an exact baseline for brand guidelines and quick pre-press checks, but final commercial press production should always confirm color proofs using your printer's specific ICC profile (such as FOGRA39 or GRACoL).</p>
+</section>

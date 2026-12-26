@@ -1,0 +1,154 @@
+<div class="cconv-app" id="cconv-app">
+  <div class="cconv-print-header">
+    <p class="cconv-print-title">{{i18n.printTitle}}</p>
+    <p class="cconv-print-meta" id="cconv-print-meta">{{i18n.printGen}}</p>
+  </div>
+
+  <div class="cconv-toolbar">
+    <div class="cconv-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="cconv-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="cconv-preset-btn is-active" data-cconv-preset="gold" aria-pressed="true">{{i18n.presetGold}}</button>
+      <button type="button" class="cconv-preset-btn" data-cconv-preset="obsidian" aria-pressed="false">{{i18n.presetObsidian}}</button>
+      <button type="button" class="cconv-preset-btn" data-cconv-preset="richblack" aria-pressed="false">{{i18n.presetRichBlack}}</button>
+      <button type="button" class="cconv-preset-btn" data-cconv-preset="cyan" aria-pressed="false">{{i18n.presetCyan}}</button>
+      <button type="button" class="cconv-preset-btn" data-cconv-preset="crimson" aria-pressed="false">{{i18n.presetCrimson}}</button>
+      <button type="button" class="cconv-preset-btn" data-cconv-preset="forest" aria-pressed="false">{{i18n.presetForest}}</button>
+    </div>
+    <div class="cconv-toolbar-actions">
+      <button type="button" class="cconv-util-btn" id="cconv-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="cconv-util-btn cconv-util-muted" id="cconv-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="cconv-alert" id="cconv-alert" role="alert" hidden></div>
+
+  <!-- Live Hero Swatch + TAC Pre-Press Panel -->
+  <div class="cconv-hero-grid">
+    <div class="cconv-swatch-hero" id="cconv-hero-swatch">
+      <strong class="cconv-hero-hex" id="cconv-hero-hex" dir="ltr">#D4AA65</strong>
+      <div class="cconv-hero-contrast">
+        <span class="cconv-cr-chip cconv-cr-white" id="cconv-cr-white" dir="ltr">{{i18n.contrastWhite}}: 2.13:1</span>
+        <span class="cconv-cr-chip cconv-cr-black" id="cconv-cr-black" dir="ltr">{{i18n.contrastBlack}}: 9.85:1</span>
+      </div>
+    </div>
+
+    <div class="cconv-card cconv-tac-card" aria-live="polite">
+      <h2 class="cconv-card-title">{{i18n.tacTitle}}</h2>
+      <div class="cconv-tac-row">
+        <span class="cconv-tac-label">{{i18n.tacLabel}}</span>
+        <strong class="cconv-tac-val" id="cconv-out-tac" dir="ltr">89%</strong>
+      </div>
+      <div class="cconv-tac-bar-track" aria-hidden="true">
+        <div class="cconv-tac-bar-fill" id="cconv-tac-bar"></div>
+      </div>
+      <p class="cconv-tac-status" id="cconv-tac-status">{{i18n.tacSafe}}</p>
+      <div class="cconv-tac-foot">
+        <p class="cconv-gamut-note" id="cconv-gamut-note">{{i18n.gamutSafe}}</p>
+        <button type="button" class="cconv-btn-primary cconv-clamp-btn" id="cconv-clamp-tac" hidden>{{i18n.btnClampTac}}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 Bidirectional Color Model Cards -->
+  <form class="cconv-models-grid" id="cconv-form" novalidate>
+    <div class="cconv-card">
+      <h2 class="cconv-card-title">{{i18n.secHexRgb}}</h2>
+      <div class="cconv-hex-row">
+        <label for="cconv-picker" class="sr-only">{{i18n.lblPicker}}</label>
+        <input type="color" id="cconv-picker" value="#D4AA65" class="cconv-picker">
+        <div class="cconv-field cconv-grow">
+          <label for="cconv-hex">{{i18n.lblHex}}</label>
+          <input type="text" id="cconv-hex" value="#D4AA65" maxlength="7" class="cconv-input" dir="ltr" spellcheck="false">
+        </div>
+      </div>
+      <div class="cconv-3col">
+        <div class="cconv-field">
+          <label for="cconv-r">{{i18n.lblR}}</label>
+          <input type="number" id="cconv-r" min="0" max="255" step="1" value="212" class="cconv-input" dir="ltr">
+        </div>
+        <div class="cconv-field">
+          <label for="cconv-g">{{i18n.lblG}}</label>
+          <input type="number" id="cconv-g" min="0" max="255" step="1" value="170" class="cconv-input" dir="ltr">
+        </div>
+        <div class="cconv-field">
+          <label for="cconv-b">{{i18n.lblB}}</label>
+          <input type="number" id="cconv-b" min="0" max="255" step="1" value="101" class="cconv-input" dir="ltr">
+        </div>
+      </div>
+    </div>
+
+    <div class="cconv-card">
+      <h2 class="cconv-card-title">{{i18n.secCmyk}}</h2>
+      <div class="cconv-2col">
+        <div class="cconv-field">
+          <label for="cconv-c">{{i18n.lblC}}</label>
+          <input type="number" id="cconv-c" min="0" max="100" step="1" value="0" class="cconv-input" dir="ltr">
+        </div>
+        <div class="cconv-field">
+          <label for="cconv-m">{{i18n.lblM}}</label>
+          <input type="number" id="cconv-m" min="0" max="100" step="1" value="20" class="cconv-input" dir="ltr">
+        </div>
+        <div class="cconv-field">
+          <label for="cconv-y">{{i18n.lblY}}</label>
+          <input type="number" id="cconv-y" min="0" max="100" step="1" value="52" class="cconv-input" dir="ltr">
+        </div>
+        <div class="cconv-field">
+          <label for="cconv-k">{{i18n.lblK}}</label>
+          <input type="number" id="cconv-k" min="0" max="100" step="1" value="17" class="cconv-input" dir="ltr">
+        </div>
+      </div>
+    </div>
+
+    <div class="cconv-card">
+      <h2 class="cconv-card-title">{{i18n.secHsl}}</h2>
+      <div class="cconv-3col">
+        <div class="cconv-field">
+          <label for="cconv-h">{{i18n.lblH}}</label>
+          <input type="number" id="cconv-h" min="0" max="360" step="1" value="37" class="cconv-input" dir="ltr">
+        </div>
+        <div class="cconv-field">
+          <label for="cconv-s">{{i18n.lblS}}</label>
+          <input type="number" id="cconv-s" min="0" max="100" step="1" value="56" class="cconv-input" dir="ltr">
+        </div>
+        <div class="cconv-field">
+          <label for="cconv-l">{{i18n.lblL}}</label>
+          <input type="number" id="cconv-l" min="0" max="100" step="1" value="61" class="cconv-input" dir="ltr">
+        </div>
+      </div>
+      <div class="cconv-hsv-box">
+        <span>{{i18n.hsvReadout}}</span>
+        <strong id="cconv-out-hsv" dir="ltr">hsv(37°, 52%, 83%)</strong>
+      </div>
+    </div>
+  </form>
+
+  <!-- Copyable Code Snippets -->
+  <div class="cconv-card">
+    <h2 class="cconv-card-title">{{i18n.cssSnippetsTitle}}</h2>
+    <div class="cconv-snippets-grid" id="cconv-snippets"></div>
+  </div>
+
+  <!-- 9-Step Tints & Shades Ramp -->
+  <div class="cconv-card">
+    <h2 class="cconv-card-title">{{i18n.rampTitle}}</h2>
+    <div class="cconv-ramp-grid" id="cconv-ramp"></div>
+  </div>
+
+  <!-- Export Bar -->
+  <div class="cconv-export-bar">
+    <div class="cconv-export-actions">
+      <button type="button" class="cconv-btn-primary" id="cconv-copy-all">{{i18n.btnCopyAll}}</button>
+      <button type="button" class="cconv-btn-secondary" id="cconv-copy-css">{{i18n.btnCopyCss}}</button>
+      <button type="button" class="cconv-btn-secondary" id="cconv-csv">{{i18n.btnCsv}}</button>
+      <button type="button" class="cconv-btn-secondary" id="cconv-svg">{{i18n.btnSvg}}</button>
+      <button type="button" class="cconv-btn-secondary" id="cconv-print">{{i18n.btnPrint}}</button>
+    </div>
+    <p class="cconv-feedback" id="cconv-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>

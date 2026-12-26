@@ -1,0 +1,124 @@
+<div class="exch-app" id="exch-app">
+  <div class="exch-toolbar">
+    <div class="exch-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="exch-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="exch-preset-btn is-active" data-exch-preset="rev" aria-pressed="true">{{i18n.presetRev}}</button>
+      <button type="button" class="exch-preset-btn" data-exch-preset="roas" aria-pressed="false">{{i18n.presetRoas}}</button>
+      <button type="button" class="exch-preset-btn" data-exch-preset="budget" aria-pressed="false">{{i18n.presetBudget}}</button>
+    </div>
+    <div class="exch-toolbar-actions">
+      <button type="button" class="exch-util-btn" id="exch-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="exch-util-btn exch-util-muted" id="exch-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="exch-alert" id="exch-alert" role="alert" hidden></div>
+
+  <div class="exch-workspace">
+    <!-- Left Column: Controls & Data Editor -->
+    <form class="exch-sidebar" id="exch-form" novalidate>
+      <div class="exch-card">
+        <h2 class="exch-card-title">{{i18n.secChartConfig}}</h2>
+        <div class="exch-fields">
+          <div class="exch-field exch-full">
+            <label for="exch-type">{{i18n.lblType}}</label>
+            <select id="exch-type" class="exch-input">
+              <option value="bar" selected>{{i18n.typeBar}}</option>
+              <option value="hbar">{{i18n.typeHbar}}</option>
+              <option value="line">{{i18n.typeLine}}</option>
+              <option value="donut">{{i18n.typeDonut}}</option>
+            </select>
+          </div>
+          <div class="exch-field exch-full">
+            <label for="exch-theme">{{i18n.lblTheme}}</label>
+            <select id="exch-theme" class="exch-input">
+              <option value="obsidian" selected>{{i18n.themeObsidian}}</option>
+              <option value="porcelain">{{i18n.themePorcelain}}</option>
+              <option value="mono">{{i18n.themeMono}}</option>
+            </select>
+          </div>
+          <div class="exch-field exch-full">
+            <label for="exch-aspect">{{i18n.lblAspect}}</label>
+            <select id="exch-aspect" class="exch-input">
+              <option value="16:9" selected>{{i18n.asp169}}</option>
+              <option value="4:3">{{i18n.asp43}}</option>
+              <option value="1:1">{{i18n.asp11}}</option>
+            </select>
+          </div>
+          <div class="exch-field exch-full">
+            <label for="exch-title">{{i18n.lblTitle}}</label>
+            <input id="exch-title" type="text" value="{{i18n.defaultTitle}}" class="exch-input">
+          </div>
+          <div class="exch-field exch-full">
+            <label for="exch-sub">{{i18n.lblSub}}</label>
+            <input id="exch-sub" type="text" value="{{i18n.defaultSub}}" class="exch-input">
+          </div>
+          <div class="exch-field exch-full">
+            <label for="exch-source">{{i18n.lblSource}}</label>
+            <input id="exch-source" type="text" value="{{i18n.defaultSource}}" class="exch-input">
+          </div>
+          <div class="exch-field">
+            <label for="exch-prefix">{{i18n.lblPrefix}}</label>
+            <input id="exch-prefix" type="text" value="$" maxlength="6" class="exch-input" dir="ltr">
+          </div>
+          <div class="exch-field">
+            <label for="exch-suffix">{{i18n.lblSuffix}}</label>
+            <input id="exch-suffix" type="text" value="K" maxlength="6" class="exch-input" dir="ltr">
+          </div>
+        </div>
+        <div class="exch-checks">
+          <label class="exch-check" for="exch-opt-labels"><input type="checkbox" id="exch-opt-labels" checked><span>{{i18n.optLabels}}</span></label>
+          <label class="exch-check" for="exch-opt-grid"><input type="checkbox" id="exch-opt-grid" checked><span>{{i18n.optGrid}}</span></label>
+        </div>
+      </div>
+
+      <div class="exch-card">
+        <div class="exch-data-head">
+          <h2 class="exch-card-title">{{i18n.secData}}</h2>
+          <button type="button" class="exch-util-btn exch-mini-add" id="exch-add-row">+ {{i18n.btnAddRow}}</button>
+        </div>
+        <div class="exch-sort-bar">
+          <button type="button" class="exch-util-btn exch-mini-add" id="exch-sort-desc">{{i18n.btnSortDesc}}</button>
+          <button type="button" class="exch-util-btn exch-mini-add" id="exch-sort-asc">{{i18n.btnSortAsc}}</button>
+        </div>
+        <div class="exch-rows" id="exch-rows"></div>
+
+        <div class="exch-paste-box">
+          <div class="exch-paste-head">
+            <label for="exch-csv-paste">{{i18n.lblPasteCsv}}</label>
+            <div>
+              <button type="button" class="exch-util-btn exch-mini-add" id="exch-csv-upload">{{i18n.btnUploadCsv}}</button>
+              <label for="exch-csv-file" class="sr-only">{{i18n.btnUploadCsv}}</label>
+              <input type="file" id="exch-csv-file" accept=".csv,.tsv,.txt,text/csv,text/plain" class="sr-only">
+            </div>
+          </div>
+          <textarea id="exch-csv-paste" class="exch-textarea" rows="3" dir="ltr" placeholder="Q1 2026, 145&#10;Q2 2026, 182"></textarea>
+          <button type="button" class="exch-btn-secondary exch-apply-csv" id="exch-apply-csv">{{i18n.btnApplyCsv}}</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Right Column: Live Executive Chart Stage + Exports -->
+    <div class="exch-stage-col">
+      <div class="exch-stage-card">
+        <div class="exch-svg-stage" id="exch-svg-stage" dir="ltr" aria-live="polite"></div>
+      </div>
+
+      <div class="exch-export-bar">
+        <div class="exch-export-actions">
+          <button type="button" class="exch-btn-primary" id="exch-dl-png">{{i18n.btnDlPng}}</button>
+          <button type="button" class="exch-btn-secondary" id="exch-dl-svg">{{i18n.btnDlSvg}}</button>
+          <button type="button" class="exch-btn-secondary" id="exch-dl-csv">{{i18n.btnDlCsv}}</button>
+          <button type="button" class="exch-btn-secondary" id="exch-print">{{i18n.btnPrint}}</button>
+        </div>
+        <p class="exch-feedback" id="exch-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</div>

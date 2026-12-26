@@ -1,0 +1,129 @@
+<div class="csvc-app" id="csvc-app">
+  <div class="csvc-toolbar">
+    <div class="csvc-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="csvc-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="csvc-preset-btn is-active" data-csvc-preset="orders" aria-pressed="true">{{i18n.presetOrders}}</button>
+      <button type="button" class="csvc-preset-btn" data-csvc-preset="leads" aria-pressed="false">{{i18n.presetLeads}}</button>
+    </div>
+    <div class="csvc-toolbar-actions">
+      <button type="button" class="csvc-util-btn" id="csvc-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="csvc-util-btn csvc-util-muted" id="csvc-clear">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="csvc-alert" id="csvc-alert" role="alert" hidden></div>
+
+  <!-- Input & Cleaning Pipeline Controls (Supports Drag & Drop) -->
+  <div class="csvc-card csvc-drop-area" id="csvc-drop-area">
+    <div class="csvc-input-head">
+      <div>
+        <label for="csvc-raw" class="csvc-main-label">{{i18n.lblInput}}</label>
+        <p class="csvc-drop-hint">{{i18n.dropHint}}</p>
+      </div>
+      <div>
+        <button type="button" class="csvc-btn-secondary" id="csvc-upload-btn">{{i18n.btnUpload}}</button>
+        <label for="csvc-file" class="sr-only">{{i18n.btnUpload}}</label>
+        <input type="file" id="csvc-file" accept=".csv,.tsv,.txt,text/csv,text/plain" class="sr-only">
+      </div>
+    </div>
+    <textarea id="csvc-raw" class="csvc-textarea" rows="7" dir="ltr" spellcheck="false"></textarea>
+
+    <div class="csvc-controls-row">
+      <div class="csvc-field">
+        <label for="csvc-delim">{{i18n.lblDelimiter}}</label>
+        <select id="csvc-delim" class="csvc-input">
+          <option value="auto" selected>{{i18n.delimAuto}}</option>
+          <option value=",">{{i18n.delimComma}}</option>
+          <option value=";">{{i18n.delimSemi}}</option>
+          <option value="tab">{{i18n.delimTab}}</option>
+          <option value="|">{{i18n.delimPipe}}</option>
+        </select>
+      </div>
+      <div class="csvc-field">
+        <label for="csvc-dedupe-col">{{i18n.lblDedupeCol}}</label>
+        <select id="csvc-dedupe-col" class="csvc-input">
+          <option value="__all__">{{i18n.dedupeAll}}</option>
+        </select>
+      </div>
+      <div class="csvc-field">
+        <label for="csvc-dedupe-strat">{{i18n.lblDedupeStrategy}}</label>
+        <select id="csvc-dedupe-strat" class="csvc-input">
+          <option value="first" selected>{{i18n.keepFirst}}</option>
+          <option value="last">{{i18n.keepLast}}</option>
+        </select>
+      </div>
+      <div class="csvc-field">
+        <label for="csvc-null-fill">{{i18n.lblNullFill}}</label>
+        <input type="text" id="csvc-null-fill" class="csvc-input" placeholder="" dir="ltr">
+      </div>
+    </div>
+
+    <div class="csvc-checks-grid">
+      <label class="csvc-check" for="csvc-opt-header"><input type="checkbox" id="csvc-opt-header" checked><span>{{i18n.optHeader}}</span></label>
+      <label class="csvc-check" for="csvc-opt-trim"><input type="checkbox" id="csvc-opt-trim" checked><span>{{i18n.optTrim}}</span></label>
+      <label class="csvc-check" for="csvc-opt-collapse"><input type="checkbox" id="csvc-opt-collapse" checked><span>{{i18n.optCollapse}}</span></label>
+      <label class="csvc-check" for="csvc-opt-empty"><input type="checkbox" id="csvc-opt-empty" checked><span>{{i18n.optEmptyRows}}</span></label>
+      <label class="csvc-check" for="csvc-opt-dedupe"><input type="checkbox" id="csvc-opt-dedupe" checked><span>{{i18n.optDedupe}}</span></label>
+      <label class="csvc-check" for="csvc-opt-nulls"><input type="checkbox" id="csvc-opt-nulls" checked><span>{{i18n.optNulls}}</span></label>
+      <label class="csvc-check" for="csvc-opt-email"><input type="checkbox" id="csvc-opt-email" checked><span>{{i18n.optLowerEmail}}</span></label>
+      <label class="csvc-check" for="csvc-opt-curr"><input type="checkbox" id="csvc-opt-curr"><span>{{i18n.optStripCurr}}</span></label>
+    </div>
+  </div>
+
+  <!-- Live Stats Strip -->
+  <div class="csvc-stats-grid" aria-live="polite">
+    <div class="csvc-stat"><span>{{i18n.statOrigRows}}</span><strong id="csvc-st-orig" dir="ltr">0</strong></div>
+    <div class="csvc-stat"><span>{{i18n.statCleanRows}}</span><strong id="csvc-st-clean" dir="ltr">0</strong></div>
+    <div class="csvc-stat"><span>{{i18n.statRemoved}}</span><strong id="csvc-st-rem" dir="ltr">0</strong></div>
+    <div class="csvc-stat"><span>{{i18n.statFixedCells}}</span><strong id="csvc-st-fixed" dir="ltr">0</strong></div>
+    <div class="csvc-stat csvc-stat-accent"><span>{{i18n.statHealth}}</span><strong id="csvc-st-health" dir="ltr">0%</strong></div>
+  </div>
+
+  <!-- Column Quality Audit Table -->
+  <div class="csvc-card">
+    <h2 class="csvc-subhead">{{i18n.auditTitle}}</h2>
+    <div class="table-scroll">
+      <table class="csvc-table">
+        <thead>
+          <tr>
+            <th scope="col">{{i18n.colName}}</th>
+            <th scope="col">{{i18n.colType}}</th>
+            <th scope="col">{{i18n.colFilled}}</th>
+            <th scope="col">{{i18n.colMissing}}</th>
+            <th scope="col">{{i18n.colUnique}}</th>
+            <th scope="col">{{i18n.colScore}}</th>
+          </tr>
+        </thead>
+        <tbody id="csvc-audit-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Cleaned Data Preview Table -->
+  <div class="csvc-card">
+    <h2 class="csvc-subhead">{{i18n.previewTitle}}</h2>
+    <div class="table-scroll">
+      <table class="csvc-table">
+        <thead id="csvc-prev-head"></thead>
+        <tbody id="csvc-prev-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Export Bar -->
+  <div class="csvc-export-bar">
+    <div class="csvc-export-actions">
+      <button type="button" class="csvc-btn-primary" id="csvc-dl-csv">{{i18n.btnDlCsv}}</button>
+      <button type="button" class="csvc-btn-secondary" id="csvc-dl-json">{{i18n.btnDlJson}}</button>
+      <button type="button" class="csvc-btn-secondary" id="csvc-dl-audit">{{i18n.btnDlAudit}}</button>
+      <button type="button" class="csvc-btn-secondary" id="csvc-copy-csv">{{i18n.btnCopyCsv}}</button>
+    </div>
+    <p class="csvc-feedback" id="csvc-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>

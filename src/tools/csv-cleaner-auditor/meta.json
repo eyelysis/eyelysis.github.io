@@ -1,0 +1,203 @@
+{
+  "slug": "csv-cleaner-auditor",
+  "category": "data-analytics",
+  "version": "1.1.0",
+  "titleEn": "CSV Data Cleaner & Quality Auditor — Client-Side | Eyelysis",
+  "titleAr": "منظف ومدقق ملفات CSV وإزالة التكرار محلياً | Eyelysis",
+  "h1En": "CSV Data Cleaner & Quality Auditor",
+  "h1Ar": "منظف ومدقق ملفات CSV وإزالة التكرار",
+  "descriptionEn": "Clean dirty CSV files locally: deduplicate rows, trim spaces, normalize nulls and emails, audit column quality, and export Excel UTF-8 BOM CSV.",
+  "descriptionAr": "نظّف ملفات CSV محلياً 100%: أزل الصفوف المكررة والفارغة، نظّف المسافات والقيم الناقصة، افحص جودة الأعمدة، وصدّر CSV متوافقاً مع Excel بالعربية أو JSON.",
+  "summaryEn": "Upload or paste messy CSV/TSV files to run RFC 4180 parsing, deduplication, whitespace and null standardization, column-by-column quality scoring, and Excel-ready UTF-8 BOM export.",
+  "summaryAr": "ارفع أو الصق ملفات CSV الفوضوية لتنظيف المسافات وإزالة التكرارات وتوحيد القيم المفقودة وتقييم جودة كل عمود مع تصدير فوري لملفات CSV متوافقة مع Excel بالعربية وJSON.",
+  "keywordsEn": [
+    "CSV cleaner online private",
+    "remove duplicate rows CSV browser",
+    "CSV data quality auditor",
+    "fix Arabic CSV encoding Excel BOM",
+    "clean spreadsheet data client side",
+    "CSV to JSON cleaner"
+  ],
+  "keywordsAr": [
+    "منظف ملفات CSV",
+    "إزالة التكرار من CSV",
+    "تدقيق جودة البيانات CSV",
+    "حل مشكلة العربي في CSV إكسل",
+    "تنظيف جداول البيانات محلياً",
+    "تحويل CSV إلى JSON"
+  ],
+  "ogImage": "/assets/img/og/csv-cleaner-auditor.png",
+  "thumbnail": "/assets/img/tools/csv-cleaner-auditor.webp",
+  "relatedSlugs": [
+    "sql-formatter-csv-converter",
+    "roas-ad-profit-calculator",
+    "profit-margin-breakeven-calculator",
+    "sample-size-ab-test-calculator"
+  ],
+  "faqEn": [
+    {
+      "q": "Does this CSV cleaner upload my spreadsheet files to a server?",
+      "a": "No. Parsing, deduplication, whitespace trimming, column type profiling, and UTF-8 BOM CSV or JSON exports run 100% locally in your browser's memory, so sensitive customer and financial records never leave your device."
+    },
+    {
+      "q": "Why does the downloaded CSV include a UTF-8 BOM character?",
+      "a": "Microsoft Excel on Windows often scrambles Arabic, French, or accented UTF-8 characters when opening standard CSV files. Prepending the invisible UTF-8 BOM (U+FEFF) signals Excel to display every Arabic and international character cleanly."
+    },
+    {
+      "q": "Can it handle commas and line breaks inside quoted CSV cells?",
+      "a": "Yes. The built-in RFC 4180 stateful parser correctly tracks double-quoted fields, escaped double quotes (\"\"), embedded commas, and Windows CRLF or Unix LF line endings without splitting addresses or notes into broken columns."
+    },
+    {
+      "q": "How does deduplicating by a key column differ from exact row deduplication?",
+      "a": "Exact row deduplication removes rows only when every single cell matches identically. Key-column deduplication (such as matching by Email or Order ID) keeps the first occurrence and strips repeat records even if timestamps or secondary fields differ."
+    },
+    {
+      "q": "How large a CSV file can I clean in the browser?",
+      "a": "The tool smoothly cleans tens of thousands of rows inside modern desktop and mobile browsers (previewing the first 50 cleaned rows while exporting the complete cleaned dataset without row truncation)."
+    }
+  ],
+  "faqAr": [
+    {
+      "q": "هل يرفع منظف CSV ملفات جداولي أو بيانات عملائي إلى أي خادم خارجي؟",
+      "a": "لا، تتم جميع عمليات قراءة الملف، إزالة التكرار، تنظيف المسافات، فحص أنواع الأعمدة، وتصدير ملف CSV أو JSON محلياً بنسبة 100% داخل ذاكرة متصفحك، فلا تغادر بياناتك الحساسة جهازك إطلاقاً."
+    },
+    {
+      "q": "لماذا يُضيف ملف CSV المُصدّر ترميز UTF-8 BOM تلقائياً؟",
+      "a": "يفتح برنامج Microsoft Excel على نظام ويندوز ملفات CSV القياسية أحياناً برموز عربية غير مفهومة. إضافة علامة UTF-8 BOM الخفية (U+FEFF) في بداية الملف تُجبر Excel على عرض النصوص العربية بوضوح تام فور النقر."
+    },
+    {
+      "q": "هل تتعامل الأداة بدقة مع الفواصل الموجودة داخل علامات التنصيص في العناوين؟",
+      "a": "نعم، يلتزم المحلّل المدمج بمعيار RFC 4180 الذي يقرأ الحقول المحصورة بعلامات تنصيص مزدوجة وعلامات التنصيص المهربة (\"\") وأسطر CRLF/LF دون كسر الأعمدة."
+    },
+    {
+      "q": "ما الفرق بين إزالة الصفوف المتطابقة وإزالة التكرار حسب عمود مفتاحي؟",
+      "a": "إزالة الصفوف المتطابقة تحذف الصف فقط إذا تطابقت جميع خلاياه تماماً، بينما إزالة التكرار حسب عمود محدد (مثل البريد الإلكتروني أو رقم الطلب) تحتفظ بأول سجل وتحذف التكرارات حتى لو اختلفت بقية الأعمدة."
+    },
+    {
+      "q": "ما حجم ملفات CSV التي يمكن تنظيفها داخل المتصفح؟",
+      "a": "تعالج الأداة عشرات الآلاف من الصفوف بسلاسة داخل المتصفحات الحديثة، مع عرض أول 50 صفاً في المعاينة السريعة وتصدير كامل البيانات النظيفة دون أي اقتطاع."
+    }
+  ],
+  "uiStrings": {
+    "en": {
+      "presetsLabel": "Dirty Sample Datasets",
+      "presetOrders": "Dirty E-Commerce Orders",
+      "presetLeads": "Messy Bilingual Leads",
+      "btnLoadSample": "Load Sample",
+      "btnReset": "Clear All",
+      "lblInput": "Paste Raw CSV / TSV or Upload a Local File",
+      "btnUpload": "Upload CSV File",
+      "lblDelimiter": "Delimiter",
+      "delimAuto": "Auto-Detect",
+      "delimComma": "Comma (,)",
+      "delimSemi": "Semicolon (;)",
+      "delimTab": "Tab (TSV)",
+      "delimPipe": "Pipe (|)",
+      "lblDedupeCol": "Deduplicate Scope",
+      "dedupeAll": "Exact Full Row",
+      "optHeader": "First row is header",
+      "optTrim": "Trim leading/trailing whitespace",
+      "optCollapse": "Collapse multiple internal spaces",
+      "optEmptyRows": "Remove empty rows",
+      "optDedupe": "Remove duplicate rows",
+      "optNulls": "Standardize missing tokens (N/A, null, -)",
+      "optLowerEmail": "Lowercase email addresses",
+      "optStripCurr": "Strip currency symbols ($ ,) from numbers",
+      "lblNullFill": "Replace Missing With (blank = empty)",
+      "statOrigRows": "Original Data Rows",
+      "statCleanRows": "Cleaned Rows",
+      "statRemoved": "Duplicates / Empty Removed",
+      "statFixedCells": "Cells Normalized",
+      "statHealth": "Dataset Health Score",
+      "auditTitle": "Column-by-Column Data Quality Audit",
+      "colName": "Column",
+      "colType": "Inferred Type",
+      "colFilled": "Filled",
+      "colMissing": "Missing (%)",
+      "colUnique": "Unique",
+      "colScore": "Completeness",
+      "typeNumber": "Number",
+      "typeEmail": "Email",
+      "typeDate": "Date",
+      "typeText": "Text",
+      "typeEmpty": "Empty",
+      "previewTitle": "Cleaned Data Preview (First 50 Rows)",
+      "emptyState": "Paste CSV text or click Load Sample to inspect cleaning metrics and column quality.",
+      "btnDlCsv": "Download Cleaned CSV (Excel BOM)",
+      "btnDlJson": "Download JSON",
+      "btnDlAudit": "Export Audit Report CSV",
+      "btnCopyCsv": "Copy Cleaned CSV",
+      "fbCopied": "Cleaned CSV copied to clipboard.",
+      "fbCopyErr": "Clipboard blocked. Please copy manually.",
+      "fbDlCsv": "Excel-ready UTF-8 BOM CSV downloaded.",
+      "fbDlJson": "Cleaned JSON downloaded.",
+      "fbDlAudit": "Column quality audit CSV downloaded.",
+      "errFileEmpty": "Uploaded file is empty or unreadable.",
+      "errFileLarge": "File exceeds 15 MB browser safety limit.",
+      "lblDedupeStrategy": "Duplicate Handling",
+      "keepFirst": "Keep First Row",
+      "keepLast": "Keep Last Row",
+      "dropHint": "Tip: Drag & drop a .csv or .tsv file directly onto this box"
+    },
+    "ar": {
+      "presetsLabel": "ملفات تجريبية متسخة",
+      "presetOrders": "طلبات متجر إلكتروني غير منظفة",
+      "presetLeads": "قائمة عملاء ثنائية اللغة",
+      "btnLoadSample": "تحميل مثال جاهز",
+      "btnReset": "مسح الكل",
+      "lblInput": "الصق نص CSV / TSV الخام أو ارفع ملفاً محلياً",
+      "btnUpload": "رفع ملف CSV",
+      "lblDelimiter": "الفاصل (Delimiter)",
+      "delimAuto": "كشف تلقائي",
+      "delimComma": "فاصلة (,)",
+      "delimSemi": "فاصلة منقوطة (;)",
+      "delimTab": "مسافة جدولية (TSV)",
+      "delimPipe": "شرطة عمودية (|)",
+      "lblDedupeCol": "نطاق إزالة التكرار",
+      "dedupeAll": "تطابق الصف بالكامل",
+      "optHeader": "الصف الأول يحتوي أسماء الأعمدة",
+      "optTrim": "حذف المسافات الزائدة في البداية والنهاية",
+      "optCollapse": "دمج المسافات المكررة داخل النص",
+      "optEmptyRows": "حذف الصفوف الفارغة تماماً",
+      "optDedupe": "إزالة الصفوف المكررة",
+      "optNulls": "توحيد القيم المفقودة (N/A, null, -)",
+      "optLowerEmail": "توحيد حالة أحرف البريد الإلكتروني (lowercase)",
+      "optStripCurr": "إزالة رموز العملات ($ ,) من الأرقام",
+      "lblNullFill": "استبدال القيم الناقصة بـ (فارغ = خلية فارغة)",
+      "statOrigRows": "الصفوف الأصلية",
+      "statCleanRows": "الصفوف بعد التنظيف",
+      "statRemoved": "المكرر / الفارغ المحذوف",
+      "statFixedCells": "الخلايا المُصحّحة",
+      "statHealth": "مؤشر صحة البيانات",
+      "auditTitle": "تقرير تدقيق جودة البيانات لكل عمود",
+      "colName": "العمود",
+      "colType": "النوع المستنتج",
+      "colFilled": "الممتلئ",
+      "colMissing": "المفقود (%)",
+      "colUnique": "القيم الفريدة",
+      "colScore": "الاكتمال",
+      "typeNumber": "رقمي",
+      "typeEmail": "بريد إلكتروني",
+      "typeDate": "تاريخ",
+      "typeText": "نصي",
+      "typeEmpty": "فارغ",
+      "previewTitle": "معاينة البيانات بعد التنظيف (أول 50 صفاً)",
+      "emptyState": "الصق بيانات CSV أو اضغط «تحميل مثال جاهز» لبدء التنظيف وتقييم جودة الأعمدة.",
+      "btnDlCsv": "تنزيل CSV نظيف (متوافق مع Excel)",
+      "btnDlJson": "تنزيل JSON",
+      "btnDlAudit": "تصدير تقرير الجودة CSV",
+      "btnCopyCsv": "نسخ CSV النظيف",
+      "fbCopied": "تم نسخ بيانات CSV النظيفة إلى الحافظة.",
+      "fbCopyErr": "تعذّر النسخ التلقائي؛ يرجى النسخ يدوياً.",
+      "fbDlCsv": "تم تنزيل ملف CSV بترميز UTF-8 BOM المتوافق مع Excel.",
+      "fbDlJson": "تم تنزيل ملف JSON النظيف.",
+      "fbDlAudit": "تم تنزيل تقرير تدقيق الأعمدة CSV.",
+      "errFileEmpty": "الملف المرفوع فارغ أو تعذّرت قراءته.",
+      "errFileLarge": "يتجاوز حجم الملف حد الأمان في المتصفح (15 ميجابايت).",
+      "lblDedupeStrategy": "سياسة التكرار",
+      "keepFirst": "الاحتفاظ بأول صف",
+      "keepLast": "الاحتفاظ بآخر صف",
+      "dropHint": "تلميح: يمكنك سحب ملف .csv أو .tsv وإفلاته مباشرة داخل هذا المربع"
+    }
+  }
+}

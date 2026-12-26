@@ -1,0 +1,245 @@
+/* EYELYSIS Tool 11 — Executive Chart Builder (Integrated Studio) */
+.exch-app {
+  --exch-success: #34D399;
+  --exch-danger: #FCA5A5;
+  --exch-danger-bg: rgba(248, 113, 113, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+[data-theme="light"] .exch-app {
+  --exch-success: #065F46;
+  --exch-danger: #991B1B;
+  --exch-danger-bg: rgba(153, 27, 27, 0.09);
+}
+
+.exch-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.exch-presets,
+.exch-toolbar-actions,
+.exch-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.exch-presets-label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+
+.exch-preset-btn,
+.exch-util-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.exch-preset-btn.is-active {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  border-color: var(--accent-primary);
+}
+
+.exch-util-muted { color: var(--text-secondary); }
+
+.exch-alert {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-inline-start: 4px solid var(--exch-danger);
+  background: var(--exch-danger-bg);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.exch-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (min-width: 980px) {
+  .exch-workspace { grid-template-columns: minmax(320px, 390px) minmax(0, 1fr); }
+}
+
+.exch-sidebar,
+.exch-stage-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.exch-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  min-width: 0;
+}
+
+.exch-card-title { font-size: 1rem; font-weight: 700; margin: 0 0 12px; color: var(--text-primary); }
+
+.exch-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.exch-full { grid-column: 1 / -1; }
+.exch-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.exch-field label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+
+.exch-input,
+.exch-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input, var(--border-strong));
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.exch-textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+
+.exch-checks { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 12px; }
+.exch-check { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-primary); cursor: pointer; }
+.exch-check input { width: 18px; height: 18px; accent-color: var(--accent-primary); }
+
+.exch-data-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 10px;
+}
+.exch-data-head .exch-card-title { margin: 0; }
+.exch-mini-add { min-height: 36px; padding: 6px 10px; font-size: 0.8rem; }
+
+.exch-rows { display: flex; flex-direction: column; gap: 8px; margin-block-end: 14px; }
+
+.exch-row-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) 40px;
+  gap: 6px;
+  align-items: center;
+}
+
+.exch-row-del {
+  min-width: 40px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.exch-row-del:hover:not(:disabled) { color: var(--exch-danger); border-color: var(--exch-danger); }
+.exch-sort-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-end: 10px;
+}
+
+.exch-paste-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.exch-row-del:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.exch-paste-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.exch-paste-box label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+.exch-apply-csv { align-self: flex-start; }
+
+.exch-stage-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  overflow: hidden;
+}
+
+.exch-svg-stage { width: 100%; }
+.exch-chart-svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+
+.exch-export-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block-start: 6px;
+}
+
+.exch-btn-primary,
+.exch-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.exch-btn-primary { background: var(--accent-primary); color: var(--accent-contrast); border: 1px solid var(--accent-primary); }
+.exch-btn-secondary { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-strong); }
+.exch-btn-primary:disabled,
+.exch-btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.exch-preset-btn:focus-visible,
+.exch-util-btn:focus-visible,
+.exch-row-del:focus-visible,
+.exch-btn-primary:focus-visible,
+.exch-btn-secondary:focus-visible,
+.exch-input:focus-visible,
+.exch-textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.exch-feedback { min-height: 1.4em; font-size: 0.86rem; font-weight: 600; color: var(--exch-success); margin: 0; }
+
+@media print {
+  .exch-app { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .exch-toolbar, .exch-sidebar, .exch-export-bar { display: none !important; }
+  .exch-workspace { grid-template-columns: 1fr !important; }
+  .exch-stage-card { border: none !important; padding: 0 !important; }
+}

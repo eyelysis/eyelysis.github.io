@@ -1,0 +1,99 @@
+<div class="infoc-app" id="infoc-app">
+  <div class="infoc-toolbar">
+    <div class="infoc-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="infoc-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="infoc-preset-btn is-active" data-infoc-preset="growth" aria-pressed="true">{{i18n.presetGrowth}}</button>
+      <button type="button" class="infoc-preset-btn" data-infoc-preset="strip" aria-pressed="false">{{i18n.presetStrip}}</button>
+      <button type="button" class="infoc-preset-btn" data-infoc-preset="grid" aria-pressed="false">{{i18n.presetGrid}}</button>
+    </div>
+    <div class="infoc-toolbar-actions">
+      <button type="button" class="infoc-util-btn" id="infoc-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="infoc-util-btn infoc-util-muted" id="infoc-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="infoc-alert" id="infoc-alert" role="alert" hidden></div>
+
+  <div class="infoc-workspace">
+    <form class="infoc-sidebar" id="infoc-form" novalidate>
+      <div class="infoc-card">
+        <h2 class="infoc-card-title">{{i18n.secStyle}}</h2>
+        <div class="infoc-fields">
+          <div class="infoc-field infoc-full">
+            <label for="infoc-layout">{{i18n.lblLayout}}</label>
+            <select id="infoc-layout" class="infoc-input">
+              <option value="hero" selected>{{i18n.layHero}}</option>
+              <option value="strip">{{i18n.layStrip}}</option>
+              <option value="grid">{{i18n.layGrid}}</option>
+            </select>
+          </div>
+          <div class="infoc-field">
+            <label for="infoc-theme">{{i18n.lblTheme}}</label>
+            <select id="infoc-theme" class="infoc-input">
+              <option value="obsidian" selected>{{i18n.thObsidian}}</option>
+              <option value="porcelain">{{i18n.thPorcelain}}</option>
+              <option value="midnight">{{i18n.thMidnight}}</option>
+            </select>
+          </div>
+          <div class="infoc-field">
+            <label for="infoc-aspect">{{i18n.lblAspect}}</label>
+            <select id="infoc-aspect" class="infoc-input">
+              <option value="16:9" selected>{{i18n.asp169}}</option>
+              <option value="1:1">{{i18n.asp11}}</option>
+              <option value="4:5">{{i18n.asp45}}</option>
+            </select>
+          </div>
+          <div class="infoc-field infoc-full">
+            <label for="infoc-accent">{{i18n.lblAccent}}</label>
+            <div class="infoc-color-row">
+              <input id="infoc-accent" type="color" value="#D4AA65" class="infoc-picker">
+              <span class="infoc-accent-hex" id="infoc-accent-hex" dir="ltr">#D4AA65</span>
+            </div>
+          </div>
+          <div class="infoc-field infoc-full">
+            <label for="infoc-tag">{{i18n.lblTag}}</label>
+            <input id="infoc-tag" type="text" class="infoc-input" maxlength="40">
+          </div>
+          <div class="infoc-field infoc-full">
+            <label for="infoc-headline">{{i18n.lblHeadline}}</label>
+            <input id="infoc-headline" type="text" class="infoc-input" maxlength="75">
+          </div>
+          <div class="infoc-field infoc-full">
+            <label for="infoc-footer">{{i18n.lblFooter}}</label>
+            <input id="infoc-footer" type="text" class="infoc-input" maxlength="85">
+          </div>
+        </div>
+      </div>
+
+      <div class="infoc-card">
+        <h2 class="infoc-card-title">{{i18n.secMetrics}}</h2>
+        <div class="infoc-metrics-editor" id="infoc-metrics-editor"></div>
+        <div class="infoc-field" id="infoc-spark-wrap">
+          <label for="infoc-spark">{{i18n.lblSpark}}</label>
+          <input id="infoc-spark" type="text" class="infoc-input" dir="ltr" value="18, 24, 29, 35, 42, 56, 68, 84">
+        </div>
+      </div>
+    </form>
+
+    <div class="infoc-stage-col">
+      <div class="infoc-stage-card">
+        <div class="infoc-svg-stage" id="infoc-svg-stage" dir="ltr" aria-live="polite"></div>
+      </div>
+      <div class="infoc-export-bar">
+        <div class="infoc-export-actions">
+          <button type="button" class="infoc-btn-primary" id="infoc-dl-png">{{i18n.btnDlPng}}</button>
+          <button type="button" class="infoc-btn-secondary" id="infoc-dl-svg">{{i18n.btnDlSvg}}</button>
+          <button type="button" class="infoc-btn-secondary" id="infoc-copy-svg">{{i18n.btnCopySvg}}</button>
+          <button type="button" class="infoc-btn-secondary" id="infoc-print">{{i18n.btnPrint}}</button>
+        </div>
+        <p class="infoc-feedback" id="infoc-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</div>

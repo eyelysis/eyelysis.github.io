@@ -1,0 +1,187 @@
+{
+  "slug": "kpi-scorecard-builder",
+  "category": "data-analytics",
+  "version": "1.1.0",
+  "titleEn": "KPI Scorecard & Target Pacing Builder — RAG Gauge | Eyelysis",
+  "titleAr": "باني بطاقة مؤشرات الأداء KPI وتتبع الأهداف RAG | Eyelysis",
+  "h1En": "KPI Scorecard & Target Pacing Builder",
+  "h1Ar": "باني بطاقة مؤشرات الأداء (KPI) وتتبع الأهداف",
+  "descriptionEn": "Build weighted KPI & OKR scorecards with Actual vs. Target pacing, Lower-is-Better CPA/Churn logic, RAG badges, SVG gauge, CSV, and 1-page PDF.",
+  "descriptionAr": "ابنِ بطاقة مؤشرات أداء KPI وOKR مرجّحة بالأوزان مع تتبع الوتيرة الزمنية، ودعم المؤشرات العكسية مثل CPA وChurn، وشارات RAG ومقياس SVG وتصدير CSV وPDF.",
+  "summaryEn": "Track 2 to 10 weighted KPIs against targets and elapsed time pacing with Higher/Lower-is-Better logic, automated RAG statuses, radial SVG score gauge, and 1-page PDF export.",
+  "summaryAr": "تابع من 2 إلى 10 مؤشرات أداء مرجّحة بالأوزان مقابل الأهداف والوقت المنقضي، مع دعم المؤشرات الطردية والعكسية وتصنيف RAG ومقياس أداء SVG وتصدير CSV وPDF.",
+  "keywordsEn": [
+    "KPI scorecard builder free",
+    "OKR target pacing calculator",
+    "weighted KPI dashboard RAG status",
+    "actual vs target attainment scorecard",
+    "executive KPI 1-page PDF generator",
+    "marketing KPI tracker client side"
+  ],
+  "keywordsAr": [
+    "باني بطاقة مؤشرات الأداء KPI",
+    "حاسبة تحقيق الأهداف OKR",
+    "مؤشر وتيرة الأداء Pacing",
+    "تقييم RAG لمؤشرات الأداء",
+    "بطاقة الأداء المتوازن المرجّحة",
+    "تقرير KPI التنفيذي PDF"
+  ],
+  "ogImage": "/assets/img/og/kpi-scorecard-builder.png",
+  "thumbnail": "/assets/img/tools/kpi-scorecard-builder.webp",
+  "relatedSlugs": [
+    "variance-growth-calculator",
+    "data-infographic-card-generator",
+    "executive-chart-builder",
+    "roas-ad-profit-calculator"
+  ],
+  "faqEn": [
+    {
+      "q": "How is the Weighted Overall Scorecard Score calculated?",
+      "a": "Each KPI's attainment percentage (capped at 120% by default so one outlier cannot mask failing goals) is multiplied by its assigned weight, summed across all rows, and divided by the sum of all weights to produce a single 0–120% executive health score."
+    },
+    {
+      "q": "How does Target Pacing work mid-month or mid-quarter?",
+      "a": "If you are 65% through the quarter (for example, Day 59 of 90), linear pacing compares your KPI attainment against 65% rather than 100%. Reaching 72% of the quarterly goal by 65% of the quarter puts you ahead of pace (On Track)."
+    },
+    {
+      "q": "How are 'Lower is Better' KPIs like Churn Rate or CPA scored?",
+      "a": "Switching a KPI's direction to Lower is Better inverts the attainment formula to (Target / Actual) x 100. For example, achieving a $20 CPA against a $25 target scores 125% (capped at 120% in the weighted total), while a $35 CPA scores 71.4% (Off Track)."
+    },
+    {
+      "q": "What thresholds define On Track (Green), At Risk (Amber), and Off Track (Red)?",
+      "a": "Against the active pacing benchmark (either 100% for full-period reviews or the elapsed period % for live pacing), >= 95% of expected pace is On Track (Green), 80%–94.9% is At Risk (Amber), and below 80% is Off Track (Red)."
+    },
+    {
+      "q": "Are my team's OKRs and KPI actuals kept private?",
+      "a": "Yes. Every weighted score, SVG executive gauge, RAG status badge, CSV export, and 1-page PDF scorecard executes 100% locally inside your browser."
+    }
+  ],
+  "faqAr": [
+    {
+      "q": "كيف يُحسب متوسط الأداء المرجّح بالأوزان (Weighted Score) في بطاقة KPI؟",
+      "a": "تُضرب نسبة تحقيق كل مؤشر (بسقف أقصى 120% حتى لا يُخفي مؤشر واحد فشل بقية الأهداف) في وزنه النسبي، ثم يُقسم المجموع على إجمالي الأوزان لإخراج درجة تنفيذية واحدة دقيقة بين 0% و120%."
+    },
+    {
+      "q": "كيف يعمل مؤشر وتيرة الإنجاز (Target Pacing) في منتصف الشهر أو الربع؟",
+      "a": "إذا كنت قد قطعت 65% من أيام الربع (مثلاً اليوم 59 من 90)، تقارن الأداة نسبة تحقيقك بعتبة 65% بدلاً من 100%؛ فبلوغ 72% من الهدف عند منتصف المدة يعني أنك متقدم على المسار (على المسار الصحيح)."
+    },
+    {
+      "q": "كيف تُحتسب المؤشرات التي يكون فيها الرقم الأقل أفضل مثل معدل التسرّب أو CPA؟",
+      "a": "عند اختيار «الأقل أفضل» تنعكس المعادلة إلى (المستهدف ÷ الفعلي) × 100؛ فمثلاً تحقيق تكلفة استحواذ 20 دولاراً مقابل هدف 25 دولاراً يسجل 125% (ويُثبت عند 120% في الدرجة الكلية)، بينما 35 دولاراً يسجل 71.4% (متعثر)."
+    },
+    {
+      "q": "ما العتبات المعتمدة لتصنيف حالات RAG (أخضر / أصفر / أحمر)؟",
+      "a": "بالمقارنة مع وتيرة الوقت المنقضي (أو 100% لنهاية الفترة): تحقيق 95% فأعلى من المتوقع يُصنّف «على المسار» (أخضر)، وبين 80% و94.9% يُصنّف «بحاجة متابعة» (أصفر)، وأقل من 80% يُصنّف «متأخر عن الهدف» (أحمر)."
+    },
+    {
+      "q": "هل تُحفظ أهداف فريقي وأرقام الأداء الفعلي على أي خادم؟",
+      "a": "لا، تُنفّذ جميع الحسابات ورسم مقياس الأداء SVG وشارات RAG وتصدير CSV وPDF من صفحة واحدة محلياً بالكامل داخل متصفحك."
+    }
+  ],
+  "uiStrings": {
+    "en": {
+      "presetsLabel": "Scorecard Templates",
+      "presetGrowth": "Q4 Growth & Marketing",
+      "presetSales": "Sales Team OKRs",
+      "presetOps": "E-Commerce Operations",
+      "btnLoadSample": "Load Sample",
+      "btnReset": "Reset",
+      "secMeta": "Scorecard Context & Period Pacing",
+      "lblTitle": "Scorecard Title",
+      "lblElapsed": "Period Elapsed (% — 100% = End of Period)",
+      "optCap": "Cap individual KPI attainment at 120% in weighted score",
+      "secKpis": "KPI Rows (Actual vs. Target & Weight)",
+      "btnAddKpi": "Add KPI",
+      "colName": "KPI Name",
+      "colActual": "Actual",
+      "colTarget": "Target",
+      "colWeight": "Weight",
+      "colDir": "Direction",
+      "dirHigh": "Higher ↑",
+      "dirLow": "Lower ↓",
+      "btnDel": "Remove KPI",
+      "kpiScoreTitle": "Weighted Scorecard Health",
+      "kpiOnTrack": "On Track",
+      "kpiAtRisk": "At Risk",
+      "kpiOffTrack": "Off Track",
+      "kpiWeightSub": "Total Weight",
+      "tblTitle": "Executive RAG Attainment & Pacing Table",
+      "colAttain": "Attainment %",
+      "colPace": "vs. Pacing",
+      "colStatus": "RAG Status",
+      "stGreen": "On Track",
+      "stAmber": "At Risk",
+      "stRed": "Off Track",
+      "btnCopy": "Copy Summary",
+      "btnCsv": "Export CSV",
+      "btnPrint": "Print / Save PDF",
+      "errInvalid": "Enter at least 2 valid KPIs with Target > 0 and Weight > 0.",
+      "copiedMsg": "KPI scorecard summary copied.",
+      "copyErrMsg": "Clipboard blocked. Please copy manually.",
+      "csvDoneMsg": "KPI scorecard CSV exported.",
+      "printTitle": "EYELYSIS — Executive KPI Scorecard & Pacing Report",
+      "printGen": "Generated locally on eyelysis.com",
+      "printInputs": "Scorecard: {title} | Period Elapsed: {el}% | Overall Weighted Score: {score}%",
+      "summaryHeader": "EYELYSIS EXECUTIVE KPI SCORECARD",
+      "naValue": "—",
+      "defaultTitle": "Q4 Growth & Marketing Scorecard",
+      "colKind": "Pacing Type",
+      "kindCum": "Cumulative",
+      "kindRate": "Rate / Ratio",
+      "btnMoveUp": "Move KPI up",
+      "btnMoveDown": "Move KPI down"
+    },
+    "ar": {
+      "presetsLabel": "قوالب بطاقات أداء جاهزة",
+      "presetGrowth": "أداء النمو والتسويق Q4",
+      "presetSales": "أهداف فريق المبيعات OKRs",
+      "presetOps": "عمليات المتجر الإلكتروني",
+      "btnLoadSample": "تحميل مثال جاهز",
+      "btnReset": "إعادة تعيين",
+      "secMeta": "عنوان البطاقة ووتيرة الفترة الزمنية",
+      "lblTitle": "عنوان بطاقة الأداء",
+      "lblElapsed": "الوقت المنقضي من الفترة (% — 100% لنهاية الفترة)",
+      "optCap": "تثبيت سقف تحقيق كل مؤشر عند 120% في الدرجة المرجّحة",
+      "secKpis": "مؤشرات الأداء (الفعلي مقابل المستهدف والوزن)",
+      "btnAddKpi": "إضافة مؤشر",
+      "colName": "اسم المؤشر",
+      "colActual": "الفعلي",
+      "colTarget": "المستهدف",
+      "colWeight": "الوزن",
+      "colDir": "الاتجاه",
+      "dirHigh": "الأعلى ↑",
+      "dirLow": "الأقل ↓",
+      "btnDel": "حذف المؤشر",
+      "kpiScoreTitle": "الدرجة المرجّحة للبطاقة",
+      "kpiOnTrack": "على المسار",
+      "kpiAtRisk": "بحاجة متابعة",
+      "kpiOffTrack": "متأخر عن الهدف",
+      "kpiWeightSub": "مجموع الأوزان",
+      "tblTitle": "جدول تحقيق الأهداف والوتيرة (RAG)",
+      "colAttain": "نسبة التحقيق %",
+      "colPace": "مقابل الوتيرة",
+      "colStatus": "حالة RAG",
+      "stGreen": "على المسار",
+      "stAmber": "بحاجة متابعة",
+      "stRed": "متأخر",
+      "btnCopy": "نسخ الملخص",
+      "btnCsv": "تصدير CSV",
+      "btnPrint": "طباعة / حفظ PDF",
+      "errInvalid": "أدخل مؤشرين صالحين على الأقل بحيث يكون المستهدف والوزن أكبر من 0.",
+      "copiedMsg": "تم نسخ ملخص بطاقة الأداء إلى الحافظة.",
+      "copyErrMsg": "تعذّر النسخ التلقائي؛ يرجى النسخ يدوياً.",
+      "csvDoneMsg": "تم تصدير بطاقة الأداء CSV.",
+      "printTitle": "EYELYSIS — تقرير بطاقة مؤشرات الأداء KPI التنفيذي",
+      "printGen": "تم إنشاء التقرير محلياً عبر eyelysis.com",
+      "printInputs": "البطاقة: {title} | الوقت المنقضي: {el}% | الدرجة المرجّحة الكلية: {score}%",
+      "summaryHeader": "ملخص بطاقة مؤشرات الأداء KPI — EYELYSIS",
+      "naValue": "—",
+      "defaultTitle": "بطاقة أداء النمو والتسويق Q4",
+      "colKind": "نوع الوتيرة",
+      "kindCum": "تراكمي",
+      "kindRate": "معدل / نسبة",
+      "btnMoveUp": "تحريك المؤشر لأعلى",
+      "btnMoveDown": "تحريك المؤشر لأسفل"
+    }
+  }
+}

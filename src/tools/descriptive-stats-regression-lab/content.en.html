@@ -1,0 +1,100 @@
+<section>
+  <h2>How to Use the Descriptive Statistics &amp; Regression Lab</h2>
+  <p>Summary averages alone hide skewed distributions, extreme outliers, and unreliable trendlines. Run complete univariate diagnostics and linear regression locally in four steps:</p>
+  <ol>
+    <li><strong>Select a Lab Tab or Sample Dataset:</strong> Use <strong>Descriptive Stats &amp; Outliers (1D)</strong> for single-variable analysis, or switch to <strong>Correlation &amp; Regression (X, Y)</strong> to model paired relationships—or click <strong>Load Sample</strong>.</li>
+    <li><strong>Paste Raw Numbers:</strong> Paste comma, space, tab, or newline-separated observations from Excel or CSV, and pick <strong>Sample (n - 1)</strong> or <strong>Population (N)</strong> variance basis.</li>
+    <li><strong>Inspect Diagnostics &amp; SVG Charts:</strong> Review Mean, Median, Standard Deviation, Quartiles, IQR, Skewness, automatic <strong>Tukey 1.5&times;IQR Outliers</strong>, and the live <strong>Histogram</strong> or <strong>Scatter Plot with Regression Line</strong>.</li>
+    <li><strong>Predict &amp; Export:</strong> Enter any new <strong>X</strong> value to forecast <strong>Y</strong>, then click <strong>Copy Summary</strong>, <strong>Export CSV</strong>, or <strong>Print / Save PDF</strong>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Statistical &amp; Ordinary Least Squares (OLS) Formulas</h2>
+  <p>All descriptive, dispersion, and regression statistics follow standard textbook definitions executed in double-precision IEEE 754 floating-point arithmetic inside your browser:</p>
+  <div class="formula-box" dir="ltr">
+    Sample Std. Deviation (s) = &radic;( &Sigma;(x_i &minus; x&#772;)&sup2; / (n &minus; 1) )<br>
+    Tukey Outlier Fences = [ Q1 &minus; 1.5 &times; IQR , Q3 + 1.5 &times; IQR ]  (where IQR = Q3 &minus; Q1)<br>
+    OLS Slope (m) = &Sigma;(x_i &minus; x&#772;)(y_i &minus; y&#772;) / &Sigma;(x_i &minus; x&#772;)&sup2;  |  Intercept (b) = y&#772; &minus; m &times; x&#772;<br>
+    Pearson r = &Sigma;(x_i &minus; x&#772;)(y_i &minus; y&#772;) / &radic;( &Sigma;(x_i &minus; x&#772;)&sup2; &times; &Sigma;(y_i &minus; y&#772;)&sup2; )<br>
+    Coefficient of Determination: R&sup2; = r&sup2; &times; 100%
+  </div>
+  <p>Pairing the arithmetic mean with the median and interquartile range immediately reveals whether a few whale orders or tracking glitches are pulling your average upward.</p>
+</section>
+
+<section>
+  <h2>Worked Real-World Example: Order Outliers &amp; Ad Spend Regression</h2>
+  <p>In Tab 1, the sample dataset of <strong>12 order values</strong> (<code>42, 48, 51, 52, 55, 58, 60, 62, 66, 68, 104, 220</code>) has a <strong>Mean of 73.83</strong> but a <strong>Median of 59.00</strong> and a high Sample Standard Deviation of <strong>48.60</strong>. Quartiles sit at <strong>Q1 = 51.75</strong> and <strong>Q3 = 66.50</strong> (<strong>IQR = 14.75</strong>), setting Tukey's upper fence at <strong>88.62</strong>. The lab immediately flags <strong>2 statistical outliers (104 and 220)</strong>—explaining why the mean overstates a typical customer order by nearly $15.</p>
+  <p>In Tab 2, regressing 8 weekly ad spend levels ($1,000–$4,500) against revenue ($4,900–$18,500) fits the exact line <strong>y = 3.879x + 1,121.43</strong> with Pearson <strong>r = 0.9989</strong> and <strong>R&sup2; = 99.79%</strong>. Predicting revenue at <strong>X = $5,000</strong> projects <strong>$20,514.29</strong> in linear revenue.</p>
+</section>
+
+<section>
+  <h2>Interpreting Pearson r &amp; R-Squared Reference Matrix</h2>
+  <p>Use this diagnostic matrix to interpret correlation strength and regression fit across marketing, finance, and research data:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">|r| Range</th>
+          <th scope="col">R&sup2; Explained Variance</th>
+          <th scope="col">Linear Relationship Strength</th>
+          <th scope="col">Analytical Guidance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td dir="ltr">0.00 &ndash; 0.29</td>
+          <td dir="ltr">0% &ndash; 8%</td>
+          <td>Negligible / Very Weak</td>
+          <td>Do not forecast linearly; check non-linear trends or missing variables</td>
+        </tr>
+        <tr>
+          <td dir="ltr">0.30 &ndash; 0.49</td>
+          <td dir="ltr">9% &ndash; 24%</td>
+          <td>Weak to Modest</td>
+          <td>Useful directional signal in noisy human behavior or survey studies</td>
+        </tr>
+        <tr>
+          <td dir="ltr">0.50 &ndash; 0.69</td>
+          <td dir="ltr">25% &ndash; 48%</td>
+          <td>Moderate</td>
+          <td>Meaningful relationship; inspect residuals for segment differences</td>
+        </tr>
+        <tr>
+          <td dir="ltr">0.70 &ndash; 1.00</td>
+          <td dir="ltr">49% &ndash; 100%</td>
+          <td>Strong to Very Strong</td>
+          <td>Reliable linear fit within observed X range (avoid extreme extrapolation)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Common Statistical Mistakes and Pro Tips</h2>
+  <ul>
+    <li><strong>Extrapolating Linear Regressions Too Far:</strong> Ad spend often follows diminishing returns at very high budgets. Trust linear predictions near your observed X range, not 10x beyond it.</li>
+    <li><strong>Reporting Mean Alone on Skewed Revenue:</strong> Whenever Skewness exceeds +1.0 or outliers appear, report Median and IQR alongside Mean so stakeholders see the true typical order.</li>
+    <li><strong>Connecting Statistical Audits to Your Analytics Stack:</strong> Clean messy CSV tables first in our <a href="/tools/csv-cleaner-auditor/">CSV Data Cleaner</a>, design causal tests in our <a href="/tools/sample-size-ab-test-calculator/">A/B Test Significance Calculator</a>, or browse <a href="/data-analytics/">Data Analytics tools</a>.</li>
+  </ul>
+  <p>Outputs are analytical planning tools; review our <a href="/disclaimer/">Disclaimer</a>.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>When should I use Sample Standard Deviation (n-1) vs. Population (N)?</h3>
+  <p>Use Sample Standard Deviation (dividing by n-1, Bessel's correction) whenever your numbers represent a sample drawn from a larger population—such as survey responses or monthly order samples. Use Population (N) only when your dataset contains every single unit of the entire population.</p>
+
+  <h3>How does Tukey's 1.5x IQR method detect outliers?</h3>
+  <p>Tukey's rule computes the Interquartile Range (IQR = Q3 - Q1) and flags any observation below Q1 - 1.5xIQR or above Q3 + 1.5xIQR as a statistical outlier, without being distorted by extreme values the way mean and standard deviation are.</p>
+
+  <h3>What is the difference between Pearson r and R-squared (R²)?</h3>
+  <p>Pearson r ranges from -1 to +1 and measures both the strength and direction (positive or negative) of a linear relationship between X and Y. R-squared (r²) ranges from 0% to 100% and tells you what share of the variance in Y is explained by the linear model.</p>
+
+  <h3>Does a high Pearson correlation prove that X causes Y?</h3>
+  <p>No. Linear correlation measures statistical co-movement, not causation. Always combine regression analysis with domain logic or controlled A/B experiments before concluding that changing X directly causes Y.</p>
+
+  <h3>Can I paste raw numbers from Excel or CSV without uploading them?</h3>
+  <p>Yes. Both the 1D Descriptive Stats tab and the 2D Linear Regression tab parse comma, space, tab, or newline-separated Excel pastes 100% locally in your browser.</p>
+</section>

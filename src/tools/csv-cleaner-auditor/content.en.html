@@ -1,0 +1,93 @@
+<section>
+  <h2>How to Use the CSV Data Cleaner &amp; Quality Auditor</h2>
+  <p>Dirty spreadsheets with trailing spaces, mixed delimiters, duplicate records, and hidden <code>N/A</code> strings silently corrupt pivot tables, BI dashboards, and SQL imports. Audit and clean your CSV locally in four steps:</p>
+  <ol>
+    <li><strong>Load a Dataset:</strong> Click <strong>Dirty E-Commerce Orders</strong> or <strong>Messy Bilingual Leads</strong> to preview instant cleaning, or paste raw text and click <strong>Upload CSV File</strong> (up to 15 MB processed strictly on your device).</li>
+    <li><strong>Configure Parsing &amp; Deduplication:</strong> Leave <strong>Delimiter</strong> on <strong>Auto-Detect</strong> (supports comma, semicolon, tab, and pipe) and choose whether to deduplicate by <strong>Exact Full Row</strong> or by a specific key column such as <strong>Order_ID</strong> or <strong>Email</strong>.</li>
+    <li><strong>Toggle Cleaning Rules:</strong> Enable whitespace trimming, multi-space collapsing, empty-row removal, missing-value standardization, lowercase email normalization, and optional currency symbol stripping.</li>
+    <li><strong>Inspect Quality &amp; Export:</strong> Review the <strong>Column-by-Column Data Quality Audit</strong> and preview table, then export via <strong>Download Cleaned CSV (Excel BOM)</strong>, <strong>Download JSON</strong>, <strong>Export Audit Report CSV</strong>, or <strong>Copy Cleaned CSV</strong>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>RFC 4180 Parsing &amp; Data Health Scoring Methodology</h2>
+  <p>Simple string-splitting tools break whenever an address contains a comma (such as <code>"Amman, Jordan"</code>). This cleaner implements a strict RFC 4180 finite-state parser alongside deterministic completeness scoring:</p>
+  <div class="formula-box" dir="ltr">
+    Column Completeness (%) = (Non-Empty Cells in Column / Total Cleaned Rows) &times; 100<br>
+    Dataset Health Score (%) = (Total Non-Empty Cells Across Matrix / (Cleaned Rows &times; Column Count)) &times; 100<br>
+    Excel UTF-8 Export Header = U+FEFF (UTF-8 Byte Order Mark) + RFC 4180 CRLF Rows
+  </div>
+  <p>Each column is profiled automatically by testing non-empty cells against numeric, email, and ISO date patterns (<code>YYYY-MM-DD</code>) at an 80% consistency threshold. Missing-value tokens—including <code>N/A</code>, <code>null</code>, <code>None</code>, <code>-</code>, and <code>?</code>—are unified before scoring so hidden placeholder text never inflates data completeness artificially.</p>
+</section>
+
+<section>
+  <h2>Worked Real-World Example: Cleaning Exported E-Commerce Orders</h2>
+  <p>Consider the default <strong>Dirty E-Commerce Orders</strong> dataset containing <strong>7 raw data rows</strong> exported from an online store. Row 1 and Row 3 repeat order <code>ORD-1001</code> for <code>Sara Al-Mansoor</code> with extra spaces and uppercase email <code>SARA@Example.COM</code>; Row 4 is completely empty; Row 5 uses <code>N/A</code> for email; Row 6 inserts <code>null</code> for city; and Row 7 places a dash (<code>-</code>) in the order total column.</p>
+  <p>Running the default cleaning pipeline trims extra spaces, lowercases valid emails, converts <code>N/A</code>, <code>null</code>, and <code>-</code> into clean blanks, removes <strong>1 exact duplicate</strong> and <strong>1 empty row</strong>, and leaves <strong>5 clean unique orders</strong>. In the Column Quality Audit table, analysts immediately see <code>Email</code>, <code>City</code>, and <code>Order_Total</code> each sitting at <strong>80.0% completeness</strong> (1 missing value out of 5) with an overall <strong>Dataset Health Score of 90.0%</strong>—ready to open cleanly in Excel or load into SQL.</p>
+</section>
+
+<section>
+  <h2>Common CSV Defects &amp; Automated Fix Matrix</h2>
+  <p>Use this quick diagnostic reference to match everyday spreadsheet import issues to the right cleaning toggle:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Data Defect</th>
+          <th scope="col">Downstream Impact</th>
+          <th scope="col">Recommended Cleaner Option</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Duplicate order or lead rows</td>
+          <td>Double-counted revenue and inflated conversion metrics</td>
+          <td>Remove duplicate rows (Full Row or Key Column)</td>
+        </tr>
+        <tr>
+          <td>Mixed <code>N/A</code>, <code>null</code>, and <code>-</code></td>
+          <td>Breaks numeric sums and SQL <code>INT/DECIMAL</code> imports</td>
+          <td>Standardize missing tokens (leave fill blank)</td>
+        </tr>
+        <tr>
+          <td>Garbled Arabic text in Excel</td>
+          <td>Unreadable mojibake symbols on Windows Excel</td>
+          <td>Download Cleaned CSV (Excel UTF-8 BOM)</td>
+        </tr>
+        <tr>
+          <td>Inconsistent email casing</td>
+          <td>Failed CRM joins and duplicate subscriber records</td>
+          <td>Lowercase email addresses + Trim whitespace</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Data Hygiene Best Practices &amp; Pro Tips</h2>
+  <ul>
+    <li><strong>Always Inspect Key-Column Uniqueness:</strong> If Unique count is lower than Filled count on an ID column, switch <strong>Deduplicate Scope</strong> to that ID column to catch partial duplicate records.</li>
+    <li><strong>Keep Raw Backups Before Stripping Symbols:</strong> Enable currency-symbol stripping only when all rows share a single currency; keep currency codes in a separate column for multi-currency stores.</li>
+    <li><strong>Move Straight From Cleaning to Database Loading:</strong> Once your CSV scores clean, paste it directly into our <a href="/tools/sql-formatter-csv-converter/">SQL Formatter &amp; CSV-to-SQL Converter</a>, calculate campaign returns in our <a href="/tools/roas-ad-profit-calculator/">ROAS Calculator</a>, or explore the <a href="/data-analytics/">Data Analytics hub</a>.</li>
+  </ul>
+  <p>Your spreadsheets remain 100% private on your device; see our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>Does this CSV cleaner upload my spreadsheet files to a server?</h3>
+  <p>No. Parsing, deduplication, whitespace trimming, column type profiling, and UTF-8 BOM CSV or JSON exports run 100% locally in your browser's memory, so sensitive customer and financial records never leave your device.</p>
+
+  <h3>Why does the downloaded CSV include a UTF-8 BOM character?</h3>
+  <p>Microsoft Excel on Windows often scrambles Arabic, French, or accented UTF-8 characters when opening standard CSV files. Prepending the invisible UTF-8 BOM (U+FEFF) signals Excel to display every Arabic and international character cleanly.</p>
+
+  <h3>Can it handle commas and line breaks inside quoted CSV cells?</h3>
+  <p>Yes. The built-in RFC 4180 stateful parser correctly tracks double-quoted fields, escaped double quotes (""), embedded commas, and Windows CRLF or Unix LF line endings without splitting addresses or notes into broken columns.</p>
+
+  <h3>How does deduplicating by a key column differ from exact row deduplication?</h3>
+  <p>Exact row deduplication removes rows only when every single cell matches identically. Key-column deduplication (such as matching by Email or Order ID) keeps the first occurrence and strips repeat records even if timestamps or secondary fields differ.</p>
+
+  <h3>How large a CSV file can I clean in the browser?</h3>
+  <p>The tool smoothly cleans tens of thousands of rows inside modern desktop and mobile browsers (previewing the first 50 cleaned rows while exporting the complete cleaned dataset without row truncation).</p>
+</section>

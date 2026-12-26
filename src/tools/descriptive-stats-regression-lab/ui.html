@@ -1,0 +1,170 @@
+<div class="statl-app" id="statl-app">
+  <div class="statl-print-header">
+    <p class="statl-print-title">{{i18n.printTitle}}</p>
+    <p class="statl-print-meta" id="statl-print-meta">{{i18n.printGen}}</p>
+    <p class="statl-print-inputs" id="statl-print-inputs"></p>
+  </div>
+
+  <div class="statl-toolbar">
+    <div class="statl-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="statl-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="statl-preset-btn is-active" data-statl-preset="orders" aria-pressed="true">{{i18n.presetOrders}}</button>
+      <button type="button" class="statl-preset-btn" data-statl-preset="reg" aria-pressed="false">{{i18n.presetReg}}</button>
+    </div>
+    <div class="statl-toolbar-actions">
+      <button type="button" class="statl-util-btn" id="statl-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="statl-util-btn statl-util-muted" id="statl-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="statl-tabs" role="tablist" aria-label="{{i18n.tabDesc}}">
+    <button type="button" class="statl-tab is-active" role="tab" aria-selected="true" aria-controls="statl-panel-desc" id="statl-tab-desc" data-statl-tab="desc">{{i18n.tabDesc}}</button>
+    <button type="button" class="statl-tab" role="tab" aria-selected="false" aria-controls="statl-panel-reg" id="statl-tab-reg" data-statl-tab="reg">{{i18n.tabReg}}</button>
+  </div>
+
+  <div class="statl-alert" id="statl-alert" role="alert" hidden></div>
+
+  <!-- TAB 1: DESCRIPTIVE STATISTICS & OUTLIERS (1D) -->
+  <div class="statl-panel" id="statl-panel-desc" role="tabpanel" aria-labelledby="statl-tab-desc">
+    <div class="statl-grid">
+      <form class="statl-card statl-form" id="statl-form-desc" novalidate>
+        <div class="statl-field">
+          <div class="statl-label-row">
+            <label for="statl-data-1d">{{i18n.lblData1d}}</label>
+            <div>
+              <button type="button" class="statl-util-btn statl-mini" id="statl-up-1d">{{i18n.btnUploadCsv}}</button>
+              <label for="statl-file-1d" class="sr-only">{{i18n.btnUploadCsv}}</label>
+              <input type="file" id="statl-file-1d" accept=".csv,.tsv,.txt,text/csv,text/plain" class="sr-only">
+            </div>
+          </div>
+          <textarea id="statl-data-1d" class="statl-textarea" rows="6" dir="ltr" spellcheck="false"></textarea>
+        </div>
+        <div class="statl-field">
+          <label for="statl-mode">{{i18n.lblMode}}</label>
+          <select id="statl-mode" class="statl-input">
+            <option value="sample" selected>{{i18n.modeSample}}</option>
+            <option value="pop">{{i18n.modePop}}</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="statl-results" aria-live="polite">
+        <div class="statl-kpi-grid">
+          <div class="statl-kpi statl-kpi-featured">
+            <span class="statl-kpi-label">{{i18n.kpiMean}}</span>
+            <strong class="statl-kpi-val" id="statl-out-mean" dir="ltr">73.83</strong>
+            <span class="statl-kpi-sub" id="statl-out-median">{{i18n.kpiMedianSub}}: 59.00</span>
+          </div>
+          <div class="statl-kpi">
+            <span class="statl-kpi-label">{{i18n.kpiStd}}</span>
+            <strong class="statl-kpi-val" id="statl-out-std" dir="ltr">48.60</strong>
+            <span class="statl-kpi-sub" id="statl-out-var">{{i18n.kpiVarSub}}: 2,362.15</span>
+          </div>
+          <div class="statl-kpi">
+            <span class="statl-kpi-label">{{i18n.kpiIqr}}</span>
+            <strong class="statl-kpi-val" id="statl-out-iqr" dir="ltr">14.75</strong>
+            <span class="statl-kpi-sub" id="statl-out-quarts">Q1: 51.75 / Q3: 66.50</span>
+          </div>
+          <div class="statl-kpi">
+            <span class="statl-kpi-label">{{i18n.kpiCount}}</span>
+            <strong class="statl-kpi-val" id="statl-out-n" dir="ltr">12</strong>
+            <span class="statl-kpi-sub" id="statl-out-sum">{{i18n.kpiSumSub}}: 886.00</span>
+          </div>
+          <div class="statl-kpi">
+            <span class="statl-kpi-label">{{i18n.kpiMinMax}}</span>
+            <strong class="statl-kpi-val statl-kpi-sm" id="statl-out-mm" dir="ltr">42 – 220</strong>
+            <span class="statl-kpi-sub" id="statl-out-range">{{i18n.kpiRangeSub}}: 178</span>
+          </div>
+          <div class="statl-kpi">
+            <span class="statl-kpi-label">{{i18n.kpiSkew}}</span>
+            <strong class="statl-kpi-val" id="statl-out-skew" dir="ltr">+2.58</strong>
+            <span class="statl-kpi-sub" id="statl-out-cv">{{i18n.kpiCvSub}}: 65.8%</span>
+          </div>
+        </div>
+
+        <div class="statl-sem-strip">
+          <span class="statl-sem-label">{{i18n.semCiLabel}}:</span>
+          <strong id="statl-out-sem" dir="ltr">SEM: 14.03 · 95% CI: [46.33, 101.33]</strong>
+        </div>
+
+        <div class="statl-outlier-box" id="statl-outlier-box">
+          <strong class="statl-outlier-head">{{i18n.outlierTitle}}</strong>
+          <p class="statl-outlier-msg" id="statl-outlier-msg"></p>
+        </div>
+
+        <div class="statl-card">
+          <h2 class="statl-subhead">{{i18n.histTitle}}</h2>
+          <div class="statl-svg-wrap" id="statl-hist-wrap" dir="ltr"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CORRELATION & LINEAR REGRESSION (2D) -->
+  <div class="statl-panel" id="statl-panel-reg" role="tabpanel" aria-labelledby="statl-tab-reg" hidden>
+    <div class="statl-grid">
+      <form class="statl-card statl-form" id="statl-form-reg" novalidate>
+        <div class="statl-field">
+          <div class="statl-label-row">
+            <label for="statl-data-2d">{{i18n.lblData2d}}</label>
+            <div>
+              <button type="button" class="statl-util-btn statl-mini" id="statl-up-2d">{{i18n.btnUploadCsv}}</button>
+              <label for="statl-file-2d" class="sr-only">{{i18n.btnUploadCsv}}</label>
+              <input type="file" id="statl-file-2d" accept=".csv,.tsv,.txt,text/csv,text/plain" class="sr-only">
+            </div>
+          </div>
+          <textarea id="statl-data-2d" class="statl-textarea" rows="8" dir="ltr" spellcheck="false"></textarea>
+        </div>
+        <div class="statl-field">
+          <label for="statl-pred-x">{{i18n.lblPredictX}}</label>
+          <input id="statl-pred-x" type="number" inputmode="decimal" step="any" value="5000" class="statl-input" dir="ltr">
+        </div>
+      </form>
+
+      <div class="statl-results" aria-live="polite">
+        <div class="statl-kpi-grid statl-kpi-2col">
+          <div class="statl-kpi statl-kpi-featured">
+            <span class="statl-kpi-label">{{i18n.kpiEq}}</span>
+            <strong class="statl-kpi-val statl-kpi-sm" id="statl-out-eq" dir="ltr">y = 3.879x + 1,121.43</strong>
+            <span class="statl-kpi-sub" id="statl-out-slope" dir="ltr">m = 3.8786 | b = 1,121.43</span>
+          </div>
+          <div class="statl-kpi">
+            <span class="statl-kpi-label">{{i18n.kpiR}}</span>
+            <strong class="statl-kpi-val" id="statl-out-r" dir="ltr">0.9989</strong>
+            <span class="statl-kpi-sub" id="statl-out-r-str">{{i18n.kpiStrengthStrong}}</span>
+          </div>
+          <div class="statl-kpi">
+            <span class="statl-kpi-label">{{i18n.kpiR2}}</span>
+            <strong class="statl-kpi-val" id="statl-out-r2" dir="ltr">99.79%</strong>
+            <span class="statl-kpi-sub">{{i18n.kpiR2Sub}}</span>
+          </div>
+          <div class="statl-kpi">
+            <span class="statl-kpi-label">{{i18n.kpiPredY}}</span>
+            <strong class="statl-kpi-val" id="statl-out-predy" dir="ltr">20,514.29</strong>
+            <span class="statl-kpi-sub" id="statl-out-se">{{i18n.kpiSeSub}}: 227.57</span>
+          </div>
+        </div>
+
+        <div class="statl-card">
+          <h2 class="statl-subhead">{{i18n.scatterTitle}}</h2>
+          <div class="statl-svg-wrap" id="statl-scatter-wrap" dir="ltr"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="statl-export-bar">
+    <div class="statl-export-actions">
+      <button type="button" class="statl-btn-primary" id="statl-copy">{{i18n.btnCopy}}</button>
+      <button type="button" class="statl-btn-secondary" id="statl-csv">{{i18n.btnCsv}}</button>
+      <button type="button" class="statl-btn-secondary" id="statl-print">{{i18n.btnPrint}}</button>
+    </div>
+    <p class="statl-feedback" id="statl-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>

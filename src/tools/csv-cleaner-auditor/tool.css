@@ -1,0 +1,248 @@
+/* EYELYSIS Tool 07 — CSV Data Cleaner & Quality Auditor */
+.csvc-app {
+  --csvc-success: #34D399;
+  --csvc-warn: #FCD34D;
+  --csvc-danger: #FCA5A5;
+  --csvc-danger-bg: rgba(248, 113, 113, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+[data-theme="light"] .csvc-app {
+  --csvc-success: #065F46;
+  --csvc-warn: #78350F;
+  --csvc-danger: #991B1B;
+  --csvc-danger-bg: rgba(153, 27, 27, 0.09);
+}
+
+.csvc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.csvc-presets,
+.csvc-toolbar-actions,
+.csvc-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.csvc-presets-label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+
+.csvc-preset-btn,
+.csvc-util-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.csvc-preset-btn.is-active {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  border-color: var(--accent-primary);
+}
+
+.csvc-util-muted { color: var(--text-secondary); }
+
+.csvc-alert {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-inline-start: 4px solid var(--csvc-danger);
+  background: var(--csvc-danger-bg);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.csvc-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  min-width: 0;
+}
+
+.csvc-input-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-end: 10px;
+}
+
+.csvc-drop-area {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.csvc-drop-area.is-dragover {
+  border-color: var(--accent-primary);
+  background: var(--bg-card-hover);
+}
+
+.csvc-drop-hint {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.csvc-main-label { font-size: 0.96rem; font-weight: 700; color: var(--text-primary); }
+
+.csvc-textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input, var(--border-strong));
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.csvc-controls-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-block-start: 14px;
+}
+
+.csvc-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.csvc-field label { font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); }
+
+.csvc-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input, var(--border-strong));
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.csvc-checks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-block-start: 16px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.csvc-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.csvc-check input { width: 18px; height: 18px; accent-color: var(--accent-primary); flex-shrink: 0; }
+
+.csvc-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.csvc-stat {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.csvc-stat span { font-size: 0.78rem; color: var(--text-secondary); }
+.csvc-stat strong { font-size: 1.24rem; font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; text-align: start; }
+.csvc-stat-accent strong { color: var(--csvc-success); }
+
+.csvc-subhead { font-size: 1.02rem; font-weight: 700; margin: 0 0 12px; color: var(--text-primary); }
+
+.csvc-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+  font-size: 0.86rem;
+}
+
+.csvc-table th,
+.csvc-table td {
+  padding: 9px 11px;
+  text-align: start;
+  border-block-end: 1px solid var(--border-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.csvc-table th { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); background: var(--bg-primary); }
+.csvc-empty-td { text-align: center; color: var(--text-secondary); padding-block: 18px; }
+
+.csvc-export-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.csvc-btn-primary,
+.csvc-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.csvc-btn-primary { background: var(--accent-primary); color: var(--accent-contrast); border: 1px solid var(--accent-primary); }
+.csvc-btn-secondary { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-strong); }
+.csvc-btn-primary:disabled,
+.csvc-btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.csvc-preset-btn:focus-visible,
+.csvc-util-btn:focus-visible,
+.csvc-btn-primary:focus-visible,
+.csvc-btn-secondary:focus-visible,
+.csvc-input:focus-visible,
+.csvc-textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.csvc-feedback { min-height: 1.4em; font-size: 0.86rem; font-weight: 600; color: var(--csvc-success); margin: 0; }
+
+@media print {
+  .csvc-toolbar, .csvc-export-bar, .csvc-controls-row, .csvc-checks-grid, .csvc-textarea, .csvc-input-head { display: none !important; }
+  .csvc-card, .csvc-stat { break-inside: avoid; }
+}

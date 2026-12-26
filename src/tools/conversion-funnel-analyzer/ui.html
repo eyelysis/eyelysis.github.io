@@ -1,0 +1,148 @@
+<div class="fnla-app" id="fnla-app">
+  <div class="fnla-print-header">
+    <p class="fnla-print-title">{{i18n.printTitle}}</p>
+    <p class="fnla-print-meta" id="fnla-print-meta">{{i18n.printGen}}</p>
+    <p class="fnla-print-inputs" id="fnla-print-inputs"></p>
+  </div>
+
+  <div class="fnla-toolbar">
+    <div class="fnla-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="fnla-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="fnla-preset-btn is-active" data-fnla-preset="ecom" aria-pressed="true">{{i18n.presetEcom}}</button>
+      <button type="button" class="fnla-preset-btn" data-fnla-preset="saas" aria-pressed="false">{{i18n.presetSaas}}</button>
+      <button type="button" class="fnla-preset-btn" data-fnla-preset="lead" aria-pressed="false">{{i18n.presetLead}}</button>
+    </div>
+    <div class="fnla-toolbar-actions">
+      <button type="button" class="fnla-util-btn" id="fnla-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="fnla-util-btn fnla-util-muted" id="fnla-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="fnla-alert" id="fnla-alert" role="alert" hidden></div>
+
+  <div class="fnla-grid">
+    <form class="fnla-inputs" id="fnla-form" novalidate>
+      <div class="fnla-card">
+        <h2 class="fnla-card-title">{{i18n.secEcon}}</h2>
+        <div class="fnla-fields">
+          <div class="fnla-field fnla-full">
+            <label for="fnla-currency">{{i18n.lblCurrency}}</label>
+            <select id="fnla-currency" class="fnla-input">
+              <option value="USD">{{i18n.currUSD}}</option>
+              <option value="SAR">{{i18n.currSAR}}</option>
+              <option value="AED">{{i18n.currAED}}</option>
+              <option value="JOD">{{i18n.currJOD}}</option>
+              <option value="EGP">{{i18n.currEGP}}</option>
+              <option value="EUR">{{i18n.currEUR}}</option>
+              <option value="GBP">{{i18n.currGBP}}</option>
+            </select>
+          </div>
+          <div class="fnla-field">
+            <label for="fnla-spend">{{i18n.lblSpend}}</label>
+            <input id="fnla-spend" type="number" inputmode="decimal" min="0" step="any" value="6000" class="fnla-input" dir="ltr">
+          </div>
+          <div class="fnla-field">
+            <label for="fnla-value">{{i18n.lblValue}}</label>
+            <input id="fnla-value" type="number" inputmode="decimal" min="0" step="any" value="85" class="fnla-input" dir="ltr">
+          </div>
+        </div>
+      </div>
+
+      <div class="fnla-card">
+        <div class="fnla-stages-head">
+          <h2 class="fnla-card-title">{{i18n.secStages}}</h2>
+          <button type="button" class="fnla-util-btn fnla-add-btn" id="fnla-add-stage">+ {{i18n.btnAddStage}}</button>
+        </div>
+        <div class="fnla-stages-list" id="fnla-stages-list"></div>
+      </div>
+    </form>
+
+    <div class="fnla-results" aria-live="polite">
+      <h2 class="fnla-section-head">{{i18n.kpiTitle}}</h2>
+      <div class="fnla-kpi-grid">
+        <div class="fnla-kpi fnla-kpi-featured">
+          <span class="fnla-kpi-label">{{i18n.kpiOverall}}</span>
+          <strong class="fnla-kpi-val" id="fnla-out-overall" dir="ltr">2.10%</strong>
+          <span class="fnla-kpi-sub" id="fnla-out-final-sub">420 / 20,000</span>
+        </div>
+        <div class="fnla-kpi fnla-kpi-warn">
+          <span class="fnla-kpi-label">{{i18n.kpiBottleneck}}</span>
+          <strong class="fnla-kpi-val fnla-kpi-sm" id="fnla-out-bottleneck">Add to Cart</strong>
+          <span class="fnla-kpi-sub" id="fnla-out-drop-sub">{{i18n.kpiDropSub}}: 77.5%</span>
+        </div>
+        <div class="fnla-kpi">
+          <span class="fnla-kpi-label">{{i18n.kpiCpa}}</span>
+          <strong class="fnla-kpi-val" id="fnla-out-cpa" dir="ltr">$14.29</strong>
+          <span class="fnla-kpi-sub" id="fnla-out-cpc-sub">{{i18n.kpiCpcSub}}: $0.30</span>
+        </div>
+        <div class="fnla-kpi">
+          <span class="fnla-kpi-label">{{i18n.kpiRev}}</span>
+          <strong class="fnla-kpi-val" id="fnla-out-rev" dir="ltr">$35,700.00</strong>
+          <span class="fnla-kpi-sub" id="fnla-out-roas-sub">{{i18n.kpiRoasSub}}: 5.95x</span>
+        </div>
+      </div>
+
+      <div class="fnla-card">
+        <h3 class="fnla-subhead">{{i18n.vizTitle}}</h3>
+        <p class="fnla-subdesc">{{i18n.vizSub}}</p>
+        <div class="fnla-svg-wrap" id="fnla-svg-wrap" dir="ltr"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage-by-Stage Table -->
+  <div class="fnla-card">
+    <h3 class="fnla-subhead">{{i18n.tblTitle}}</h3>
+    <div class="table-scroll">
+      <table class="fnla-table">
+        <thead>
+          <tr>
+            <th scope="col">{{i18n.colStage}}</th>
+            <th scope="col">{{i18n.colUsers}}</th>
+            <th scope="col">{{i18n.colStepCr}}</th>
+            <th scope="col">{{i18n.colDropCnt}}</th>
+            <th scope="col">{{i18n.colDropPct}}</th>
+            <th scope="col">{{i18n.colCumCr}}</th>
+            <th scope="col">{{i18n.colCostStage}}</th>
+          </tr>
+        </thead>
+        <tbody id="fnla-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- What-If Bottleneck Simulator -->
+  <div class="fnla-card">
+    <h3 class="fnla-subhead">{{i18n.simTitle}}</h3>
+    <p class="fnla-subdesc" id="fnla-sim-sub">{{i18n.simTitle}}</p>
+    <div class="table-scroll">
+      <table class="fnla-table">
+        <thead>
+          <tr>
+            <th scope="col">{{i18n.colSimLift}}</th>
+            <th scope="col">{{i18n.colSimRate}}</th>
+            <th scope="col">{{i18n.colSimFinal}}</th>
+            <th scope="col">{{i18n.colSimRev}}</th>
+            <th scope="col">{{i18n.colSimDelta}}</th>
+          </tr>
+        </thead>
+        <tbody id="fnla-sim-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="fnla-export-bar">
+    <div class="fnla-export-actions">
+      <button type="button" class="fnla-btn-primary" id="fnla-copy">{{i18n.btnCopy}}</button>
+      <button type="button" class="fnla-btn-secondary" id="fnla-csv">{{i18n.btnCsv}}</button>
+      <button type="button" class="fnla-btn-secondary" id="fnla-print">{{i18n.btnPrint}}</button>
+    </div>
+    <p class="fnla-feedback" id="fnla-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<section>
+  <h2>How to Use the KPI Scorecard &amp; Target Pacing Builder</h2>
+  <p>Tracking twenty disconnected metrics without weights or status thresholds turns weekly standups into noisy debates. Build a clear, weighted executive scorecard in four steps:</p>
+  <ol>
+    <li><strong>Load a Scorecard Template or Add Custom KPIs:</strong> Start with <strong>Q4 Growth &amp; Marketing</strong>, <strong>Sales Team OKRs</strong>, or <strong>E-Commerce Operations</strong>, then edit 2 to 10 KPI names, Actual values, Targets, and relative Weights.</li>
+    <li><strong>Configure Direction &amp; Period Pacing:</strong> Set each row to <strong>Higher ↑</strong> (revenue, ROAS, retention) or <strong>Lower ↓</strong> (CPA, churn, RTO returns), and drag <strong>Period Elapsed (%)</strong> to compare attainment fairly mid-month or mid-quarter.</li>
+    <li><strong>Review the Executive Gauge &amp; RAG Table:</strong> Inspect the live radial score gauge, On Track / At Risk / Off Track summary counters, and the detailed row-by-row attainment table.</li>
+    <li><strong>Share Board-Ready Reports:</strong> Click <strong>Copy Summary</strong>, <strong>Export CSV</strong>, or <strong>Print / Save PDF</strong> for a clean one-page executive scorecard.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Weighted KPI Attainment &amp; Target Pacing Formulas</h2>
+  <p>Balanced scorecards ensure high-priority business goals carry more influence than secondary vanity metrics while preventing extreme over-achievement in one row from concealing a missed revenue target:</p>
+  <div class="formula-box" dir="ltr">
+    Higher-is-Better Attainment (%) = (Actual / Target) &times; 100<br>
+    Lower-is-Better Attainment (%) = (Target / Actual) &times; 100<br>
+    Pacing Ratio (%) = (Attainment_% / Expected_Period_Elapsed_%) &times; 100<br>
+    Weighted Overall Score (%) = &Sigma;(min(Attainment_i, 120%) &times; Weight_i) / &Sigma;(Weight_i)
+  </div>
+  <p>When <strong>Cap individual KPI attainment at 120%</strong> stays enabled, a single 300% spike on a minor metric cannot inflate the overall scorecard while a core revenue goal sits Off Track.</p>
+</section>
+
+<section>
+  <h2>Worked Real-World Example: Q4 Growth &amp; Marketing Scorecard</h2>
+  <p>Consider a growth team closing Q4 (100% elapsed) across five weighted KPIs totaling 100 weight points: <strong>Net Revenue</strong> ($260K vs. $250K, weight 30 = 104.0% On Track), <strong>Blended ROAS</strong> (4.5x vs. 4.0x, weight 25 = 112.5% On Track), <strong>CPA</strong> ($22 vs. $25 Lower-is-Better, weight 20 = 113.6% On Track), <strong>Checkout Conversion</strong> (3.1% vs. 3.5%, weight 15 = 88.6% At Risk), and <strong>Monthly Churn</strong> (6.5% vs. 5.0% Lower-is-Better, weight 10 = 76.9% Off Track).</p>
+  <p>Multiplying each attainment score by its weight yields a <strong>Weighted Overall Score of 103.0%</strong> with <strong>3 On Track</strong>, <strong>1 At Risk</strong>, and <strong>1 Off Track</strong>—immediately signaling that acquisition is thriving while retention and checkout need Q1 focus.</p>
+</section>
+
+<section>
+  <h2>RAG (Red-Amber-Green) Governance Thresholds</h2>
+  <p>Use consistent status bands across teams so leadership reads every department's scorecard with the same standards:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">RAG Status</th>
+          <th scope="col">Pacing Ratio Threshold</th>
+          <th scope="col">Management Meaning</th>
+          <th scope="col">Recommended Cadence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>On Track (Green)</strong></td>
+          <td dir="ltr">&gt;= 95.0%</td>
+          <td>Meeting or beating target pace</td>
+          <td>Maintain execution; document wins</td>
+        </tr>
+        <tr>
+          <td><strong>At Risk (Amber)</strong></td>
+          <td dir="ltr">80.0% &ndash; 94.9%</td>
+          <td>Slight lag; recoverable within period</td>
+          <td>Diagnose friction and deploy weekly fix</td>
+        </tr>
+        <tr>
+          <td><strong>Off Track (Red)</strong></td>
+          <td dir="ltr">&lt; 80.0%</td>
+          <td>Material shortfall requiring escalation</td>
+          <td>Reallocate budget or launch immediate audit</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Scorecard Design Mistakes and Pro Tips</h2>
+  <ul>
+    <li><strong>Assigning Equal Weights to Every Metric:</strong> Revenue and gross margin deserve higher weights (25–40%) than secondary operational metrics (10–15%) so the composite score reflects true business health.</li>
+    <li><strong>Forgetting to Mark Cost KPIs as Lower-is-Better:</strong> Leaving CPA, Churn, or COD Return Rate on "Higher ↑" rewards rising costs. Always flip cost and defect rows to <strong>Lower ↓</strong>.</li>
+    <li><strong>Reviewing Pacing Before Quarter-End:</strong> Drag <strong>Period Elapsed (%)</strong> to 50% or 75% during mid-quarter check-ins so managers spot lagging targets weeks before the books close.</li>
+    <li><strong>Connecting Scorecards to Deep Diagnostics:</strong> Pair executive RAG tracking with period comparisons in our <a href="/tools/variance-growth-calculator/">Variance &amp; Growth Calculator</a>, funnel audits in our <a href="/tools/conversion-funnel-analyzer/">Conversion Funnel Analyzer</a>, and slide highlights in our <a href="/tools/data-infographic-card-generator/">Infographic Stat Card Generator</a> inside <a href="/data-analytics/">Data Analytics tools</a>.</li>
+  </ul>
+  <p>All scorecard calculations run strictly inside your browser; see our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/disclaimer/">Disclaimer</a>.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>How is the Weighted Overall Scorecard Score calculated?</h3>
+  <p>Each KPI's attainment percentage (capped at 120% by default so one outlier cannot mask failing goals) is multiplied by its assigned weight, summed across all rows, and divided by the sum of all weights to produce a single 0–120% executive health score.</p>
+
+  <h3>How does Target Pacing work mid-month or mid-quarter?</h3>
+  <p>If you are 65% through the quarter (for example, Day 59 of 90), linear pacing compares your KPI attainment against 65% rather than 100%. Reaching 72% of the quarterly goal by 65% of the quarter puts you ahead of pace (On Track).</p>
+
+  <h3>How are 'Lower is Better' KPIs like Churn Rate or CPA scored?</h3>
+  <p>Switching a KPI's direction to Lower is Better inverts the attainment formula to (Target / Actual) x 100. For example, achieving a $20 CPA against a $25 target scores 125% (capped at 120% in the weighted total), while a $35 CPA scores 71.4% (Off Track).</p>
+
+  <h3>What thresholds define On Track (Green), At Risk (Amber), and Off Track (Red)?</h3>
+  <p>Against the active pacing benchmark (either 100% for full-period reviews or the elapsed period % for live pacing), >= 95% of expected pace is On Track (Green), 80%–94.9% is At Risk (Amber), and below 80% is Off Track (Red).</p>
+
+  <h3>Are my team's OKRs and KPI actuals kept private?</h3>
+  <p>Yes. Every weighted score, SVG executive gauge, RAG status badge, CSV export, and 1-page PDF scorecard executes 100% locally inside your browser.</p>
+</section>

@@ -1,0 +1,109 @@
+<div class="kpis-app" id="kpis-app">
+  <div class="kpis-print-header">
+    <p class="kpis-print-title">{{i18n.printTitle}}</p>
+    <p class="kpis-print-meta" id="kpis-print-meta">{{i18n.printGen}}</p>
+    <p class="kpis-print-inputs" id="kpis-print-inputs"></p>
+  </div>
+
+  <div class="kpis-toolbar">
+    <div class="kpis-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="kpis-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="kpis-preset-btn is-active" data-kpis-preset="growth" aria-pressed="true">{{i18n.presetGrowth}}</button>
+      <button type="button" class="kpis-preset-btn" data-kpis-preset="sales" aria-pressed="false">{{i18n.presetSales}}</button>
+      <button type="button" class="kpis-preset-btn" data-kpis-preset="ops" aria-pressed="false">{{i18n.presetOps}}</button>
+    </div>
+    <div class="kpis-toolbar-actions">
+      <button type="button" class="kpis-util-btn" id="kpis-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="kpis-util-btn kpis-util-muted" id="kpis-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="kpis-alert" id="kpis-alert" role="alert" hidden></div>
+
+  <!-- Top Executive Score Gauge + RAG Summary -->
+  <div class="kpis-summary-grid" aria-live="polite">
+    <div class="kpis-card kpis-gauge-card">
+      <div class="kpis-gauge-wrap" id="kpis-gauge-wrap" dir="ltr"></div>
+      <div class="kpis-gauge-meta">
+        <span class="kpis-g-label">{{i18n.kpiScoreTitle}}</span>
+        <strong class="kpis-g-val" id="kpis-out-score" dir="ltr">103.0%</strong>
+        <span class="kpis-g-sub" id="kpis-out-weight">{{i18n.kpiWeightSub}}: 100</span>
+      </div>
+    </div>
+
+    <div class="kpis-rag-cards">
+      <div class="kpis-rag kpis-rag-g"><span>{{i18n.kpiOnTrack}}</span><strong id="kpis-cnt-g" dir="ltr">3</strong></div>
+      <div class="kpis-rag kpis-rag-a"><span>{{i18n.kpiAtRisk}}</span><strong id="kpis-cnt-a" dir="ltr">1</strong></div>
+      <div class="kpis-rag kpis-rag-r"><span>{{i18n.kpiOffTrack}}</span><strong id="kpis-cnt-r" dir="ltr">1</strong></div>
+    </div>
+  </div>
+
+  <!-- Settings & KPI Editor -->
+  <form class="kpis-card kpis-form" id="kpis-form" novalidate>
+    <h2 class="kpis-card-title">{{i18n.secMeta}}</h2>
+    <div class="kpis-meta-grid">
+      <div class="kpis-field">
+        <label for="kpis-title">{{i18n.lblTitle}}</label>
+        <input id="kpis-title" type="text" class="kpis-input" value="{{i18n.defaultTitle}}">
+      </div>
+      <div class="kpis-field">
+        <label for="kpis-elapsed">{{i18n.lblElapsed}}: <strong id="kpis-elapsed-val" dir="ltr">100%</strong></label>
+        <input id="kpis-elapsed" type="range" min="10" max="100" step="5" value="100" class="kpis-range">
+      </div>
+    </div>
+    <label class="kpis-check" for="kpis-opt-cap"><input type="checkbox" id="kpis-opt-cap" checked><span>{{i18n.optCap}}</span></label>
+
+    <div class="kpis-rows-head">
+      <h2 class="kpis-card-title">{{i18n.secKpis}}</h2>
+      <button type="button" class="kpis-util-btn kpis-add-btn" id="kpis-add-row">+ {{i18n.btnAddKpi}}</button>
+    </div>
+
+    <div class="kpis-edit-hdr" aria-hidden="true">
+      <span>{{i18n.colName}}</span>
+      <span>{{i18n.colActual}}</span>
+      <span>{{i18n.colTarget}}</span>
+      <span>{{i18n.colWeight}}</span>
+      <span>{{i18n.colDir}}</span>
+      <span>{{i18n.colKind}}</span>
+      <span></span>
+    </div>
+    <div class="kpis-rows-list" id="kpis-rows-list"></div>
+  </form>
+
+  <!-- Executive RAG Output Table -->
+  <div class="kpis-card">
+    <h2 class="kpis-card-title">{{i18n.tblTitle}}</h2>
+    <div class="table-scroll">
+      <table class="kpis-table">
+        <thead>
+          <tr>
+            <th scope="col">{{i18n.colName}}</th>
+            <th scope="col">{{i18n.colActual}}</th>
+            <th scope="col">{{i18n.colTarget}}</th>
+            <th scope="col">{{i18n.colWeight}}</th>
+            <th scope="col">{{i18n.colKind}}</th>
+            <th scope="col">{{i18n.colAttain}}</th>
+            <th scope="col">{{i18n.colPace}}</th>
+            <th scope="col">{{i18n.colStatus}}</th>
+          </tr>
+        </thead>
+        <tbody id="kpis-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kpis-export-bar">
+    <div class="kpis-export-actions">
+      <button type="button" class="kpis-btn-primary" id="kpis-copy">{{i18n.btnCopy}}</button>
+      <button type="button" class="kpis-btn-secondary" id="kpis-csv">{{i18n.btnCsv}}</button>
+      <button type="button" class="kpis-btn-secondary" id="kpis-print">{{i18n.btnPrint}}</button>
+    </div>
+    <p class="kpis-feedback" id="kpis-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+<section>
+  <h2>How to Use the Executive Chart Builder</h2>
+  <p>Default spreadsheet charts look cluttered in board decks, investor updates, and client reports. Turn raw numbers into clean, publication-grade visuals with zero watermarks in four steps:</p>
+  <ol>
+    <li><strong>Pick a Template or Chart Type:</strong> Start with <strong>Quarterly Revenue</strong>, <strong>Channel ROAS</strong>, or <strong>Budget Mix</strong>, then choose <strong>Vertical Bar</strong>, <strong>Horizontal Bar</strong>, <strong>Line &amp; Area Trend</strong>, or <strong>Donut</strong>.</li>
+    <li><strong>Style for Your Deck or Report:</strong> Select <strong>Eyelysis Obsidian &amp; Gold</strong> for dark keynotes, <strong>Porcelain Editorial</strong> for bright reports, or <strong>Monochrome Slate</strong> for black-and-white printouts, and set your <strong>Headline</strong>, <strong>Subtitle</strong>, <strong>Source</strong>, and value prefix/suffix.</li>
+    <li><strong>Edit Rows or Paste Directly From Excel/CSV:</strong> Add or edit data rows directly, or paste two-column CSV/TSV lines into <strong>Quick Paste CSV</strong> and click <strong>Apply Pasted Data</strong>.</li>
+    <li><strong>Export High-Resolution Graphics:</strong> Click <strong>Download High-Res PNG (2x)</strong> for PowerPoint and social posts, <strong>Download Vector SVG</strong> for Illustrator and Figma, <strong>Export Data CSV</strong>, or <strong>Print / Save PDF</strong>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Executive Visual Design Principles &amp; Vector Geometry</h2>
+  <p>High-impact business graphics follow Edward Tufte's data-ink discipline: eliminate 3D tilt distortion, remove heavy chart borders, align axes to true zero baselines for bar lengths, and label values directly so executives never squint at cramped legends:</p>
+  <div class="formula-box" dir="ltr">
+    Bar Height Mapping: y(v) = Plot_Bottom &minus; ((v &minus; Min_Axis) / (Max_Axis &minus; Min_Axis)) &times; Plot_Height<br>
+    Donut Sweep Angle (rad) = (Category_Value / Sum_All_Positive_Values) &times; 2&pi;<br>
+    2x Retina PNG Export = SVG_Vector_Canvas (1200 &times; 675) &rarr; Offscreen HTML5 Canvas (2400 &times; 1350 px)
+  </div>
+  <p>Because every chart builds natively as crisp XML/SVG in your browser before optional 2x Canvas rasterization, exported slides remain sharp even on 4K conference projectors while keeping confidential numbers 100% offline.</p>
+</section>
+
+<section>
+  <h2>Worked Real-World Example: Turning Quarterly Revenue Into a Slide</h2>
+  <p>Suppose a finance lead needs a 16:9 board slide showing six consecutive quarters of recognized revenue climbing from <strong>$142K in Q1 2025</strong> to <strong>$364K in Q2 2026</strong> (+156% growth). In a standard spreadsheet, recreating clean typography, subtle gridlines, direct bar labels, and a source footnote takes 15 minutes of manual formatting.</p>
+  <p>Loading those six rows here, setting Prefix to <code>$</code> and Suffix to <code>K</code>, selecting <strong>Eyelysis Obsidian &amp; Gold</strong> at <strong>16:9 (1200&times;675)</strong>, and clicking <strong>Download High-Res PNG (2x)</strong> exports a razor-sharp <strong>2400 &times; 1350 px</strong> presentation visual in two seconds—ready to drop straight into Keynote, Google Slides, or PowerPoint.</p>
+</section>
+
+<section>
+  <h2>Choosing the Right Executive Chart Type</h2>
+  <p>Match your analytical message to the visual structure that executives read fastest without misinterpretation:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Chart Type</th>
+          <th scope="col">Best Analytical Message</th>
+          <th scope="col">Ideal Series Count</th>
+          <th scope="col">Recommended Export Ratio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vertical Bar</strong></td>
+          <td>Comparing discrete quarters, months, or product tiers</td>
+          <td dir="ltr">3 &ndash; 8 bars</td>
+          <td dir="ltr">16:9 Slide</td>
+        </tr>
+        <tr>
+          <td><strong>Horizontal Bar</strong></td>
+          <td>Ranking channels or long category names cleanly</td>
+          <td dir="ltr">4 &ndash; 10 rows</td>
+          <td dir="ltr">4:3 Report or 16:9</td>
+        </tr>
+        <tr>
+          <td><strong>Line &amp; Area Trend</strong></td>
+          <td>Showing momentum, growth curves, or continuous time series</td>
+          <td dir="ltr">5 &ndash; 12 periods</td>
+          <td dir="ltr">16:9 Slide</td>
+        </tr>
+        <tr>
+          <td><strong>Donut Chart</strong></td>
+          <td>Displaying parts of a 100% budget or revenue mix</td>
+          <td dir="ltr">3 &ndash; 6 slices</td>
+          <td dir="ltr">1:1 Social or 4:3 Report</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Executive Storytelling Mistakes and Pro Tips</h2>
+  <ul>
+    <li><strong>Writing Generic Chart Titles:</strong> Replace passive titles like "Revenue Data" with takeaway headlines such as "Quarterly Revenue Reached $364K in Q2 2026" so stakeholders grasp the insight in 3 seconds.</li>
+    <li><strong>Overcrowding Donut Charts:</strong> More than 6 slices makes proportional angles hard to compare visually. Switch to a descending <strong>Horizontal Bar Chart</strong> whenever ranking 7 or more categories or long Arabic/English labels.</li>
+    <li><strong>Matching Chart Theme to Presentation Background:</strong> Use <strong>Eyelysis Obsidian &amp; Gold</strong> for dark keynote decks, <strong>Porcelain Editorial</strong> for white Google Docs and Notion briefs, and <strong>Monochrome Slate</strong> for black-and-white printed board packets so contrast stays crisp on every medium.</li>
+    <li><strong>Documenting Data Sources Directly on the Graphic:</strong> Always fill in the Source Footnote field with the reporting period and system name so charts remain self-explanatory when shared on Slack or LinkedIn.</li>
+    <li><strong>Connecting Clean Data Directly to Visuals:</strong> Clean messy tables first with our <a href="/tools/csv-cleaner-auditor/">CSV Data Cleaner</a>, model campaign ROI in our <a href="/tools/roas-ad-profit-calculator/">ROAS Calculator</a>, or explore more tools in our <a href="/integrated-studio/">Integrated Studio</a> and <a href="/data-analytics/">Data Analytics hub</a>.</li>
+  </ul>
+  <p>Your business figures never leave your device; see our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>What chart types can I build and export in Executive Chart Builder?</h3>
+  <p>You can create publication-ready Vertical Bar Charts, Horizontal Bar Charts, Line &amp; Area Trend Charts, and Donut Charts—each rendered in crisp vector SVG with instant 2x high-resolution PNG and SVG downloads.</p>
+
+  <h3>Can I paste spreadsheet or CSV data directly into the chart builder?</h3>
+  <p>Yes. Paste two-column CSV, semicolon-separated, or Excel tab-separated (TSV) rows into the Quick Paste CSV box and click Apply Data to populate labels and values immediately without manual typing.</p>
+
+  <h3>Which export format is better: Vector SVG or High-Res PNG?</h3>
+  <p>Download Vector SVG for Figma, Illustrator, Keynote, or sharp responsive web pages because SVG scales infinitely without pixelation. Download 2x PNG for PowerPoint slides, LinkedIn posts, Notion docs, and email newsletters.</p>
+
+  <h3>Are watermarks added to exported charts or do I need an account?</h3>
+  <p>No. Every SVG and PNG chart exports completely watermark-free with zero sign-ups, paywalls, or external server uploads.</p>
+
+  <h3>How does the builder keep sensitive financial data private?</h3>
+  <p>Chart layout calculation, SVG rendering, and HTML5 Canvas PNG rasterization execute 100% client-side inside your web browser—your revenue, budget, and KPI numbers never leave your device.</p>
+</section>

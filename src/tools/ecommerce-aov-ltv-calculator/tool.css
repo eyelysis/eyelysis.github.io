@@ -1,0 +1,232 @@
+/* EYELYSIS Tool 12 — E-Commerce AOV, LTV, CAC & Retention Calculator */
+.ltvc-app {
+  --ltvc-success: #34D399;
+  --ltvc-warn: #FCD34D;
+  --ltvc-danger: #FCA5A5;
+  --ltvc-success-bg: rgba(52, 211, 153, 0.10);
+  --ltvc-warn-bg: rgba(251, 191, 36, 0.11);
+  --ltvc-danger-bg: rgba(248, 113, 113, 0.11);
+  --ltvc-neutral-bg: rgba(212, 170, 101, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+[data-theme="light"] .ltvc-app {
+  --ltvc-success: #065F46;
+  --ltvc-warn: #78350F;
+  --ltvc-danger: #991B1B;
+  --ltvc-success-bg: rgba(6, 95, 70, 0.09);
+  --ltvc-warn-bg: rgba(146, 64, 14, 0.10);
+  --ltvc-danger-bg: rgba(153, 27, 27, 0.09);
+  --ltvc-neutral-bg: rgba(130, 91, 29, 0.10);
+}
+
+.ltvc-print-header { display: none; }
+
+.ltvc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.ltvc-presets,
+.ltvc-toolbar-actions,
+.ltvc-mode-bar,
+.ltvc-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ltvc-presets-label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+
+.ltvc-preset-btn,
+.ltvc-util-btn,
+.ltvc-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ltvc-preset-btn.is-active,
+.ltvc-mode-btn.is-active {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  border-color: var(--accent-primary);
+}
+
+.ltvc-util-muted { color: var(--text-secondary); }
+
+.ltvc-alert {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-inline-start: 4px solid var(--ltvc-danger);
+  background: var(--ltvc-danger-bg);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.ltvc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .ltvc-grid { grid-template-columns: minmax(320px, 390px) minmax(0, 1fr); }
+}
+
+.ltvc-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  min-width: 0;
+}
+
+.ltvc-card-title { font-size: 1.02rem; font-weight: 700; margin: 0 0 12px; color: var(--text-primary); }
+.ltvc-results { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.ltvc-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 480px) {
+  .ltvc-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ltvc-full { grid-column: 1 / -1; }
+}
+
+.ltvc-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ltvc-field[hidden] { display: none; }
+.ltvc-field label { font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); }
+
+.ltvc-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input, var(--border-strong));
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ltvc-kpi-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.ltvc-kpi-head h2 { font-size: 1.08rem; font-weight: 700; margin: 0; }
+
+.ltvc-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--ltvc-success-bg);
+  color: var(--ltvc-success);
+  border: 1px solid currentColor;
+}
+
+.ltvc-status.is-warn { background: var(--ltvc-warn-bg); color: var(--ltvc-warn); }
+.ltvc-status.is-loss { background: var(--ltvc-danger-bg); color: var(--ltvc-danger); }
+
+.ltvc-kpi-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 520px) { .ltvc-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1120px) { .ltvc-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.ltvc-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.ltvc-kpi-featured { border-color: var(--border-strong); background: var(--bg-card); }
+.ltvc-kpi-label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+.ltvc-kpi-val { font-size: 1.44rem; font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; text-align: start; overflow-wrap: anywhere; }
+.ltvc-kpi-featured .ltvc-kpi-val { color: var(--accent-primary); }
+.ltvc-kpi-sub { font-size: 0.78rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+
+.ltvc-subhead { font-size: 1rem; font-weight: 700; margin: 0 0 4px; }
+.ltvc-subdesc { font-size: 0.84rem; color: var(--text-secondary); margin: 0 0 10px; }
+
+.ltvc-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-block-end: 10px; font-size: 0.82rem; color: var(--text-secondary); }
+.ltvc-leg { display: inline-flex; align-items: center; gap: 6px; }
+.ltvc-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.ltvc-dot-ltv { background: var(--accent-primary); }
+.ltvc-dot-cac { background: var(--ltvc-danger); }
+
+.ltvc-svg-wrap { width: 100%; overflow-x: auto; }
+.ltvc-svg { width: 100%; height: auto; display: block; max-height: 210px; }
+
+.ltvc-table { width: 100%; border-collapse: collapse; min-width: 500px; font-size: 0.88rem; }
+.ltvc-table th, .ltvc-table td { padding: 10px 12px; text-align: start; border-block-end: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums; }
+.ltvc-table th { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); background: var(--bg-primary); }
+.ltvc-table tbody tr.is-baseline { background: var(--ltvc-neutral-bg); font-weight: 700; }
+
+.ltvc-export-bar { display: flex; flex-direction: column; gap: 10px; padding-block-start: 16px; border-block-start: 1px solid var(--border-subtle); }
+
+.ltvc-btn-primary,
+.ltvc-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ltvc-btn-primary { background: var(--accent-primary); color: var(--accent-contrast); border: 1px solid var(--accent-primary); }
+.ltvc-btn-secondary { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-strong); }
+.ltvc-btn-primary:disabled, .ltvc-btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.ltvc-preset-btn:focus-visible,
+.ltvc-util-btn:focus-visible,
+.ltvc-mode-btn:focus-visible,
+.ltvc-btn-primary:focus-visible,
+.ltvc-btn-secondary:focus-visible,
+.ltvc-input:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.ltvc-feedback { min-height: 1.4em; font-size: 0.86rem; font-weight: 600; color: var(--ltvc-success); margin: 0; }
+
+@media print {
+  .ltvc-app { gap: 10px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ltvc-print-header { display: block; padding-block-end: 8px; border-block-end: 2px solid var(--text-primary); }
+  .ltvc-print-title { font-size: 1.14rem; font-weight: 800; margin: 0 0 2px; }
+  .ltvc-print-meta { font-size: 0.78rem; color: var(--text-secondary); margin: 0 0 3px; }
+  .ltvc-print-inputs { font-size: 0.8rem; font-weight: 600; margin: 0; }
+  .ltvc-toolbar, .ltvc-mode-bar, .ltvc-form, .ltvc-export-bar { display: none !important; }
+  .ltvc-grid { grid-template-columns: 1fr !important; }
+  .ltvc-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .ltvc-card, .ltvc-kpi { padding: 9px 11px !important; break-inside: avoid; }
+  .ltvc-svg { max-height: 150px !important; }
+  .ltvc-table { min-width: 0 !important; font-size: 0.8rem !important; }
+}

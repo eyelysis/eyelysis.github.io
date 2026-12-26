@@ -1,0 +1,155 @@
+<div class="ltvc-app" id="ltvc-app">
+  <div class="ltvc-print-header">
+    <p class="ltvc-print-title">{{i18n.printTitle}}</p>
+    <p class="ltvc-print-meta" id="ltvc-print-meta">{{i18n.printGen}}</p>
+    <p class="ltvc-print-inputs" id="ltvc-print-inputs"></p>
+  </div>
+
+  <div class="ltvc-toolbar">
+    <div class="ltvc-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="ltvc-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="ltvc-preset-btn is-active" data-ltvc-preset="dtc" aria-pressed="true">{{i18n.presetDtc}}</button>
+      <button type="button" class="ltvc-preset-btn" data-ltvc-preset="saas" aria-pressed="false">{{i18n.presetSaas}}</button>
+      <button type="button" class="ltvc-preset-btn" data-ltvc-preset="regional" aria-pressed="false">{{i18n.presetRegional}}</button>
+    </div>
+    <div class="ltvc-toolbar-actions">
+      <button type="button" class="ltvc-util-btn" id="ltvc-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="ltvc-util-btn ltvc-util-muted" id="ltvc-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="ltvc-mode-bar" role="group" aria-label="{{i18n.modeLabel}}">
+    <button type="button" class="ltvc-mode-btn is-active" data-ltvc-mode="churn" aria-pressed="true">{{i18n.modeChurn}}</button>
+    <button type="button" class="ltvc-mode-btn" data-ltvc-mode="lifespan" aria-pressed="false">{{i18n.modeLifespan}}</button>
+  </div>
+
+  <div class="ltvc-alert" id="ltvc-alert" role="alert" hidden></div>
+
+  <div class="ltvc-grid">
+    <form class="ltvc-card ltvc-form" id="ltvc-form" novalidate>
+      <h2 class="ltvc-card-title">{{i18n.secInputs}}</h2>
+      <div class="ltvc-fields">
+        <div class="ltvc-field ltvc-full">
+          <label for="ltvc-currency">{{i18n.lblCurrency}}</label>
+          <select id="ltvc-currency" class="ltvc-input">
+            <option value="USD">{{i18n.currUSD}}</option>
+            <option value="SAR">{{i18n.currSAR}}</option>
+            <option value="AED">{{i18n.currAED}}</option>
+            <option value="JOD">{{i18n.currJOD}}</option>
+            <option value="EGP">{{i18n.currEGP}}</option>
+            <option value="EUR">{{i18n.currEUR}}</option>
+            <option value="GBP">{{i18n.currGBP}}</option>
+          </select>
+        </div>
+        <div class="ltvc-field">
+          <label for="ltvc-aov">{{i18n.lblAov}}</label>
+          <input id="ltvc-aov" type="number" inputmode="decimal" min="0.1" step="any" value="65" class="ltvc-input" dir="ltr">
+        </div>
+        <div class="ltvc-field">
+          <label for="ltvc-freq">{{i18n.lblFreq}}</label>
+          <input id="ltvc-freq" type="number" inputmode="decimal" min="0.1" step="0.1" value="3.6" class="ltvc-input" dir="ltr">
+        </div>
+        <div class="ltvc-field">
+          <label for="ltvc-margin">{{i18n.lblMargin}}</label>
+          <input id="ltvc-margin" type="number" inputmode="decimal" min="1" max="100" step="0.5" value="62" class="ltvc-input" dir="ltr">
+        </div>
+        <div class="ltvc-field" id="ltvc-churn-wrap">
+          <label for="ltvc-churn">{{i18n.lblChurn}}</label>
+          <input id="ltvc-churn" type="number" inputmode="decimal" min="0.1" max="95" step="0.1" value="5" class="ltvc-input" dir="ltr">
+        </div>
+        <div class="ltvc-field" id="ltvc-life-wrap" hidden>
+          <label for="ltvc-lifespan">{{i18n.lblLifespan}}</label>
+          <input id="ltvc-lifespan" type="number" inputmode="decimal" min="0.1" max="30" step="0.1" value="1.67" class="ltvc-input" dir="ltr">
+        </div>
+        <div class="ltvc-field ltvc-full">
+          <label for="ltvc-cac">{{i18n.lblCac}}</label>
+          <input id="ltvc-cac" type="number" inputmode="decimal" min="0" step="any" value="55" class="ltvc-input" dir="ltr">
+        </div>
+      </div>
+    </form>
+
+    <div class="ltvc-results" aria-live="polite">
+      <div class="ltvc-kpi-head">
+        <h2>{{i18n.kpiTitle}}</h2>
+        <span class="ltvc-status" id="ltvc-status">{{i18n.stHealthy}}</span>
+      </div>
+
+      <div class="ltvc-kpi-grid">
+        <div class="ltvc-kpi ltvc-kpi-featured">
+          <span class="ltvc-kpi-label">{{i18n.kpiNetLtv}}</span>
+          <strong class="ltvc-kpi-val" id="ltvc-out-net-ltv" dir="ltr">$241.80</strong>
+          <span class="ltvc-kpi-sub" id="ltvc-out-gross-sub">{{i18n.kpiGrossLtvSub}}: $390.00</span>
+        </div>
+        <div class="ltvc-kpi">
+          <span class="ltvc-kpi-label">{{i18n.kpiRatio}}</span>
+          <strong class="ltvc-kpi-val" id="ltvc-out-ratio" dir="ltr">4.40 : 1</strong>
+          <span class="ltvc-kpi-sub" id="ltvc-out-netval-sub">{{i18n.kpiNetValueSub}}: $186.80</span>
+        </div>
+        <div class="ltvc-kpi">
+          <span class="ltvc-kpi-label">{{i18n.kpiPayback}}</span>
+          <strong class="ltvc-kpi-val" id="ltvc-out-payback" dir="ltr">4.5 mo</strong>
+          <span class="ltvc-kpi-sub" id="ltvc-out-payback-ord">{{i18n.kpiPaybackOrdInit}}</span>
+        </div>
+        <div class="ltvc-kpi">
+          <span class="ltvc-kpi-label">{{i18n.kpiLifespan}}</span>
+          <strong class="ltvc-kpi-val" id="ltvc-out-life" dir="ltr">20.0 mo</strong>
+          <span class="ltvc-kpi-sub" id="ltvc-out-ret-sub">{{i18n.kpiRetentionSub}}: 54.0%</span>
+        </div>
+        <div class="ltvc-kpi">
+          <span class="ltvc-kpi-label">{{i18n.kpiAnnualRev}}</span>
+          <strong class="ltvc-kpi-val" id="ltvc-out-ann-rev" dir="ltr">$234.00</strong>
+          <span class="ltvc-kpi-sub" id="ltvc-out-ann-prof">{{i18n.kpiAnnualProfitSub}}: $145.08</span>
+        </div>
+        <div class="ltvc-kpi">
+          <span class="ltvc-kpi-label">{{i18n.kpiMaxCac}}</span>
+          <strong class="ltvc-kpi-val" id="ltvc-out-max-cac" dir="ltr">$80.60</strong>
+          <span class="ltvc-kpi-sub">{{i18n.kpiMaxCacSub}}</span>
+        </div>
+      </div>
+
+      <div class="ltvc-card">
+        <h3 class="ltvc-subhead">{{i18n.chartTitle}}</h3>
+        <p class="ltvc-subdesc">{{i18n.chartSub}}</p>
+        <div class="ltvc-legend">
+          <span class="ltvc-leg"><span class="ltvc-dot ltvc-dot-ltv"></span>{{i18n.legCumProfit}}</span>
+          <span class="ltvc-leg"><span class="ltvc-dot ltvc-dot-cac"></span>{{i18n.legCacLine}}</span>
+        </div>
+        <div class="ltvc-svg-wrap" id="ltvc-chart" dir="ltr"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ltvc-card">
+    <h3 class="ltvc-subhead">{{i18n.matrixTitle}}</h3>
+    <p class="ltvc-subdesc">{{i18n.matrixSub}}</p>
+    <div class="table-scroll">
+      <table class="ltvc-table">
+        <thead>
+          <tr>
+            <th scope="col">{{i18n.colLever}}</th>
+            <th scope="col">{{i18n.colNetLtv}}</th>
+            <th scope="col">{{i18n.colRatio}}</th>
+            <th scope="col">{{i18n.colPayback}}</th>
+            <th scope="col">{{i18n.colGain}}</th>
+          </tr>
+        </thead>
+        <tbody id="ltvc-matrix-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ltvc-export-bar">
+    <div class="ltvc-export-actions">
+      <button type="button" class="ltvc-btn-primary" id="ltvc-copy">{{i18n.btnCopy}}</button>
+      <button type="button" class="ltvc-btn-secondary" id="ltvc-csv">{{i18n.btnCsv}}</button>
+      <button type="button" class="ltvc-btn-secondary" id="ltvc-print">{{i18n.btnPrint}}</button>
+    </div>
+    <p class="ltvc-feedback" id="ltvc-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>
