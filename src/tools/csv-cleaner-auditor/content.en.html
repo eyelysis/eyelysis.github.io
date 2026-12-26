@@ -1,6 +1,6 @@
 <section>
-  <h2>How to Use the CSV Data Cleaner &amp; Quality Auditor</h2>
-  <p>Dirty spreadsheets with trailing spaces, mixed delimiters, duplicate records, and hidden <code>N/A</code> strings silently corrupt pivot tables, BI dashboards, and SQL imports. Audit and clean your CSV locally in four steps:</p>
+  <h2>Cleaning Messy Spreadsheets Without Leaving Your Browser</h2>
+  <p>Dirty spreadsheets with trailing spaces, mixed delimiters, duplicate records, and hidden <code>N/A</code> strings silently corrupt pivot tables, BI dashboards, and SQL imports. Prepare raw exports for Excel or SQL using this local pipeline:</p>
   <ol>
     <li><strong>Load a Dataset:</strong> Click <strong>Dirty E-Commerce Orders</strong> or <strong>Messy Bilingual Leads</strong> to preview instant cleaning, or paste raw text and click <strong>Upload CSV File</strong> (up to 15 MB processed strictly on your device).</li>
     <li><strong>Configure Parsing &amp; Deduplication:</strong> Leave <strong>Delimiter</strong> on <strong>Auto-Detect</strong> (supports comma, semicolon, tab, and pipe) and choose whether to deduplicate by <strong>Exact Full Row</strong> or by a specific key column such as <strong>Order_ID</strong> or <strong>Email</strong>.</li>
@@ -21,7 +21,7 @@
 </section>
 
 <section>
-  <h2>Worked Real-World Example: Cleaning Exported E-Commerce Orders</h2>
+  <h2>Sample Audit: Fixing a Dirty E-Commerce Order Export</h2>
   <p>Consider the default <strong>Dirty E-Commerce Orders</strong> dataset containing <strong>7 raw data rows</strong> exported from an online store. Row 1 and Row 3 repeat order <code>ORD-1001</code> for <code>Sara Al-Mansoor</code> with extra spaces and uppercase email <code>SARA@Example.COM</code>; Row 4 is completely empty; Row 5 uses <code>N/A</code> for email; Row 6 inserts <code>null</code> for city; and Row 7 places a dash (<code>-</code>) in the order total column.</p>
   <p>Running the default cleaning pipeline trims extra spaces, lowercases valid emails, converts <code>N/A</code>, <code>null</code>, and <code>-</code> into clean blanks, removes <strong>1 exact duplicate</strong> and <strong>1 empty row</strong>, and leaves <strong>5 clean unique orders</strong>. In the Column Quality Audit table, analysts immediately see <code>Email</code>, <code>City</code>, and <code>Order_Total</code> each sitting at <strong>80.0% completeness</strong> (1 missing value out of 5) with an overall <strong>Dataset Health Score of 90.0%</strong>—ready to open cleanly in Excel or load into SQL.</p>
 </section>
@@ -65,11 +65,11 @@
 </section>
 
 <section>
-  <h2>Data Hygiene Best Practices &amp; Pro Tips</h2>
+  <h2>Practical Data Hygiene Rules for Reliable Dashboards</h2>
   <ul>
     <li><strong>Always Inspect Key-Column Uniqueness:</strong> If Unique count is lower than Filled count on an ID column, switch <strong>Deduplicate Scope</strong> to that ID column to catch partial duplicate records.</li>
     <li><strong>Keep Raw Backups Before Stripping Symbols:</strong> Enable currency-symbol stripping only when all rows share a single currency; keep currency codes in a separate column for multi-currency stores.</li>
-    <li><strong>Move Straight From Cleaning to Database Loading:</strong> Once your CSV scores clean, paste it directly into our <a href="/tools/sql-formatter-csv-converter/">SQL Formatter &amp; CSV-to-SQL Converter</a>, calculate campaign returns in our <a href="/tools/roas-ad-profit-calculator/">ROAS Calculator</a>, or explore the <a href="/data-analytics/">Data Analytics hub</a>.</li>
+    <li><strong>Move Straight From Cleaning to Database Loading:</strong> Once your CSV scores clean, paste it directly into our <a href="/tools/sql-formatter-csv-converter/">SQL Formatter &amp; CSV-to-SQL Converter</a>, calculate campaign returns in our <a href="/tools/roas-ad-profit-calculator/">ROAS Calculator</a>, run distribution and regression diagnostics in our <a href="/tools/descriptive-stats-regression-lab/">Descriptive Statistics &amp; Regression Lab</a>, or explore the <a href="/data-analytics/">Data Analytics hub</a>.</li>
   </ul>
   <p>Your spreadsheets remain 100% private on your device; see our <a href="/privacy-policy/">Privacy Policy</a>.</p>
 </section>

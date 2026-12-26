@@ -1,6 +1,6 @@
 <section>
-  <h2>How to Use the Sample Size &amp; A/B Test Calculator</h2>
-  <p>Underpowered A/B tests waste engineering sprints and mislead product teams with false winners. Plan rigorous experiments or validate live results in four steps:</p>
+  <h2>Planning Powered A/B Tests &amp; Validating Live Results</h2>
+  <p>Underpowered A/B tests waste engineering sprints and mislead product teams with false winners. Size your traffic split and verify statistical significance:</p>
   <ol>
     <li><strong>Select Your Workflow Tab or Preset:</strong> Choose <strong>A/B Sample Size Planner</strong> before launch, <strong>Live A/B Significance (Z-Test)</strong> once data arrives, or <strong>Survey Sample Size</strong> for research questionnaires—or click <strong>Load Sample</strong> for instant benchmarks.</li>
     <li><strong>Configure Experiment Parameters:</strong> Enter your <strong>Baseline Conversion Rate</strong>, <strong>Minimum Detectable Effect (MDE)</strong> (relative % or absolute percentage points), <strong>Confidence Level</strong> (typically 95%), <strong>Statistical Power</strong> (80%+), <strong>Test Type</strong>, and <strong>Daily Eligible Visitors</strong>.</li>
@@ -23,7 +23,7 @@
 </section>
 
 <section>
-  <h2>Worked Real-World Example: Checkout Redesign Test</h2>
+  <h2>Experiment Blueprint: Validating a Checkout Redesign</h2>
   <p>Suppose an e-commerce store currently converts <strong>3.50%</strong> of checkout visitors and receives <strong>3,500 daily eligible visitors</strong>. The product team wants to detect at least a <strong>15% relative lift</strong> (raising conversion to <strong>4.03%</strong>) with <strong>95% confidence</strong>, <strong>80% statistical power</strong>, and a two-tailed test across two variants.</p>
   <p>The planner calculates <strong>20,622 visitors per variant</strong>—<strong>41,244 total visitors</strong>—requiring approximately <strong>12 days</strong> (1.7 weeks, best rounded up to 2 full weeks to keep weekday-to-weekend ratios balanced). If management wants to detect a smaller 5% lift instead, the MDE sensitivity matrix immediately warns that sample size jumps to nearly 177,290 per variant (~102 days), helping teams prioritize higher-impact hypotheses.</p>
   <p>Later, in the Live Z-Test tab, comparing Control A (<strong>425 / 12,500 = 3.40%</strong>) against Variant B (<strong>498 / 12,600 = 3.95%</strong>) returns a <strong>+16.2% relative lift</strong> (<strong>+0.55 pp</strong>), <strong>Z = 2.33</strong>, <strong>p = 0.0199</strong>, and a 95% confidence interval of <strong>[+0.09, +1.02] pp</strong>—clearing statistical significance cleanly.</p>
@@ -78,12 +78,12 @@
 </section>
 
 <section>
-  <h2>Common A/B Testing Pitfalls and Pro Tips</h2>
+  <h2>Experimentation Rigor &amp; Statistical Traps to Avoid</h2>
   <ul>
     <li><strong>Avoiding the Peeking Trap:</strong> Checking significance every morning and calling a winner early can double or triple your real false-positive rate. Lock sample size before launch.</li>
     <li><strong>Running Full 7-Day Cycles:</strong> Shopper intent differs sharply between Monday and Saturday. Even when required traffic arrives in 10 days, run a full 14-day cycle.</li>
     <li><strong>Testing High-Leverage Hypotheses First:</strong> Low-traffic sites cannot practically detect 3% lifts. Use the MDE sensitivity table to confirm your traffic supports meaningful experiments.</li>
-    <li><strong>Connecting Statistical Lift to Revenue Profit:</strong> Once Variant B wins, quantify its financial return using our <a href="/tools/roas-ad-profit-calculator/">ROAS &amp; Ad Profit Calculator</a> and <a href="/tools/profit-margin-breakeven-calculator/">Profit Margin &amp; Break-Even Calculator</a>, or browse <a href="/data-analytics/">Data Analytics tools</a>.</li>
+    <li><strong>Connecting Statistical Lift to Revenue Profit:</strong> Once Variant B wins, quantify its financial return using our <a href="/tools/roas-ad-profit-calculator/">ROAS &amp; Ad Profit Calculator</a> and <a href="/tools/profit-margin-breakeven-calculator/">Profit Margin &amp; Break-Even Calculator</a>, run outlier checks in our <a href="/tools/descriptive-stats-regression-lab/">Descriptive Statistics &amp; Regression Lab</a>, or browse <a href="/data-analytics/">Data Analytics tools</a>.</li>
   </ul>
   <p>Results are statistical planning estimates; review our <a href="/disclaimer/">Disclaimer</a> for scope notes.</p>
 </section>

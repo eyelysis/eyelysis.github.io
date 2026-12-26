@@ -1,6 +1,6 @@
 <section>
-  <h2>How to Use the SQL Formatter &amp; CSV-to-SQL Converter</h2>
-  <p>Unformatted one-line SQL queries slow down peer code reviews, while hand-writing <code>CREATE TABLE</code> and <code>INSERT</code> statements from spreadsheets introduces quoting typos. Clean queries or convert tables locally in four steps:</p>
+  <h2>Formatting SQL Queries &amp; Generating Typed Import Scripts</h2>
+  <p>Unformatted one-line SQL queries slow down peer code reviews, while hand-writing <code>CREATE TABLE</code> and <code>INSERT</code> statements from spreadsheets introduces quoting typos. Beautify queries or turn CSV tables into SQL/JSON locally:</p>
   <ol>
     <li><strong>Select Your Mode or Sample:</strong> Choose <strong>SQL Formatter &amp; Minifier</strong> to beautify queries, or switch to <strong>CSV to SQL &amp; JSON Converter</strong> to turn tabular data into database scripts, or click <strong>Load Sample</strong>.</li>
     <li><strong>Configure Formatting Rules:</strong> In formatter mode, select <strong>UPPERCASE</strong> or <strong>lowercase</strong> keywords, choose <strong>2 Spaces</strong>, <strong>4 Spaces</strong>, or <strong>Tab</strong> indentation, and click <strong>Format / Beautify</strong> or <strong>Minify</strong>.</li>
@@ -23,7 +23,7 @@
 </section>
 
 <section>
-  <h2>Worked Real-World Example: Turning Order CSVs Into PostgreSQL Scripts</h2>
+  <h2>Migration Walkthrough: Generating PostgreSQL DDL &amp; Inserts</h2>
   <p>Suppose an analytics team exports 4 rows of order data containing integer IDs (<code>1001</code>), a customer name with an apostrophe (<code>Omar O'Connor</code>), a boolean payment flag (<code>true/false</code>), decimal totals (<code>125.50</code>), ISO dates (<code>2026-11-01</code>), and one blank country cell.</p>
   <p>Selecting <strong>PostgreSQL / ANSI</strong> with <strong>CREATE TABLE</strong>, <strong>Batch Multi-Row INSERT</strong>, and <strong>SQL NULL</strong> enabled immediately generates a typed <code>CREATE TABLE "ecommerce_orders"</code> statement with <code>INTEGER</code>, <code>VARCHAR(255)</code>, <code>BOOLEAN</code>, <code>DECIMAL(12,2)</code>, and <code>DATE</code> columns. In the batched <code>INSERT</code> block, <code>Omar O'Connor</code> is safely escaped to <code>'Omar O''Connor'</code> and the missing country becomes unquoted <code>NULL</code>—executing cleanly on the very first run.</p>
 </section>
@@ -77,7 +77,7 @@
 </section>
 
 <section>
-  <h2>Common SQL &amp; Migration Mistakes and Pro Tips</h2>
+  <h2>Clean SQL Formatting &amp; Safe Table-Import Practices</h2>
   <ul>
     <li><strong>Cleaning Dirty CSVs Before Generating SQL:</strong> Currency symbols like <code>$125.50</code> or placeholder strings like <code>N/A</code> force columns to fall back to <code>VARCHAR</code> instead of <code>DECIMAL</code>. Run your file through our <a href="/tools/csv-cleaner-auditor/">CSV Data Cleaner &amp; Quality Auditor</a> first.</li>
     <li><strong>Pasting Confidential Production Schemas Into Server-Based Formatters:</strong> Keep proprietary table names, API keys, and customer rows strictly off external web servers by running formatting and conversion inside browser-local utilities.</li>

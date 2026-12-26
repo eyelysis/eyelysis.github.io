@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-"""
-EYELYSIS Static Site Builder (Python Standard Library Only)
-Compiles src/ into dist/ with full EN/AR URL pairs, hreflang, canonical,
-safe JSON-LD schemas, AdSense safe slots, and sitemap.xml for GitHub Pages.
-"""
+"""EYELYSIS Static Site Builder v1.5 — 100% Python Standard Library."""
 
 import datetime
 import html
 import json
+import math
 import re
 import shutil
 import sys
@@ -23,154 +20,47 @@ HUB_ICONS = {
     "layers": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
 }
 
-
-UK_FLAG_SVG = (
-    '<svg class="flag-svg" viewBox="0 0 36 24" aria-hidden="true">'
-    '<rect width="36" height="24" fill="#012169"/>'
-    '<path d="M0 0L36 24M36 0L0 24" stroke="#FFFFFF" stroke-width="4.8"/>'
-    '<path d="M0 0L36 24M36 0L0 24" stroke="#C8102E" stroke-width="2.4"/>'
-    '<path d="M18 0V24M0 12H36" stroke="#FFFFFF" stroke-width="7.2"/>'
-    '<path d="M18 0V24M0 12H36" stroke="#C8102E" stroke-width="4.2"/>'
-    '</svg>'
-)
-
-JORDAN_FLAG_SVG = (
-    '<svg class="flag-svg" viewBox="0 0 36 24" aria-hidden="true">'
-    '<rect width="36" height="8" y="0" fill="#000000"/>'
-    '<rect width="36" height="8" y="8" fill="#FFFFFF"/>'
-    '<rect width="36" height="8" y="16" fill="#007A3D"/>'
-    '<polygon points="0,0 18,12 0,24" fill="#CE1126"/>'
-    '<polygon points="6.2,9.7 6.8,11.1 8.3,11.1 7.2,12.0 7.6,13.5 6.2,12.6 4.8,13.5 5.2,12.0 4.1,11.1 5.6,11.1" fill="#FFFFFF"/>'
-    '</svg>'
-)
-
-
-def render_flag_switcher(lang: str, en_href: str, ar_href: str, aria_group: str) -> str:
-    if lang == "en":
-        en_btn = f'<span class="flag-opt is-active" aria-current="page" title="English" aria-label="English">{UK_FLAG_SVG}</span>'
-        ar_btn = f'<a class="flag-opt" href="{ar_href}" hreflang="ar" title="العربية" aria-label="العربية">{JORDAN_FLAG_SVG}</a>'
-    else:
-        en_btn = f'<a class="flag-opt" href="{en_href}" hreflang="en" title="English" aria-label="English">{UK_FLAG_SVG}</a>'
-        ar_btn = f'<span class="flag-opt is-active" aria-current="page" title="العربية" aria-label="العربية">{JORDAN_FLAG_SVG}</span>'
-    return f'<div class="flag-switcher-pill" role="group" aria-label="{html.escape(aria_group)}">{en_btn}{ar_btn}</div>'
-
-
-def read_text(path: Path) -> str:
-    return path.read_text(encoding="utf-8")
+CHEVRON_SVG = '<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>'
 
 
 def read_json(path: Path) -> dict:
-    return json.loads(read_text(path))
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def safe_json_for_script(obj) -> str:
-    """Serialize JSON safely for embedding inside HTML <script> tags."""
-    raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
-    return (
-        raw.replace("<", "\\u003c")
-        .replace(">", "\\u003e")
-        .replace("&", "\\u0026")
-        .replace("\u2028", "\\u2028")
-        .replace("\u2029", "\\u2029")
-    )
+def write_file(rel_path: str, content: str) -> None:
+    out = DIST / rel_path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(content, encoding="utf-8")
 
 
-def render_template(template_str: str, context: dict) -> str:
-    out = template_str
-    for key, val in context.items():
-        out = out.replace("{{" + key + "}}", str(val))
+def fill_template(tpl: str, mapping: dict) -> str:
+    out = tpl
+    for k, v in mapping.items():
+        out = out.replace("{{" + k + "}}", str(v))
     return out
 
 
-def lang_prefix(lang: str) -> str:
-    return "/ar" if lang == "ar" else ""
-
-
 def page_url(lang: str, rel_path: str) -> str:
-    rel = rel_path.strip("/")
-    prefix = lang_prefix(lang)
-    if not rel:
-        return f"{prefix}/" if prefix else "/"
-    return f"{prefix}/{rel}/" if prefix else f"/{rel}/"
+    clean = rel_path.strip("/")
+    if lang == "ar":
+        return f"/ar/{clean}/" if clean else "/ar/"
+    return f"/{clean}/" if clean else "/"
 
 
 def full_url(base_url: str, path: str) -> str:
     return base_url.rstrip("/") + path
 
 
-def write_page(rel_out_path: str, content: str) -> None:
-    target = DIST / rel_out_path.lstrip("/")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(content, encoding="utf-8")
+def format_tool_count(count: int, t: dict) -> str:
+    if count == 1:
+        return t["toolCountSingular"].replace("{n}", "1")
+    return t["toolCountPlural"].replace("{n}", str(count))
 
 
-def build_json_ld(objects: list) -> str:
-    blocks = []
-    for obj in objects:
-        payload = safe_json_for_script(obj)
-        blocks.append(f'<script type="application/ld+json">{payload}</script>')
-    return "\n  ".join(blocks)
-
-
-def build_breadcrumbs(items: list, base_url: str, aria_label: str) -> tuple[str, dict]:
-    lis = []
-    schema_items = []
-    for idx, (label, path) in enumerate(items, start=1):
-        esc_label = html.escape(label)
-        if idx < len(items) and path:
-            lis.append(f'<li><a href="{path}">{esc_label}</a></li>')
-        else:
-            lis.append(f'<li aria-current="page">{esc_label}</li>')
-        entry = {
-            "@type": "ListItem",
-            "position": idx,
-            "name": label,
-        }
-        if path:
-            entry["item"] = full_url(base_url, path)
-        schema_items.append(entry)
-    nav_html = f'<nav class="breadcrumb" aria-label="{html.escape(aria_label)}"><ol>{"".join(lis)}</ol></nav>'
-    schema = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": schema_items,
-    }
-    return nav_html, schema
-
-
-def render_ad_slot(site: dict, i18n_lang: dict, slot_key: str) -> str:
-    ads = site.get("adsense", {})
-    if not ads.get("enabled") or not ads.get("clientId"):
-        return ""
-    slot_id = ads.get("slots", {}).get(slot_key, "")
-    if not slot_id:
-        return ""
-    return (
-        f'<aside class="ad-slot-zone no-print" aria-label="{html.escape(i18n_lang["adLabel"])}">'
-        f'<span class="ad-slot-label">{html.escape(i18n_lang["adLabel"])}</span>'
-        f'<ins class="adsbygoogle" style="display:block;width:100%;" '
-        f'data-ad-client="{html.escape(ads["clientId"])}" '
-        f'data-ad-slot="{html.escape(slot_id)}" '
-        f'data-ad-format="auto" data-full-width-responsive="true"></ins>'
-        f'<script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script>'
-        f'</aside>'
-    )
-
-
-def inject_mid_editorial_ad(editorial_html: str, ad_html: str) -> str:
-    """Safely inject one mid-article ad slot between major editorial sections."""
-    if not ad_html:
-        return editorial_html
-    section_matches = list(re.finditer(r"</section>", editorial_html, re.IGNORECASE))
-    if len(section_matches) >= 2:
-        mid_idx = len(section_matches) // 2 - 1
-        pos = section_matches[mid_idx].end()
-        return editorial_html[:pos] + "\n" + ad_html + "\n" + editorial_html[pos:]
-    h2_matches = list(re.finditer(r"<h2\b", editorial_html, re.IGNORECASE))
-    if len(h2_matches) >= 3:
-        pos = h2_matches[len(h2_matches) // 2].start()
-        return editorial_html[:pos] + ad_html + "\n" + editorial_html[pos:]
-    return editorial_html
+def word_count(html_str: str) -> int:
+    txt = re.sub(r"<[^>]+>", " ", html_str)
+    txt = re.sub(r"&[a-zA-Z0-9#]+;", " ", txt)
+    return len([w for w in re.split(r"\s+", txt.strip()) if w])
 
 
 def load_tools(site: dict) -> list:
@@ -180,10 +70,7 @@ def load_tools(site: dict) -> list:
     if not tools_dir.exists():
         return tools
 
-    required_keys = [
-        "slug", "category", "titleEn", "titleAr",
-        "descriptionEn", "descriptionAr"
-    ]
+    required_keys = ["slug", "category", "titleEn", "titleAr", "descriptionEn", "descriptionAr"]
     for folder in sorted(tools_dir.iterdir()):
         if not folder.is_dir() or folder.name.startswith("."):
             continue
@@ -197,33 +84,55 @@ def load_tools(site: dict) -> list:
                 print(f"[ERROR] Missing required key '{k}' in {meta_path}", file=sys.stderr)
                 sys.exit(1)
         if meta["category"] not in valid_hubs:
-            print(f"[ERROR] Invalid category '{meta['category']}' in {meta_path}", file=sys.stderr)
+            print(f"[ERROR] Unknown category '{meta['category']}' in {meta_path}", file=sys.stderr)
             sys.exit(1)
-        for req_file in ["ui.html", "tool.css", "tool.js", "content.en.html", "content.ar.html"]:
-            if not (folder / req_file).exists():
-                print(f"[ERROR] Missing '{req_file}' in {folder}", file=sys.stderr)
-                sys.exit(1)
         meta["_dir"] = folder
         tools.append(meta)
+
+    featured_order = site.get("featuredOrder", [])
+    order_map = {slug: idx for idx, slug in enumerate(featured_order)}
+    tools.sort(key=lambda t: (order_map.get(t["slug"], 9999), t["slug"]))
     return tools
 
 
-def format_tool_count(count: int, i18n_lang: dict) -> str:
-    if count == 1:
-        return i18n_lang["toolCountSingular"]
-    return i18n_lang["toolCountPlural"].replace("{count}", str(count))
+def render_breadcrumb(items: list, aria_label: str) -> str:
+    parts = []
+    for idx, (label, href) in enumerate(items):
+        if idx > 0:
+            parts.append('<span aria-hidden="true">/</span>')
+        if href and idx < len(items) - 1:
+            parts.append(f'<a href="{href}">{html.escape(label)}</a>')
+        else:
+            parts.append(f'<span aria-current="page">{html.escape(label)}</span>')
+    return f'<nav class="breadcrumb" aria-label="{html.escape(aria_label)}">' + " ".join(parts) + "</nav>"
 
 
-def render_hub_cards(site: dict, i18n_lang: dict, tools: list, lang: str) -> str:
+def build_breadcrumb_schema(base_url: str, items: list) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": idx + 1,
+                "name": label,
+                "item": full_url(base_url, href),
+            }
+            for idx, (label, href) in enumerate(items)
+        ],
+    }
+
+
+def render_hub_cards(site: dict, t: dict, tools: list, lang: str) -> str:
     arrow = "&larr;" if lang == "ar" else "&rarr;"
     cards = []
     for hub in site["hubs"]:
-        count = sum(1 for t in tools if t["category"] == hub["id"])
+        count = sum(1 for item in tools if item["category"] == hub["id"])
         title = hub["titleAr"] if lang == "ar" else hub["titleEn"]
         desc = hub["descAr"] if lang == "ar" else hub["descEn"]
         href = page_url(lang, hub["id"])
         icon_svg = HUB_ICONS.get(hub.get("icon", "layers"), HUB_ICONS["layers"])
-        count_badge = f'<span class="badge-pill">{html.escape(format_tool_count(count, i18n_lang))}</span>' if count > 0 else ""
+        count_badge = f'<span class="badge-pill">{html.escape(format_tool_count(count, t))}</span>' if count > 0 else ""
         cards.append(f"""<a class="hub-card" href="{href}">
   <div class="card-meta-row">
     <span class="card-icon-badge">{icon_svg}</span>
@@ -231,174 +140,294 @@ def render_hub_cards(site: dict, i18n_lang: dict, tools: list, lang: str) -> str
   </div>
   <h3>{html.escape(title)}</h3>
   <p>{html.escape(desc)}</p>
-  <span class="card-cta">{html.escape(i18n_lang["exploreHubCta"])} {arrow}</span>
+  <span class="card-cta">{html.escape(t["exploreHubCta"])} {arrow}</span>
 </a>""")
     return "\n".join(cards)
 
 
-def render_tool_cards(site: dict, i18n_lang: dict, tools: list, lang: str) -> str:
+def render_filter_pills(site: dict, t: dict, tools: list, lang: str) -> str:
+    pills = [
+        f'<button type="button" class="filter-pill is-active" data-filter-cat="all" aria-pressed="true">'
+        f'<span>{html.escape(t["filterAll"])}</span>'
+        f'<span class="filter-pill-count">({len(tools)})</span></button>'
+    ]
+    for hub in site["hubs"]:
+        cnt = sum(1 for item in tools if item["category"] == hub["id"])
+        label = hub["shortAr"] if lang == "ar" else hub["shortEn"]
+        pills.append(
+            f'<button type="button" class="filter-pill" data-filter-cat="{hub["id"]}" aria-pressed="false">'
+            f'<span>{html.escape(label)}</span>'
+            f'<span class="filter-pill-count">({cnt})</span></button>'
+        )
+    return "\n".join(pills)
+
+
+def render_tool_cards(site: dict, t: dict, tools: list, lang: str) -> str:
     if not tools:
-        return f'<div class="empty-state-box">{html.escape(i18n_lang["emptyToolsHub"])}</div>'
+        return f'<div class="empty-state-box">{html.escape(t["emptyToolsHub"])}</div>'
     arrow = "&larr;" if lang == "ar" else "&rarr;"
     hub_map = {h["id"]: (h["shortAr"] if lang == "ar" else h["shortEn"]) for h in site["hubs"]}
     cards = []
-    for t in tools:
-        title = t["h1Ar"] if (lang == "ar" and t.get("h1Ar")) else (t["h1En"] if (lang == "en" and t.get("h1En")) else (t["titleAr"] if lang == "ar" else t["titleEn"]))
-        desc = t.get("summaryAr") or t["descriptionAr"] if lang == "ar" else t.get("summaryEn") or t["descriptionEn"]
-        href = page_url(lang, f'tools/{t["slug"]}')
-        cat_label = hub_map.get(t["category"], t["category"])
-        keywords = " ".join(t.get("keywordsAr" if lang == "ar" else "keywordsEn", []))
-        haystack = html.escape(f'{title} {desc} {cat_label} {t["slug"]} {keywords}')
-        cards.append(f"""<a class="tool-card" href="{href}" data-tool-card data-search="{haystack}">
-  <div class="card-meta-row">
-    <span class="badge-pill">{html.escape(cat_label)}</span>
+    for item in tools:
+        title = item["h1Ar"] if (lang == "ar" and item.get("h1Ar")) else (
+            item["h1En"] if (lang == "en" and item.get("h1En")) else (
+                item["titleAr"] if lang == "ar" else item["titleEn"]
+            )
+        )
+        desc = (item.get("summaryAr") or item["descriptionAr"]) if lang == "ar" else (item.get("summaryEn") or item["descriptionEn"])
+        href = page_url(lang, f'tools/{item["slug"]}')
+        cat_label = hub_map.get(item["category"], item["category"])
+        keywords = " ".join(item.get("keywordsAr" if lang == "ar" else "keywordsEn", []))
+        haystack = html.escape(f'{title} {desc} {cat_label} {item["slug"]} {keywords}')
+        thumb_path = item.get("thumbnail") or f'/assets/img/tools/{item["slug"]}.webp'
+        media_html = (
+            f'<div class="tool-card-media">'
+            f'<img src="{thumb_path}" alt="{html.escape(title)}" width="1200" height="675" loading="lazy" class="tool-card-thumb">'
+            f'</div>'
+        )
+        cards.append(f"""<a class="tool-card" href="{href}" data-tool-card data-tool-cat="{item["category"]}" data-search="{haystack}">
+  {media_html}
+  <div class="tool-card-body">
+    <div class="card-meta-row">
+      <span class="badge-pill">{html.escape(cat_label)}</span>
+    </div>
+    <h3>{html.escape(title)}</h3>
+    <p>{html.escape(desc)}</p>
+    <span class="card-cta">{html.escape(t["openToolCta"])} {arrow}</span>
   </div>
-  <h3>{html.escape(title)}</h3>
-  <p>{html.escape(desc)}</p>
-  <span class="card-cta">{html.escape(i18n_lang["openToolCta"])} {arrow}</span>
 </a>""")
-    return '<div class="tools-grid">\n' + "\n".join(cards) + '\n</div>'
+    return '<div class="tools-grid">\n' + "\n".join(cards) + "\n</div>"
 
 
-def resolve_tool_i18n(ui_html: str, strings: dict) -> str:
-    def repl(match):
-        key = match.group(1).strip()
-        return html.escape(str(strings.get(key, key)))
+def render_ad_slot(site: dict, t: dict, slot_key: str) -> str:
+    ads = site.get("adsense", {})
+    if not ads.get("enabled") or not ads.get("clientId"):
+        return ""
+    slot_id = ads.get("slots", {}).get(slot_key, "")
+    if not slot_id:
+        return ""
+    return (
+        f'<aside class="ad-slot-shell" aria-label="{html.escape(t["adLabel"])}">'
+        f'<span class="ad-slot-label">{html.escape(t["adLabel"])}</span>'
+        f'<ins class="adsbygoogle" style="display:block" data-ad-client="{ads["clientId"]}" '
+        f'data-ad-slot="{slot_id}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+        f'<script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script>'
+        f'</aside>'
+    )
+
+
+def convert_faq_section_to_accordion(editorial_html: str) -> str:
+    """Upgrade the FAQ section's <h3>/<p> pairs into accessible native <details>/<summary> accordions."""
+    pattern = re.compile(
+        r'(<section>\s*<h2[^>]*>(?:Frequently Asked Questions|الأسئلة الشائعة)</h2>)([\s\S]*?)(</section>)',
+        re.IGNORECASE,
+    )
+    m = pattern.search(editorial_html)
+    if not m:
+        return editorial_html
+    head, body, tail = m.group(1), m.group(2), m.group(3)
+    pairs = re.findall(r'<h3>([\s\S]*?)</h3>\s*<p>([\s\S]*?)</p>', body)
+    if not pairs:
+        return editorial_html
+    items = []
+    for idx, (q, a) in enumerate(pairs):
+        open_attr = " open" if idx == 0 else ""
+        items.append(
+            f'  <details class="faq-item"{open_attr}>\n'
+            f'    <summary class="faq-summary"><span>{q.strip()}</span>{CHEVRON_SVG}</summary>\n'
+            f'    <div class="faq-answer"><p>{a.strip()}</p></div>\n'
+            f'  </details>'
+        )
+    new_sec = head + '\n  <div class="faq-accordion">\n' + "\n".join(items) + "\n  </div>\n" + tail
+    return editorial_html[:m.start()] + new_sec + editorial_html[m.end():]
+
+
+def enhance_editorial_html(editorial_html: str, site: dict, t: dict) -> tuple:
+    """Add section H2 IDs, build Quick-Jump Mini TOC, upgrade FAQ accordion, and inject mid-article ad."""
+    toc_items = []
+    sec_idx = [0]
+
+    def add_h2_id(match):
+        sec_idx[0] += 1
+        sid = f"sec-{sec_idx[0]}"
+        inner = match.group(1).strip()
+        plain = re.sub(r"<[^>]+>", "", inner)
+        toc_items.append((sid, plain))
+        return f'<h2 id="{sid}">{inner}</h2>'
+
+    html_out = re.sub(r"<h2>([\s\S]*?)</h2>", add_h2_id, editorial_html)
+    html_out = convert_faq_section_to_accordion(html_out)
+
+    # Inject mid-article AdSense slot cleanly after section 2 when enabled
+    mid_ad = render_ad_slot(site, t, "editorialMid")
+    if mid_ad:
+        sec_ends = [m.end() for m in re.finditer(r"</section>", html_out)]
+        if len(sec_ends) >= 3:
+            pos = sec_ends[1]
+            html_out = html_out[:pos] + "\n" + mid_ad + "\n" + html_out[pos:]
+
+    toc_html = ""
+    if len(toc_items) >= 3:
+        links = "".join(f'<li><a href="#{sid}">{label}</a></li>' for sid, label in toc_items)
+        toc_html = (
+            f'<nav class="editorial-toc" aria-label="{html.escape(t["tocTitle"])}">'
+            f'<span class="editorial-toc-title">{html.escape(t["tocTitle"])}</span>'
+            f'<ul class="editorial-toc-list">{links}</ul>'
+            f'</nav>'
+        )
+    mins = max(2, round(word_count(editorial_html) / 200))
+    return html_out, toc_html, mins
+
+
+def resolve_tool_i18n(ui_html: str, ui_strings: dict) -> str:
+    def repl(m):
+        key = m.group(1).strip()
+        return html.escape(str(ui_strings.get(key, "")))
     return re.sub(r"\{\{\s*i18n\.([a-zA-Z0-9_.-]+)\s*\}\}", repl, ui_html)
 
 
+def render_contact_form(site: dict, t: dict) -> str:
+    endpoint = html.escape(site.get("contactForm", {}).get("actionUrl", ""))
+    email = html.escape(site.get("contactEmail", "contact@eyelysis.com"))
+    return f"""<form id="eyelysis-contact-form" class="contact-form" data-endpoint="{endpoint}" data-email="{email}" data-msg-error="{html.escape(t['contactErr'])}" data-msg-success="{html.escape(t['contactOk'])}" data-msg-fallback="{html.escape(t['contactFallback'])}" novalidate>
+  <h2>{html.escape(t['contactFormTitle'])}</h2>
+  <div class="contact-field">
+    <label for="contact-name">{html.escape(t['contactName'])}</label>
+    <input id="contact-name" name="name" type="text" required class="contact-input">
+  </div>
+  <div class="contact-field">
+    <label for="contact-email">{html.escape(t['contactEmail'])}</label>
+    <input id="contact-email" name="email" type="email" required class="contact-input" dir="ltr">
+  </div>
+  <div class="contact-field">
+    <label for="contact-topic">{html.escape(t['contactTopic'])}</label>
+    <select id="contact-topic" name="topic" class="contact-input">
+      <option value="general">{html.escape(t['topicGeneral'])}</option>
+      <option value="bug">{html.escape(t['topicBug'])}</option>
+      <option value="suggestion">{html.escape(t['topicSuggestion'])}</option>
+    </select>
+  </div>
+  <div class="contact-field">
+    <label for="contact-message">{html.escape(t['contactMessage'])}</label>
+    <textarea id="contact-message" name="message" rows="5" required class="contact-input"></textarea>
+  </div>
+  <div>
+    <button type="submit" class="btn-primary">{html.escape(t['contactSubmit'])}</button>
+  </div>
+  <p id="contact-form-status" class="form-status" role="status" aria-live="polite" hidden></p>
+</form>"""
+
+
 def build_base_page(
-    site: dict,
-    i18n: dict,
-    base_tpl: str,
-    lang: str,
-    rel_path: str,
-    page_title: str,
-    meta_desc: str,
-    main_content: str,
-    json_ld_objects: list,
-    active_nav: str = "",
-    og_type: str = "website",
-    og_image_path: str = "",
-    extra_head: str = "",
-    extra_scripts: str = "",
-    noindex: bool = False,
-    body_class: str = "",
+    site: dict, i18n: dict, base_tpl: str, lang: str, rel_path: str,
+    title: str, meta_desc: str, main_content: str, schemas: list,
+    active_nav: str = "", og_image: str = "", og_type: str = "website",
+    extra_styles: str = "", extra_scripts: str = "", is_404: bool = False
 ) -> str:
     t = i18n[lang]
-    other_lang = "en" if lang == "ar" else "ar"
-    en_path = page_url("en", rel_path)
-    ar_path = page_url("ar", rel_path)
-    curr_path = ar_path if lang == "ar" else en_path
-    base_url = site["baseUrl"].rstrip("/")
+    base_url = site["baseUrl"]
+    other_lang = "ar" if lang == "en" else "en"
+    cur_path = "/404.html" if is_404 else page_url(lang, rel_path)
+    other_path = page_url(other_lang, rel_path) if not is_404 else "/ar/"
+    en_full = full_url(base_url, page_url("en", rel_path))
+    ar_full = full_url(base_url, page_url("ar", rel_path))
 
-    if noindex:
-        robots_meta = '<meta name="robots" content="noindex, follow">'
-        canonical_and_hreflang = ""
-        canonical_url = full_url(base_url, "/404.html")
-        counterpart = page_url(other_lang, "")
-        en_switch_href = "/"
-        ar_switch_href = "/ar/"
-    else:
-        robots_meta = '<meta name="robots" content="index, follow">'
-        canonical_url = full_url(base_url, curr_path)
-        counterpart = en_path if lang == "ar" else ar_path
-        en_switch_href = en_path
-        ar_switch_href = ar_path
-        canonical_and_hreflang = "\n  ".join([
-            f'<link rel="canonical" href="{canonical_url}">',
-            f'<link rel="alternate" hreflang="en" href="{full_url(base_url, en_path)}">',
-            f'<link rel="alternate" hreflang="ar" href="{full_url(base_url, ar_path)}">',
-            f'<link rel="alternate" hreflang="x-default" href="{full_url(base_url, en_path)}">',
-        ])
-
-    og_img = full_url(base_url, og_image_path or site["logo"]["ogDefault"])
-
-    if lang == "ar":
-        fonts_href = "https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
-    else:
-        fonts_href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Display:wght@600;700&display=swap"
-
-    nav_items = [(t["navHome"], page_url(lang, ""), "home")]
+    nav_items = [
+        ("home", t["navHome"], page_url(lang, "")),
+    ]
     for hub in site["hubs"]:
-        nav_items.append((hub["shortAr"] if lang == "ar" else hub["shortEn"], page_url(lang, hub["id"]), hub["id"]))
-    nav_items.append((t["navAbout"], page_url(lang, "about"), "about"))
-    nav_items.append((t["navContact"], page_url(lang, "contact"), "contact"))
+        nav_items.append((hub["id"], hub["shortAr"] if lang == "ar" else hub["shortEn"], page_url(lang, hub["id"])))
+    nav_items.extend([
+        ("about", t["navAbout"], page_url(lang, "about")),
+        ("contact", t["navContact"], page_url(lang, "contact")),
+    ])
 
-    desktop_links = []
-    mobile_links = []
-    arrow = "&larr;" if lang == "ar" else "&rarr;"
-    for label, href, key in nav_items:
-        current_attr = ' aria-current="page"' if key == active_nav else ""
-        desktop_links.append(f'<a class="nav-link" href="{href}"{current_attr}>{html.escape(label)}</a>')
-        mobile_links.append(f'<li><a class="mobile-drawer-link" href="{href}"{current_attr}><span>{html.escape(label)}</span><span>{arrow}</span></a></li>')
+    nav_links = "\n        ".join(
+        f'<a class="nav-link{" is-active" if key == active_nav else ""}" href="{href}">{html.escape(lbl)}</a>'
+        for key, lbl, href in nav_items
+    )
+    footer_hub_links = "\n            ".join(
+        f'<li><a href="{page_url(lang, h["id"])}">{html.escape(h["titleAr"] if lang == "ar" else h["titleEn"])}</a></li>'
+        for h in site["hubs"]
+    )
 
-    footer_hub_links = []
-    for hub in site["hubs"]:
-        label = hub["titleAr"] if lang == "ar" else hub["titleEn"]
-        footer_hub_links.append(f'<li><a href="{page_url(lang, hub["id"])}">{html.escape(label)}</a></li>')
-
-    ar_banner_html = ""
-    if lang == "en" and not noindex:
-        ar_banner_html = f"""<div id="ar-suggest-banner" class="lang-suggest-banner" hidden>
-    <div class="container lang-suggest-inner">
-      <span dir="rtl">هذه الصفحة متوفرة أيضاً باللغة العربية الاحترافية.</span>
-      <div class="lang-suggest-actions">
-        <a class="btn-primary btn-sm" href="{ar_path}" hreflang="ar">الانتقال للنسخة العربية</a>
-        <button type="button" id="ar-suggest-dismiss" class="btn-outline btn-sm" aria-label="{html.escape(t["arBannerDismiss"])}">&times;</button>
-      </div>
-    </div>
-  </div>"""
-
-    ads_head = ""
-    ads_cfg = site.get("adsense", {})
-    if ads_cfg.get("enabled") and ads_cfg.get("clientId"):
-        ads_head = (
-            f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
-            f'?client={html.escape(ads_cfg["clientId"])}" crossorigin="anonymous"></script>'
+    ar_banner = ""
+    if lang == "en" and not is_404:
+        ar_banner = (
+            f'<div id="ar-suggest-banner" class="lang-suggest-banner" hidden>\n'
+            f'    <div class="container lang-suggest-inner">\n'
+            f'      <span dir="rtl">هذه الصفحة متوفرة أيضاً باللغة العربية الاحترافية.</span>\n'
+            f'      <div class="lang-suggest-actions">\n'
+            f'        <a class="btn-primary btn-sm" href="{other_path}" hreflang="ar">الانتقال للنسخة العربية</a>\n'
+            f'        <button type="button" id="ar-suggest-dismiss" class="btn-outline btn-sm" aria-label="Dismiss language suggestion">&times;</button>\n'
+            f'      </div>\n'
+            f'    </div>\n'
+            f'  </div>'
         )
 
-    return render_template(base_tpl, {
+    ads_head = ""
+    ads = site.get("adsense", {})
+    if ads.get("enabled") and ads.get("clientId"):
+        ads_head = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ads["clientId"]}" crossorigin="anonymous"></script>'
+
+    json_ld_html = "\n  ".join(
+        f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>'
+        for s in schemas
+    )
+
+    fonts_href = (
+        "https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+        if lang == "ar"
+        else "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Display:wght@600;700&display=swap"
+    )
+
+    og_img_full = full_url(base_url, og_image or site["logo"]["ogDefault"])
+    canonical_link = "" if is_404 else f'<link rel="canonical" href="{full_url(base_url, cur_path)}">'
+    hreflang_links = "" if is_404 else (
+        f'<link rel="alternate" hreflang="en" href="{en_full}">\n  '
+        f'<link rel="alternate" hreflang="ar" href="{ar_full}">\n  '
+        f'<link rel="alternate" hreflang="x-default" href="{en_full}">'
+    )
+
+    return fill_template(base_tpl, {
         "lang": lang,
-        "dir": t["dir"],
-        "page_title": html.escape(page_title),
-        "meta_description": html.escape(meta_desc),
-        "robots_meta": robots_meta,
-        "canonical_and_hreflang": canonical_and_hreflang,
+        "dir": "rtl" if lang == "ar" else "ltr",
+        "page_title": html.escape(title),
+        "meta_desc": html.escape(meta_desc),
+        "robots_meta": '<meta name="robots" content="noindex, follow">' if is_404 else '<meta name="robots" content="index, follow">',
+        "canonical_link": canonical_link,
+        "hreflang_links": hreflang_links,
         "site_name": html.escape(site["siteName"]),
         "tagline": html.escape(site["tagline"]),
         "og_type": og_type,
-        "canonical_url": canonical_url,
-        "og_locale": t["locale"],
-        "og_image": og_img,
+        "page_url": full_url(base_url, cur_path),
+        "og_locale": "ar_AR" if lang == "ar" else "en_US",
+        "og_image": og_img_full,
         "fonts_href": fonts_href,
-        "extra_head": extra_head,
+        "extra_styles": extra_styles,
         "adsense_head": ads_head,
-        "json_ld": build_json_ld(json_ld_objects) if json_ld_objects else "",
+        "json_ld_blocks": json_ld_html,
         "skip_to_content": html.escape(t["skipToContent"]),
-        "ar_suggest_banner": ar_banner_html,
+        "ar_suggest_banner": ar_banner,
         "home_url": page_url(lang, ""),
         "brand_alt": html.escape(t["brandAlt"]),
-        "aria_primary_nav": html.escape(t["ariaPrimaryNav"]),
-        "aria_mobile_nav": html.escape(t["ariaMobileNav"]),
-        "desktop_nav_links": "\n        ".join(desktop_links),
-        "mobile_nav_links": "\n        ".join(mobile_links),
-        "counterpart_url": counterpart,
+        "nav_main_aria": html.escape(t["navMainAria"]),
+        "nav_mobile_aria": html.escape(t["navMobileAria"]),
+        "nav_links": nav_links,
+        "mobile_nav_links": nav_links,
+        "counterpart_url": other_path,
         "counterpart_lang": other_lang,
+        "lang_switch_aria": html.escape(t["langSwitchAria"]),
         "lang_switch_label": html.escape(t["langSwitchLabel"]),
-        "lang_switch_title": html.escape(t["langSwitchTitle"]),
-        "flag_lang_switcher": render_flag_switcher(lang, en_switch_href, ar_switch_href, t["ariaLangSwitcher"]),
-        "body_class": html.escape(body_class),
-        "theme_toggle_dark": html.escape(t["themeToggleDark"]),
-        "theme_toggle_light": html.escape(t["themeToggleLight"]),
-        "menu_open": html.escape(t["menuOpen"]),
-        "menu_close": html.escape(t["menuClose"]),
+        "switch_light": html.escape(t["switchLight"]),
+        "switch_dark": html.escape(t["switchDark"]),
+        "open_menu_label": html.escape(t["openMenuLabel"]),
+        "close_menu_label": html.escape(t["closeMenuLabel"]),
         "main_content": main_content,
         "footer_bio": html.escape(t["footerBio"]),
         "footer_col_domains": html.escape(t["footerColDomains"]),
+        "footer_hub_links": footer_hub_links,
         "footer_col_company": html.escape(t["footerColCompany"]),
-        "footer_col_legal": html.escape(t["footerColLegal"]),
-        "footer_hub_links": "\n            ".join(footer_hub_links),
         "about_url": page_url(lang, "about"),
         "contact_url": page_url(lang, "contact"),
         "privacy_url": page_url(lang, "privacy-policy"),
@@ -406,6 +435,7 @@ def build_base_page(
         "disclaimer_url": page_url(lang, "disclaimer"),
         "footer_about": html.escape(t["footerAbout"]),
         "footer_contact": html.escape(t["footerContact"]),
+        "footer_col_legal": html.escape(t["footerColLegal"]),
         "footer_privacy": html.escape(t["footerPrivacy"]),
         "footer_terms": html.escape(t["footerTerms"]),
         "footer_disclaimer": html.escape(t["footerDisclaimer"]),
@@ -442,44 +472,47 @@ def main() -> None:
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
 
+    # Copy static assets & root files
     shutil.copytree(SRC / "assets", DIST / "assets")
-    for item in (SRC / "static").iterdir():
-        dest = DIST / item.name
-        if item.is_dir():
-            shutil.copytree(item, dest)
-        else:
-            shutil.copy2(item, dest)
+    if (SRC / "static").exists():
+        for item in (SRC / "static").iterdir():
+            dest = DIST / item.name
+            if item.is_dir():
+                shutil.copytree(item, dest)
+            else:
+                shutil.copy2(item, dest)
 
     site = read_json(SRC / "config/site.json")
     i18n = read_json(SRC / "config/i18n.json")
+    base_tpl = (SRC / "templates/base.html").read_text(encoding="utf-8")
+    home_tpl = (SRC / "templates/home.html").read_text(encoding="utf-8")
+    hub_tpl = (SRC / "templates/hub.html").read_text(encoding="utf-8")
+    tool_tpl = (SRC / "templates/tool.html").read_text(encoding="utf-8")
+    legal_tpl = (SRC / "templates/legal.html").read_text(encoding="utf-8")
+    nf_tpl = (SRC / "templates/404.html").read_text(encoding="utf-8")
+
     tools = load_tools(site)
-
-    base_tpl = read_text(SRC / "templates/base.html")
-    home_tpl = read_text(SRC / "templates/home.html")
-    hub_tpl = read_text(SRC / "templates/hub.html")
-    tool_tpl = read_text(SRC / "templates/tool.html")
-    legal_tpl = read_text(SRC / "templates/legal.html")
-    not_found_tpl = read_text(SRC / "templates/404.html")
-
-    base_url = site["baseUrl"].rstrip("/")
+    tools_by_slug = {item["slug"]: item for item in tools}
+    base_url = site["baseUrl"]
     today = datetime.date.today().isoformat()
-    sitemap_pairs = []
-    pages_built = 0
 
     org_schema = {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": site["siteName"],
-        "url": base_url + "/",
+        "url": base_url,
         "logo": full_url(base_url, site["logo"]["icon512"]),
         "email": site["contactEmail"],
     }
 
-    # 1. Homepages (EN & AR)
-    sitemap_pairs.append(("", "1.0"))
+    url_pairs = []
+    pages_built = 0
+
+    # 1. Homepages (EN + AR)
+    url_pairs.append(("", "1.0"))
     for lang in ("en", "ar"):
         t = i18n[lang]
-        home_body = render_template(home_tpl, {
+        home_body = fill_template(home_tpl, {
             "hero_badge": html.escape(t["heroBadge"]),
             "hero_title_html": t["heroTitleHtml"],
             "hero_subtitle": html.escape(t["heroSubtitle"]),
@@ -488,6 +521,11 @@ def main() -> None:
             "privacy_url": page_url(lang, "privacy-policy"),
             "search_label": html.escape(t["searchLabel"]),
             "search_placeholder": html.escape(t["searchPlaceholder"]),
+            "search_clear_label": html.escape(t["searchClearLabel"]),
+            "search_count_all": html.escape(t["searchCountAll"]),
+            "search_count_filtered": html.escape(t["searchCountFiltered"]),
+            "recent_title": html.escape(t["recentTitle"]),
+            "recent_clear": html.escape(t["recentClear"]),
             "aria_platform_guarantees": html.escape(t["ariaPlatformGuarantees"]),
             "pillar1_title": html.escape(t["pillar1Title"]),
             "pillar1_desc": html.escape(t["pillar1Desc"]),
@@ -495,13 +533,15 @@ def main() -> None:
             "pillar2_desc": html.escape(t["pillar2Desc"]),
             "pillar3_title": html.escape(t["pillar3Title"]),
             "pillar3_desc": html.escape(t["pillar3Desc"]),
-            "hubs_tag": html.escape(t["hubsSectionTag"]),
-            "hubs_title": html.escape(t["hubsSectionTitle"]),
-            "hubs_sub": html.escape(t["hubsSectionSub"]),
+            "hubs_tag": html.escape(t["hubsTag"]),
+            "hubs_title": html.escape(t["hubsTitle"]),
+            "hubs_sub": html.escape(t["hubsSub"]),
             "hubs_cards": render_hub_cards(site, t, tools, lang),
             "featured_tag": html.escape(t["featuredTag"]),
             "featured_title": html.escape(t["featuredTitle"]),
             "featured_sub": html.escape(t["featuredSub"]),
+            "filter_aria": html.escape(t["filterAria"]),
+            "category_filter_pills": render_filter_pills(site, t, tools, lang),
             "tools_directory_html": render_tool_cards(site, t, tools, lang),
             "search_no_results": html.escape(t["searchNoResults"]),
         })
@@ -517,177 +557,190 @@ def main() -> None:
             t["homeTitle"], t["homeMetaDesc"], home_body,
             [org_schema, website_schema], active_nav="home"
         )
-        out_file = "ar/index.html" if lang == "ar" else "index.html"
-        write_page(out_file, out_html)
+        write_file("ar/index.html" if lang == "ar" else "index.html", out_html)
         pages_built += 1
 
-    # 2. Category Hubs (EN & AR)
+    # 2. Category Hubs (EN + AR) with CollectionPage + ItemList Schema
     for hub in site["hubs"]:
-        sitemap_pairs.append((hub["id"], "0.9"))
-        hub_tools = [x for x in tools if x["category"] == hub["id"]]
+        hid = hub["id"]
+        url_pairs.append((hid, "0.9"))
+        hub_tools = [item for item in tools if item["category"] == hid]
         for lang in ("en", "ar"):
             t = i18n[lang]
-            title = hub["titleAr"] if lang == "ar" else hub["titleEn"]
-            desc = hub["descAr"] if lang == "ar" else hub["descEn"]
-            meta_desc = hub["metaDescAr"] if lang == "ar" else hub["metaDescEn"]
-            bc_html, bc_schema = build_breadcrumbs([
-                (t["breadcrumbHome"], page_url(lang, "")),
-                (title, page_url(lang, hub["id"])),
-            ], base_url, t["ariaBreadcrumb"])
-            hub_body = render_template(hub_tpl, {
-                "breadcrumb_html": bc_html,
-                "hub_title": html.escape(title),
-                "hub_desc": html.escape(desc),
+            h_title = hub["titleAr"] if lang == "ar" else hub["titleEn"]
+            h_desc = hub["descAr"] if lang == "ar" else hub["descEn"]
+            h_meta = hub["metaDescAr"] if lang == "ar" else hub["metaDescEn"]
+            crumbs = [(t["navHome"], page_url(lang, "")), (h_title, page_url(lang, hid))]
+            hub_body = fill_template(hub_tpl, {
+                "breadcrumb_html": render_breadcrumb(crumbs, t["breadcrumbAria"]),
+                "hub_title": html.escape(h_title),
+                "hub_desc": html.escape(h_desc),
                 "search_label": html.escape(t["searchLabel"]),
                 "search_placeholder": html.escape(t["searchPlaceholder"]),
+                "search_clear_label": html.escape(t["searchClearLabel"]),
+                "search_count_all": html.escape(t["searchCountAll"]),
+                "search_count_filtered": html.escape(t["searchCountFiltered"]),
                 "featured_title": html.escape(t["featuredTitle"]),
                 "hub_tools_html": render_tool_cards(site, t, hub_tools, lang),
                 "search_no_results": html.escape(t["searchNoResults"]),
             })
+            coll_schema = {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                "name": h_title,
+                "description": h_meta,
+                "url": full_url(base_url, page_url(lang, hid)),
+                "inLanguage": lang,
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": idx + 1,
+                            "name": (item.get("h1Ar") or item["titleAr"]) if lang == "ar" else (item.get("h1En") or item["titleEn"]),
+                            "url": full_url(base_url, page_url(lang, f'tools/{item["slug"]}')),
+                        }
+                        for idx, item in enumerate(hub_tools)
+                    ],
+                },
+            }
             out_html = build_base_page(
-                site, i18n, base_tpl, lang, hub["id"],
-                f'{title} | {site["siteName"]}', meta_desc, hub_body,
-                [bc_schema], active_nav=hub["id"]
+                site, i18n, base_tpl, lang, hid,
+                f"{h_title} | {site['siteName']}", h_meta, hub_body,
+                [build_breadcrumb_schema(base_url, crumbs), coll_schema], active_nav=hid
             )
-            out_file = f'{lang_prefix(lang)}/{hub["id"]}/index.html'.lstrip("/")
-            write_page(out_file, out_html)
+            write_file(f"ar/{hid}/index.html" if lang == "ar" else f"{hid}/index.html", out_html)
             pages_built += 1
 
-    # 3. Legal & Trust Pages (EN & AR)
-    for page_file in sorted((SRC / "pages").glob("*.json")):
-        pdata = read_json(page_file)
+    # 3. Legal & Trust Pages (EN + AR) with AboutPage / ContactPage Schema
+    for pfile in sorted((SRC / "pages").glob("*.json")):
+        pdata = read_json(pfile)
         slug = pdata["slug"]
-        sitemap_pairs.append((slug, "0.5"))
+        url_pairs.append((slug, "0.5"))
         for lang in ("en", "ar"):
             t = i18n[lang]
-            h1 = pdata["h1Ar"] if lang == "ar" else pdata["h1En"]
-            page_title = pdata["titleAr"] if lang == "ar" else pdata["titleEn"]
-            meta_desc = pdata["descAr"] if lang == "ar" else pdata["descEn"]
-            body_html = pdata["bodyAr"] if lang == "ar" else pdata["bodyEn"]
-            updated_label = "آخر تحديث" if lang == "ar" else "Last updated"
-
-            contact_block = ""
-            if pdata.get("isContact"):
-                endpoint = site.get("contactForm", {}).get("actionUrl", "")
-                contact_block = f"""<form id="eyelysis-contact-form" class="contact-form" data-endpoint="{html.escape(endpoint)}" data-email="{html.escape(site["contactEmail"])}" data-msg-success="{html.escape(t["contactSuccessMsg"])}" data-msg-fallback="{html.escape(t["contactFallbackMsg"])}" data-msg-error="{html.escape(t["contactErrorMsg"])}" novalidate>
-  <div class="form-field">
-    <label for="contact-name">{html.escape(t["contactNameLabel"])}</label>
-    <input type="text" id="contact-name" name="name" class="form-input" required autocomplete="name">
-  </div>
-  <div class="form-field">
-    <label for="contact-email">{html.escape(t["contactEmailLabel"])}</label>
-    <input type="email" id="contact-email" name="email" class="form-input" required autocomplete="email" dir="ltr">
-  </div>
-  <div class="form-field">
-    <label for="contact-topic">{html.escape(t["contactTopicLabel"])}</label>
-    <select id="contact-topic" name="topic" class="form-select">
-      <option value="bug">{html.escape(t["contactTopicBug"])}</option>
-      <option value="suggest">{html.escape(t["contactTopicSuggest"])}</option>
-      <option value="general">{html.escape(t["contactTopicGeneral"])}</option>
-    </select>
-  </div>
-  <div class="form-field">
-    <label for="contact-message">{html.escape(t["contactMessageLabel"])}</label>
-    <textarea id="contact-message" name="message" class="form-textarea" required></textarea>
-  </div>
-  <div id="contact-form-status" class="form-status" role="status" aria-live="polite" hidden></div>
-  <div>
-    <button type="submit" class="btn-primary">{html.escape(t["contactSubmitBtn"])}</button>
-  </div>
-</form>"""
-
-            bc_html, bc_schema = build_breadcrumbs([
-                (t["breadcrumbHome"], page_url(lang, "")),
-                (h1, page_url(lang, slug)),
-            ], base_url, t["ariaBreadcrumb"])
-            legal_body = render_template(legal_tpl, {
-                "breadcrumb_html": bc_html,
-                "legal_h1": html.escape(h1),
-                "updated_label": updated_label,
+            p_title = pdata["titleAr"] if lang == "ar" else pdata["titleEn"]
+            p_desc = pdata.get("descAr" if lang == "ar" else "descEn", p_title)
+            p_h1 = pdata["h1Ar"] if lang == "ar" else pdata["h1En"]
+            p_body = pdata["bodyAr"] if lang == "ar" else pdata["bodyEn"]
+            crumbs = [(t["navHome"], page_url(lang, "")), (p_h1, page_url(lang, slug))]
+            contact_block = render_contact_form(site, t) if pdata.get("isContact") else ""
+            legal_body = fill_template(legal_tpl, {
+                "breadcrumb_html": render_breadcrumb(crumbs, t["breadcrumbAria"]),
+                "legal_h1": html.escape(p_h1),
+                "updated_label": html.escape(t["updatedLabel"]),
                 "updated_date": html.escape(pdata.get("updated", today)),
-                "legal_body": body_html,
+                "legal_body": p_body,
                 "contact_form_block": contact_block,
             })
+            schemas = [build_breadcrumb_schema(base_url, crumbs)]
+            if slug == "about":
+                schemas.append({
+                    "@context": "https://schema.org",
+                    "@type": "AboutPage",
+                    "name": p_h1,
+                    "description": p_desc,
+                    "url": full_url(base_url, page_url(lang, slug)),
+                    "inLanguage": lang,
+                })
+            elif slug == "contact":
+                schemas.append({
+                    "@context": "https://schema.org",
+                    "@type": "ContactPage",
+                    "name": p_h1,
+                    "description": p_desc,
+                    "url": full_url(base_url, page_url(lang, slug)),
+                    "inLanguage": lang,
+                })
             out_html = build_base_page(
                 site, i18n, base_tpl, lang, slug,
-                page_title, meta_desc, legal_body,
-                [bc_schema], active_nav=slug
+                p_title, p_desc, legal_body, schemas, active_nav=slug
             )
-            out_file = f'{lang_prefix(lang)}/{slug}/index.html'.lstrip("/")
-            write_page(out_file, out_html)
+            write_file(f"ar/{slug}/index.html" if lang == "ar" else f"{slug}/index.html", out_html)
             pages_built += 1
 
-    # 4. Individual Tool Pages (EN & AR)
-    tools_by_slug = {x["slug"]: x for x in tools}
-    hub_by_id = {h["id"]: h for h in site["hubs"]}
-    for tool in tools:
-        slug = tool["slug"]
-        folder = tool["_dir"]
-        rel_path = f"tools/{slug}"
-        sitemap_pairs.append((rel_path, "0.85"))
+    # 4. Individual Interactive Tools (EN + AR)
+    hub_lookup = {h["id"]: h for h in site["hubs"]}
+    for item in tools:
+        slug = item["slug"]
+        tdir = item["_dir"]
+        url_pairs.append((f"tools/{slug}", "0.85"))
 
-        asset_dest = DIST / "assets" / "tools" / slug
-        asset_dest.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(folder / "tool.css", asset_dest / "tool.css")
-        shutil.copy2(folder / "tool.js", asset_dest / "tool.js")
+        # Copy tool CSS & JS into dist/assets/tools/<slug>/
+        asset_out = DIST / "assets/tools" / slug
+        asset_out.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(tdir / "tool.css", asset_out / "tool.css")
+        shutil.copy2(tdir / "tool.js", asset_out / "tool.js")
 
-        raw_ui = read_text(folder / "ui.html")
-        hub = hub_by_id[tool["category"]]
+        raw_ui = (tdir / "ui.html").read_text(encoding="utf-8")
+        hub = hub_lookup[item["category"]]
+        rel_tools = [tools_by_slug[s] for s in item.get("relatedSlugs", []) if s in tools_by_slug and s != slug]
 
         for lang in ("en", "ar"):
             t = i18n[lang]
-            ui_strings = tool.get("uiStrings", {}).get(lang, {})
-            localized_ui = resolve_tool_i18n(raw_ui, ui_strings)
-            raw_editorial = read_text(folder / f"content.{lang}.html")
-            editorial_html = inject_mid_editorial_ad(
-                raw_editorial,
-                render_ad_slot(site, t, "editorialMid")
-            )
+            ui_strings = item.get("uiStrings", {}).get(lang, {})
+            resolved_ui = resolve_tool_i18n(raw_ui, ui_strings)
+            raw_editorial = (tdir / f"content.{lang}.html").read_text(encoding="utf-8")
+            enhanced_editorial, toc_html, read_mins = enhance_editorial_html(raw_editorial, site, t)
 
-            page_title = tool["titleAr"] if lang == "ar" else tool["titleEn"]
-            meta_desc = tool["descriptionAr"] if lang == "ar" else tool["descriptionEn"]
-            h1 = tool.get("h1Ar" if lang == "ar" else "h1En") or page_title
-            summary = tool.get("summaryAr" if lang == "ar" else "summaryEn") or meta_desc
+            t_title = item["titleAr"] if lang == "ar" else item["titleEn"]
+            t_desc = item["descriptionAr"] if lang == "ar" else item["descriptionEn"]
+            t_h1 = (item.get("h1Ar") or t_title) if lang == "ar" else (item.get("h1En") or t_title)
+            t_sum = (item.get("summaryAr") or t_desc) if lang == "ar" else (item.get("summaryEn") or t_desc)
             hub_title = hub["titleAr"] if lang == "ar" else hub["titleEn"]
+            hub_short = hub["shortAr"] if lang == "ar" else hub["shortEn"]
+            rel_url = page_url(lang, f"tools/{slug}")
 
-            bc_html, bc_schema = build_breadcrumbs([
-                (t["breadcrumbHome"], page_url(lang, "")),
+            crumbs = [
+                (t["navHome"], page_url(lang, "")),
                 (hub_title, page_url(lang, hub["id"])),
-                (h1, page_url(lang, rel_path)),
-            ], base_url, t["ariaBreadcrumb"])
-
-            related_slugs = [s for s in tool.get("relatedSlugs", []) if s in tools_by_slug and s != slug]
+                (t_h1, rel_url),
+            ]
             related_html = ""
-            if related_slugs:
-                rel_cards = render_tool_cards(site, t, [tools_by_slug[s] for s in related_slugs], lang)
-                related_html = f'<section class="section-block"><h2 class="section-title" style="margin-block-end:20px;">{html.escape(t["relatedToolsTitle"])}</h2>{rel_cards}</section>'
+            if rel_tools:
+                related_html = (
+                    f'<section class="related-section" aria-labelledby="related-tools-heading">\n'
+                    f'  <h2 id="related-tools-heading">{html.escape(t["relatedTitle"])}</h2>\n'
+                    f'  {render_tool_cards(site, t, rel_tools[:4], lang)}\n'
+                    f'</section>'
+                )
 
-            tool_body = render_template(tool_tpl, {
-                "breadcrumb_html": bc_html,
-                "tool_h1": html.escape(h1),
-                "tool_summary": html.escape(summary),
-                "tool_ui_html": localized_ui,
+            tool_body = fill_template(tool_tpl, {
+                "breadcrumb_html": render_breadcrumb(crumbs, t["breadcrumbAria"]),
+                "tool_h1": html.escape(t_h1),
+                "tool_summary": html.escape(t_sum),
+                "tool_slug": html.escape(slug),
+                "tool_cat_label": html.escape(hub_short),
+                "tool_rel_url": rel_url,
+                "tool_ui_html": resolved_ui,
                 "privacy_badge": html.escape(t["privacyBadge"]),
                 "ad_after_tool": render_ad_slot(site, t, "toolAfterResults"),
-                "tool_editorial_html": editorial_html,
+                "reading_time_text": html.escape(t["readingTime"].replace("{n}", str(read_mins))),
+                "reviewed_by": html.escape(t["reviewedBy"]),
+                "updated_label": html.escape(t["updatedLabel"]),
+                "updated_date": today,
+                "editorial_toc_html": toc_html,
+                "tool_editorial_html": enhanced_editorial,
                 "related_tools_section": related_html,
+                "back_to_tool": html.escape(t["backToTool"]),
             })
 
-            schemas = [
-                bc_schema,
-                {
-                    "@context": "https://schema.org",
-                    "@type": "SoftwareApplication",
-                    "name": h1,
-                    "applicationCategory": "BusinessApplication" if tool["category"] == "data-analytics" else "DesignApplication",
-                    "operatingSystem": "Any",
-                    "url": full_url(base_url, page_url(lang, rel_path)),
-                    "inLanguage": lang,
-                    "isAccessibleForFree": True,
-                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-                },
-            ]
-            faq_list = tool.get("faqAr" if lang == "ar" else "faqEn", [])
+            app_schema = {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": t_h1,
+                "description": t_desc,
+                "url": full_url(base_url, rel_url),
+                "applicationCategory": "BusinessApplication" if item["category"] == "data-analytics" else "DesignApplication",
+                "operatingSystem": "Web Browser",
+                "inLanguage": lang,
+                "softwareVersion": item.get("version", "1.0.0"),
+                "dateModified": today,
+                "author": {"@type": "Organization", "name": site["siteName"], "url": base_url},
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            }
+            schemas = [build_breadcrumb_schema(base_url, crumbs), app_schema]
+            faq_list = item.get("faqAr" if lang == "ar" else "faqEn", [])
             if faq_list:
                 schemas.append({
                     "@context": "https://schema.org",
@@ -695,55 +748,53 @@ def main() -> None:
                     "mainEntity": [
                         {
                             "@type": "Question",
-                            "name": item["q"],
-                            "acceptedAnswer": {"@type": "Answer", "text": item["a"]},
+                            "name": f["q"],
+                            "acceptedAnswer": {"@type": "Answer", "text": f["a"]},
                         }
-                        for item in faq_list if item.get("q") and item.get("a")
+                        for f in faq_list
                     ],
                 })
 
-            extra_head = f'<link rel="stylesheet" href="/assets/tools/{slug}/tool.css">'
-            i18n_payload = safe_json_for_script(ui_strings)
+            extra_styles = f'<link rel="stylesheet" href="/assets/tools/{slug}/tool.css">'
             extra_scripts = (
-                f'<script>window.EYELYSIS_LANG="{lang}";window.EYELYSIS_TOOL_I18N={i18n_payload};</script>\n  '
+                f'<script>window.EYELYSIS_LANG={json.dumps(lang)};'
+                f'window.EYELYSIS_TOOL_I18N={json.dumps(ui_strings, ensure_ascii=False)};</script>\n  '
                 f'<script src="/assets/tools/{slug}/tool.js" defer></script>'
             )
 
             out_html = build_base_page(
-                site, i18n, base_tpl, lang, rel_path,
-                page_title, meta_desc, tool_body, schemas,
-                active_nav=tool["category"],
-                og_image_path=tool.get("ogImage", ""),
-                extra_head=extra_head,
+                site, i18n, base_tpl, lang, f"tools/{slug}",
+                t_title, t_desc, tool_body, schemas,
+                active_nav=item["category"],
+                og_image=item.get("ogImage", ""),
+                og_type="article",
+                extra_styles=extra_styles,
                 extra_scripts=extra_scripts,
-                body_class="is-tool-page",
             )
-            out_file = f'{lang_prefix(lang)}/tools/{slug}/index.html'.lstrip("/")
-            write_page(out_file, out_html)
+            write_file(f"ar/tools/{slug}/index.html" if lang == "ar" else f"tools/{slug}/index.html", out_html)
             pages_built += 1
 
-    # 5. Root 404.html
+    # 5. Custom 404.html
     t_en = i18n["en"]
-    body_404 = render_template(not_found_tpl, {
+    nf_body = fill_template(nf_tpl, {
         "not_found_heading": html.escape(t_en["notFoundHeading"]),
         "not_found_desc": html.escape(t_en["notFoundDesc"]),
         "not_found_home_btn": html.escape(t_en["notFoundHomeBtn"]),
-        "not_found_workspaces_heading": html.escape(t_en["notFoundWorkspacesHeading"]),
+        "not_found_workspaces_heading": html.escape(t_en["notFoundWorkspaces"]),
         "hubs_cards": render_hub_cards(site, t_en, tools, "en"),
     })
-    html_404 = build_base_page(
-        site, i18n, base_tpl, "en", "404",
-        t_en["notFoundTitle"], t_en["notFoundDesc"], body_404,
-        [], noindex=True
+    nf_html = build_base_page(
+        site, i18n, base_tpl, "en", "",
+        t_en["notFoundTitle"], t_en["notFoundDesc"], nf_body, [], is_404=True
     )
-    write_page("404.html", html_404)
+    write_file("404.html", nf_html)
     pages_built += 1
 
-    # 6. Sitemap.xml
-    sitemap_xml = generate_sitemap(base_url, sitemap_pairs, today)
-    write_page("sitemap.xml", sitemap_xml)
+    # 6. Auto-generate sitemap.xml
+    sitemap_xml = generate_sitemap(base_url, url_pairs, today)
+    write_file("sitemap.xml", sitemap_xml)
 
-    print(f"[EYELYSIS BUILD OK] Pages built: {pages_built} | Tools indexed: {len(tools)} | Sitemap URLs: {len(sitemap_pairs) * 2}")
+    print(f"[EYELYSIS BUILD OK] Pages built: {pages_built} | Tools indexed: {len(tools)} | Sitemap URLs: {len(url_pairs) * 2}")
 
 
 if __name__ == "__main__":

@@ -27,6 +27,28 @@
     "icon512": "/assets/img/icon-512.png",
     "ogDefault": "/assets/img/og-default.png"
   },
+  "featuredOrder": [
+    "roas-ad-profit-calculator",
+    "profit-margin-breakeven-calculator",
+    "brand-color-wcag-checker",
+    "executive-chart-builder",
+    "image-compressor-format-converter",
+    "sample-size-ab-test-calculator",
+    "data-infographic-card-generator",
+    "csv-cleaner-auditor",
+    "print-dpi-bleed-calculator",
+    "ecommerce-aov-ltv-calculator",
+    "social-carousel-safezone-studio",
+    "sql-formatter-csv-converter",
+    "cmyk-rgb-hex-converter",
+    "conversion-funnel-analyzer",
+    "svg-optimizer-pattern-generator",
+    "kpi-scorecard-builder",
+    "typography-scale-calculator",
+    "variance-growth-calculator",
+    "descriptive-stats-regression-lab",
+    "motion-script-fps-calculator"
+  ],
   "hubs": [
     {
       "id": "data-analytics",

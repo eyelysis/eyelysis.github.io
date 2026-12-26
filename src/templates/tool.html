@@ -5,7 +5,7 @@
     <p>{{tool_summary}}</p>
   </section>
 
-  <section class="tool-workspace-shell" aria-label="{{tool_h1}}">
+  <section id="tool-workspace" class="tool-workspace-shell" aria-label="{{tool_h1}}" data-track-tool data-tool-slug="{{tool_slug}}" data-tool-title="{{tool_h1}}" data-tool-cat="{{tool_cat_label}}" data-tool-url="{{tool_rel_url}}">
     {{tool_ui_html}}
     <div class="tool-privacy-strip">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -16,10 +16,27 @@
   {{ad_after_tool}}
 
   <article class="prose-card">
+    <div class="editorial-meta-bar">
+      <span class="editorial-meta-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>{{reading_time_text}}</span>
+      </span>
+      <span class="editorial-meta-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>{{reviewed_by}}</span>
+      </span>
+      <span class="editorial-meta-chip">{{updated_label}}: {{updated_date}}</span>
+    </div>
+    {{editorial_toc_html}}
     <div class="prose-content">
       {{tool_editorial_html}}
     </div>
   </article>
 
   {{related_tools_section}}
+
+  <button type="button" id="back-to-tool-btn" class="back-to-tool-btn" aria-label="{{back_to_tool}}" hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    <span>{{back_to_tool}}</span>
+  </button>
 </div>

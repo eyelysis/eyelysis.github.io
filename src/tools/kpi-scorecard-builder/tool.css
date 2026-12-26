@@ -106,6 +106,12 @@
 .kpis-rag-g { background: var(--kpis-g-bg); color: var(--kpis-g); }
 .kpis-rag-a { background: var(--kpis-a-bg); color: var(--kpis-a); }
 .kpis-rag-r { background: var(--kpis-r-bg); color: var(--kpis-r); }
+@media (max-width: 380px) {
+  .kpis-rag-cards { gap: 6px; }
+  .kpis-rag { padding: 10px 6px; }
+  .kpis-rag span { font-size: 0.72rem; }
+  .kpis-rag strong { font-size: 1.4rem; }
+}
 
 .kpis-card-title { font-size: 1.02rem; font-weight: 700; margin: 0 0 12px; color: var(--text-primary); }
 .kpis-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-block-end: 12px; }

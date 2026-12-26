@@ -1,6 +1,6 @@
 <section>
-  <h2>How to Use the Brand Palette &amp; WCAG Contrast Checker</h2>
-  <p>Accessible color systems protect readability across bright mobile screens, dark interfaces, and low-vision audiences while keeping brand design unmistakable. Validate your colors in four steps:</p>
+  <h2>Auditing Brand Colors &amp; Building Accessible Palettes</h2>
+  <p>Accessible color systems protect readability across bright mobile screens, dark interfaces, and low-vision audiences while keeping brand design unmistakable. Follow this quick workflow to test contrast and build your palette:</p>
   <ol>
     <li><strong>Pick Colors or a Preset:</strong> Click <strong>Eyelysis Obsidian &amp; Gold</strong>, <strong>Editorial Navy</strong>, <strong>Botanical Earth</strong>, or <strong>Load Sample</strong>, or enter any 6-digit HEX code for <strong>Foreground</strong> and <strong>Background Surface</strong>.</li>
     <li><strong>Inspect WCAG 2.1 Grades &amp; Auto-Fix:</strong> Check live pass/fail status across <strong>AA Normal (4.5:1)</strong>, <strong>AA Large (3.0:1)</strong>, <strong>AAA Normal (7.0:1)</strong>, and <strong>UI / Border (3.0:1)</strong>. If a brand hue fails, click <strong>Auto-Fix to AA (4.5:1)</strong> to find the nearest compliant shade without losing your brand hue.</li>
@@ -22,7 +22,7 @@
 </section>
 
 <section>
-  <h2>Worked Real-World Example: Dual-Theme Brand System</h2>
+  <h2>Case Study: Balancing a Dual-Theme Brand Identity</h2>
   <p>Consider the official Eyelysis palette built around Obsidian (<code>#191C22</code>), Gold (<code>#D4AA65</code>), and Porcelain (<code>#F6F2E9</code>). In Dark Mode, placing <code>#D4AA65</code> text or icons over <code>#191C22</code> delivers a contrast ratio of <strong>7.91:1</strong>, passing both WCAG AA and AAA for normal text, large headlines, and UI controls.</p>
   <p>When designers switch the same brand to Light Mode over Porcelain (<code>#F6F2E9</code>), reusing raw <code>#D4AA65</code> drops contrast to just <strong>1.93:1</strong>—failing every WCAG tier and making links unreadable outdoors. Clicking <strong>Auto-Fix to AA</strong> preserves the warm gold hue while shifting lightness down to antique gold (around <code>#825B1D</code>), restoring a crisp <strong>5.43:1</strong> ratio on Porcelain and <strong>6.06:1</strong> on white cards without compromising brand identity.</p>
 </section>
@@ -76,7 +76,7 @@
 </section>
 
 <section>
-  <h2>Common Color Accessibility Mistakes and Pro Tips</h2>
+  <h2>Color Accessibility Pitfalls Worth Avoiding</h2>
   <ul>
     <li><strong>Testing Only Primary Text:</strong> Placeholder text, secondary muted captions, disabled-looking input borders, and footer links fail accessibility audits more often than headlines. Always test secondary shades inside the 5x5 matrix.</li>
     <li><strong>Using One Accent Color Across Both Themes:</strong> Bright saturated accents rarely pass 4.5:1 on both dark and light surfaces. Define separate dark-theme and light-theme accent tokens in CSS <code>:root</code>.</li>

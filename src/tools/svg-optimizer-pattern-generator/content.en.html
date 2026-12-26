@@ -1,6 +1,6 @@
 <section>
-  <h2>How to Use the SVG Optimizer &amp; Pattern Generator</h2>
-  <p>Raw SVG exports from desktop vector editors carry hidden comments, metadata blocks, and overly precise decimal coordinates that bloat HTML and slow down page rendering. Clean vectors or generate crisp CSS patterns locally in four steps:</p>
+  <h2>Trimming Vector Bloat &amp; Creating Seamless CSS Patterns</h2>
+  <p>Raw SVG exports from desktop vector editors carry hidden comments, metadata blocks, and overly precise decimal coordinates that bloat HTML and slow down page rendering. Minify desktop SVG exports or craft inline pattern tiles:</p>
   <ol>
     <li><strong>Choose Your Vector Tab:</strong> Open <strong>SVG Optimizer &amp; Cleaner</strong> to minify existing vector files, or switch to <strong>Seamless SVG Pattern Studio</strong> to create lightweight geometric backgrounds.</li>
     <li><strong>Upload or Paste SVG Code:</strong> Drag and drop a <code>.svg</code> file (up to 5 MB), paste raw XML markup, or click <strong>Load Sample</strong> to benchmark compression immediately.</li>
@@ -21,7 +21,7 @@
 </section>
 
 <section>
-  <h2>Worked Real-World Example: Optimizing a Bloated Vector Emblem</h2>
+  <h2>Byte-Saving Walkthrough: Cleaning a Bloated Brand Emblem</h2>
   <p>Load the built-in <strong>Eyelysis Emblem Sample</strong> exported with an XML declaration, editor comment, <code>&lt;metadata&gt;</code>, <code>inkscape</code> and <code>sodipodi</code> namespaces, an empty layer group, and 6-decimal coordinates like <code>174.543211</code>. Its raw weight starts near <strong>1,020 bytes</strong>.</p>
   <p>With default optimization enabled at <strong>2-decimal precision</strong>, the cleaner removes all editor clutter, collapses empty groups, rounds coordinates to clean values like <code>174.54</code>, and strips unnecessary whitespace—shrinking the file to roughly <strong>370 bytes</strong> (over <strong>63% weight saved</strong>) with zero visual difference in the isolated preview.</p>
 </section>
@@ -70,13 +70,13 @@
 </section>
 
 <section>
-  <h2>Common SVG Workflow Mistakes and Pro Tips</h2>
+  <h2>Vector Performance &amp; Security Checks for Production</h2>
   <ul>
     <li><strong>Leaving Unsanitized Third-Party SVGs Inline:</strong> SVGs can contain embedded <code>&lt;script&gt;</code> tags or <code>onload</code> handlers. Always keep <strong>Sanitize &lt;script&gt;</strong> enabled before embedding external icons.</li>
     <li><strong>Using Giant PNGs for Subtle Background Grids:</strong> Replacing a 250 KB tiled PNG background with a 280-byte inline SVG pattern speeds up Largest Contentful Paint immediately and stays razor-sharp at 200% zoom or 4K resolution.</li>
     <li><strong>Keeping a Clean viewBox Attribute:</strong> Always preserve the <code>viewBox</code> attribute when optimizing icons so SVGs scale smoothly across responsive containers via CSS width and height rules without clipping edges.</li>
     <li><strong>Matching Pattern Opacity to Dark and Light Themes:</strong> Subtle geometric backgrounds read best between 12% and 35% opacity so foreground headlines and interactive cards keep effortless WCAG contrast.</li>
-    <li><strong>Combining Vector Assets Across Your Design Workflow:</strong> Pair optimized patterns with accessible brand colors from our <a href="/tools/brand-color-wcag-checker/">WCAG Contrast Checker</a>, raster optimization in our <a href="/tools/image-compressor-format-converter/">Private Image Compressor</a>, and typography tokens in our <a href="/tools/typography-scale-calculator/">Typography Scale Calculator</a> inside <a href="/graphic-design/">Graphic Design utilities</a>.</li>
+    <li><strong>Combining Vector Assets Across Your Design Workflow:</strong> Pair optimized patterns with accessible brand colors from our <a href="/tools/brand-color-wcag-checker/">WCAG Contrast Checker</a>, raster optimization in our <a href="/tools/image-compressor-format-converter/">Private Image Compressor</a>, and typography tokens in our <a href="/tools/typography-scale-calculator/">Typography Scale Calculator</a> and animation frame timing in our <a href="/tools/motion-script-fps-calculator/">Motion Script &amp; FPS Calculator</a> inside <a href="/graphic-design/">Graphic Design utilities</a>.</li>
   </ul>
   <p>All SVG cleaning and rendering runs strictly in your browser; see our <a href="/privacy-policy/">Privacy Policy</a>.</p>
 </section>

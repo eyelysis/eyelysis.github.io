@@ -5,11 +5,13 @@
     <p>{{hub_desc}}</p>
   </section>
 
-  <div class="search-wrap" style="margin-inline:0;margin-block-end:28px;">
+  <div class="search-wrap search-wrap-hub">
     <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
     <label class="sr-only" for="directory-search-input">{{search_label}}</label>
     <input type="search" id="directory-search-input" class="search-input" placeholder="{{search_placeholder}}" autocomplete="off">
+    <button type="button" id="directory-search-clear" class="search-clear-btn" aria-label="{{search_clear_label}}" hidden>&times;</button>
   </div>
+  <p id="directory-search-count" class="search-status-count search-status-hub" role="status" aria-live="polite" data-tpl-all="{{search_count_all}}" data-tpl-filtered="{{search_count_filtered}}"></p>
 
   <h2 class="sr-only">{{featured_title}}</h2>
   {{hub_tools_html}}

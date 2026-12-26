@@ -1,6 +1,6 @@
 <section>
-  <h2>How to Use the Descriptive Statistics &amp; Regression Lab</h2>
-  <p>Summary averages alone hide skewed distributions, extreme outliers, and unreliable trendlines. Run complete univariate diagnostics and linear regression locally in four steps:</p>
+  <h2>Running Distribution Diagnostics &amp; Linear Models Locally</h2>
+  <p>Summary averages alone hide skewed distributions, extreme outliers, and unreliable trendlines. Inspect dispersion, outliers, and linear fit with this lab sequence:</p>
   <ol>
     <li><strong>Select a Lab Tab or Sample Dataset:</strong> Use <strong>Descriptive Stats &amp; Outliers (1D)</strong> for single-variable analysis, or switch to <strong>Correlation &amp; Regression (X, Y)</strong> to model paired relationships—or click <strong>Load Sample</strong>.</li>
     <li><strong>Paste Raw Numbers:</strong> Paste comma, space, tab, or newline-separated observations from Excel or CSV, and pick <strong>Sample (n - 1)</strong> or <strong>Population (N)</strong> variance basis.</li>
@@ -23,7 +23,7 @@
 </section>
 
 <section>
-  <h2>Worked Real-World Example: Order Outliers &amp; Ad Spend Regression</h2>
+  <h2>Numerical Walkthrough: Order Outliers &amp; Spend Regression</h2>
   <p>In Tab 1, the sample dataset of <strong>12 order values</strong> (<code>42, 48, 51, 52, 55, 58, 60, 62, 66, 68, 104, 220</code>) has a <strong>Mean of 73.83</strong> but a <strong>Median of 59.00</strong> and a high Sample Standard Deviation of <strong>48.60</strong>. Quartiles sit at <strong>Q1 = 51.75</strong> and <strong>Q3 = 66.50</strong> (<strong>IQR = 14.75</strong>), setting Tukey's upper fence at <strong>88.62</strong>. The lab immediately flags <strong>2 statistical outliers (104 and 220)</strong>—explaining why the mean overstates a typical customer order by nearly $15.</p>
   <p>In Tab 2, regressing 8 weekly ad spend levels ($1,000–$4,500) against revenue ($4,900–$18,500) fits the exact line <strong>y = 3.879x + 1,121.43</strong> with Pearson <strong>r = 0.9989</strong> and <strong>R&sup2; = 99.79%</strong>. Predicting revenue at <strong>X = $5,000</strong> projects <strong>$20,514.29</strong> in linear revenue.</p>
 </section>
@@ -72,7 +72,7 @@
 </section>
 
 <section>
-  <h2>Common Statistical Mistakes and Pro Tips</h2>
+  <h2>Statistical Interpretation Guardrails for Analysts</h2>
   <ul>
     <li><strong>Extrapolating Linear Regressions Too Far:</strong> Ad spend often follows diminishing returns at very high budgets. Trust linear predictions near your observed X range, not 10x beyond it.</li>
     <li><strong>Reporting Mean Alone on Skewed Revenue:</strong> Whenever Skewness exceeds +1.0 or outliers appear, report Median and IQR alongside Mean so stakeholders see the true typical order.</li>
