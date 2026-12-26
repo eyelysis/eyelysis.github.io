@@ -1,0 +1,155 @@
+<div class="svgp-app" id="svgp-app">
+  <div class="svgp-toolbar">
+    <div class="svgp-tabs" role="tablist" aria-label="{{i18n.tabOpt}}">
+      <button type="button" class="svgp-tab is-active" role="tab" aria-selected="true" aria-controls="svgp-panel-opt" id="svgp-tab-opt" data-svgp-tab="opt">{{i18n.tabOpt}}</button>
+      <button type="button" class="svgp-tab" role="tab" aria-selected="false" aria-controls="svgp-panel-pat" id="svgp-tab-pat" data-svgp-tab="pat">{{i18n.tabPat}}</button>
+    </div>
+    <div class="svgp-toolbar-actions">
+      <button type="button" class="svgp-util-btn" id="svgp-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="svgp-util-btn svgp-util-muted" id="svgp-clear">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="svgp-alert" id="svgp-alert" role="alert" hidden></div>
+
+  <!-- TAB 1: SVG OPTIMIZER & CLEANER -->
+  <div class="svgp-panel" id="svgp-panel-opt" role="tabpanel" aria-labelledby="svgp-tab-opt">
+    <div class="svgp-card svgp-drop-card" id="svgp-drop">
+      <div class="svgp-in-head">
+        <label for="svgp-raw" class="svgp-label">{{i18n.lblSvgIn}}</label>
+        <div>
+          <button type="button" class="svgp-btn-secondary svgp-mini" id="svgp-upload-btn">{{i18n.btnUpload}}</button>
+          <label for="svgp-file" class="sr-only">{{i18n.btnUpload}}</label>
+          <input type="file" id="svgp-file" accept=".svg,image/svg+xml" class="sr-only">
+        </div>
+      </div>
+      <textarea id="svgp-raw" class="svgp-code" rows="6" dir="ltr" spellcheck="false"></textarea>
+
+      <div class="svgp-opt-controls">
+        <div class="svgp-field">
+          <label for="svgp-prec">{{i18n.lblPrecision}}</label>
+          <select id="svgp-prec" class="svgp-input">
+            <option value="-1">{{i18n.precNone}}</option>
+            <option value="1">{{i18n.prec1}}</option>
+            <option value="2" selected>{{i18n.prec2}}</option>
+            <option value="3">{{i18n.prec3}}</option>
+          </select>
+        </div>
+        <div class="svgp-checks">
+          <label class="svgp-check" for="svgp-c-comments"><input type="checkbox" id="svgp-c-comments" checked><span>{{i18n.optComments}}</span></label>
+          <label class="svgp-check" for="svgp-c-meta"><input type="checkbox" id="svgp-c-meta" checked><span>{{i18n.optMeta}}</span></label>
+          <label class="svgp-check" for="svgp-c-editor"><input type="checkbox" id="svgp-c-editor" checked><span>{{i18n.optEditor}}</span></label>
+          <label class="svgp-check" for="svgp-c-empty"><input type="checkbox" id="svgp-c-empty" checked><span>{{i18n.optEmpty}}</span></label>
+          <label class="svgp-check" for="svgp-c-collapse"><input type="checkbox" id="svgp-c-collapse" checked><span>{{i18n.optCollapse}}</span></label>
+          <label class="svgp-check" for="svgp-c-sec"><input type="checkbox" id="svgp-c-sec" checked><span>{{i18n.optSecurity}}</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="svgp-stats" aria-live="polite">
+      <div class="svgp-stat"><span>{{i18n.stOrig}}</span><strong id="svgp-st-orig" dir="ltr">0 B</strong></div>
+      <div class="svgp-stat"><span>{{i18n.stOut}}</span><strong id="svgp-st-out" dir="ltr">0 B</strong></div>
+      <div class="svgp-stat svgp-stat-save"><span>{{i18n.stSaved}}</span><strong id="svgp-st-saved" dir="ltr">0%</strong></div>
+    </div>
+
+    <div class="svgp-out-grid">
+      <div class="svgp-card">
+        <label for="svgp-out" class="svgp-label">{{i18n.lblSvgOut}}</label>
+        <textarea id="svgp-out" class="svgp-code" rows="8" dir="ltr" readonly spellcheck="false"></textarea>
+      </div>
+      <div class="svgp-card">
+        <div class="svgp-in-head">
+          <span class="svgp-label">{{i18n.lblPreview}}</span>
+          <div class="svgp-bg-toggle" role="group" aria-label="{{i18n.lblPreview}}">
+            <button type="button" class="svgp-bg-btn is-active" data-svgp-bg="dark" aria-pressed="true">{{i18n.bgDark}}</button>
+            <button type="button" class="svgp-bg-btn" data-svgp-bg="light" aria-pressed="false">{{i18n.bgLight}}</button>
+            <button type="button" class="svgp-bg-btn" data-svgp-bg="checker" aria-pressed="false">{{i18n.bgChecker}}</button>
+          </div>
+        </div>
+        <div class="svgp-preview-stage is-dark" id="svgp-preview-stage">
+          <img id="svgp-preview-img" class="svgp-preview-img" alt="Optimized SVG preview" width="280" height="200">
+        </div>
+      </div>
+    </div>
+
+    <div class="svgp-export-bar">
+      <button type="button" class="svgp-btn-primary" id="svgp-copy-svg">{{i18n.btnCopySvg}}</button>
+      <button type="button" class="svgp-btn-secondary" id="svgp-copy-uri">{{i18n.btnCopyUri}}</button>
+      <button type="button" class="svgp-btn-secondary" id="svgp-dl-svg">{{i18n.btnDlSvg}}</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: SEAMLESS GEOMETRIC SVG PATTERN GENERATOR -->
+  <div class="svgp-panel" id="svgp-panel-pat" role="tabpanel" aria-labelledby="svgp-tab-pat" hidden>
+    <div class="svgp-pat-presets" role="group" aria-label="{{i18n.patPresetsLabel}}">
+      <span class="svgp-pat-plabel">{{i18n.patPresetsLabel}}:</span>
+      <button type="button" class="svgp-util-btn svgp-mini is-active" data-svgp-pat-preset="obsidian" aria-pressed="true">{{i18n.patPresetObsidian}}</button>
+      <button type="button" class="svgp-util-btn svgp-mini" data-svgp-pat-preset="porcelain" aria-pressed="false">{{i18n.patPresetPorcelain}}</button>
+      <button type="button" class="svgp-util-btn svgp-mini" data-svgp-pat-preset="blueprint" aria-pressed="false">{{i18n.patPresetBlueprint}}</button>
+    </div>
+
+    <div class="svgp-pat-grid">
+      <form class="svgp-card svgp-pat-controls" id="svgp-pat-form" novalidate>
+        <div class="svgp-field">
+          <label for="svgp-pat-type">{{i18n.lblPatType}}</label>
+          <select id="svgp-pat-type" class="svgp-input">
+            <option value="grid" selected>{{i18n.patGrid}}</option>
+            <option value="dots">{{i18n.patDots}}</option>
+            <option value="diag">{{i18n.patDiag}}</option>
+            <option value="cross">{{i18n.patCross}}</option>
+            <option value="rings">{{i18n.patRings}}</option>
+            <option value="diamonds">{{i18n.patDiamonds}}</option>
+          </select>
+        </div>
+        <div class="svgp-field">
+          <label for="svgp-pat-size">{{i18n.lblTileSize}}: <strong id="svgp-pat-size-val" dir="ltr">40 px</strong></label>
+          <input type="range" id="svgp-pat-size" min="16" max="120" step="2" value="40" class="svgp-range">
+        </div>
+        <div class="svgp-field">
+          <label for="svgp-pat-stroke">{{i18n.lblStroke}}: <strong id="svgp-pat-stroke-val" dir="ltr">1.5 px</strong></label>
+          <input type="range" id="svgp-pat-stroke" min="0.5" max="6" step="0.5" value="1.5" class="svgp-range">
+        </div>
+        <div class="svgp-field">
+          <label for="svgp-pat-op">{{i18n.lblOpacity}}: <strong id="svgp-pat-op-val" dir="ltr">35%</strong></label>
+          <input type="range" id="svgp-pat-op" min="5" max="100" step="5" value="35" class="svgp-range">
+        </div>
+        <div class="svgp-field">
+          <label for="svgp-pat-rot">{{i18n.lblRotate}}: <strong id="svgp-pat-rot-val" dir="ltr">0°</strong></label>
+          <input type="range" id="svgp-pat-rot" min="0" max="180" step="15" value="0" class="svgp-range">
+        </div>
+        <div class="svgp-color-pair">
+          <div class="svgp-field">
+            <label for="svgp-pat-fg">{{i18n.lblFg}}</label>
+            <input type="color" id="svgp-pat-fg" value="#D4AA65" class="svgp-picker">
+          </div>
+          <div class="svgp-field">
+            <label for="svgp-pat-bg">{{i18n.lblBg}}</label>
+            <input type="color" id="svgp-pat-bg" value="#191C22" class="svgp-picker">
+          </div>
+        </div>
+        <label class="svgp-check" for="svgp-pat-inc-bg"><input type="checkbox" id="svgp-pat-inc-bg"><span>{{i18n.optIncludeBg}}</span></label>
+      </form>
+
+      <div class="svgp-pat-stage-col">
+        <div class="svgp-pat-preview" id="svgp-pat-preview" aria-label="{{i18n.tabPat}}"></div>
+        <div class="svgp-card">
+          <label for="svgp-css-out" class="svgp-label">{{i18n.lblCssOut}}</label>
+          <textarea id="svgp-css-out" class="svgp-code" rows="4" dir="ltr" readonly spellcheck="false"></textarea>
+        </div>
+        <div class="svgp-export-bar">
+          <button type="button" class="svgp-btn-primary" id="svgp-pat-copy-css">{{i18n.btnCopyCss}}</button>
+          <button type="button" class="svgp-btn-secondary" id="svgp-pat-dl-svg">{{i18n.btnDlTileSvg}}</button>
+          <button type="button" class="svgp-btn-secondary" id="svgp-pat-dl-png">{{i18n.btnDlPng}}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="svgp-feedback" id="svgp-feedback" role="status" aria-live="polite"></p>
+</div>

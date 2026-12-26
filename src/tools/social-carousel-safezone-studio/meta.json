@@ -1,0 +1,177 @@
+{
+  "slug": "social-carousel-safezone-studio",
+  "category": "graphic-design",
+  "version": "1.1.0",
+  "titleEn": "Social Carousel Splitter & Reels Safe-Zone Studio | Eyelysis",
+  "titleAr": "مقسّم الكاروسيل وفاحص منطقة أمان الريلز والستوري | Eyelysis",
+  "h1En": "Social Carousel Splitter & Reels Safe-Zone Studio",
+  "h1Ar": "مقسّم الكاروسيل وفاحص أمان الريلز والستوري",
+  "descriptionEn": "Slice panoramic designs into seamless Instagram/LinkedIn carousel slides, check Reels/TikTok/Shorts safe zones, and export transparent PNG guides.",
+  "descriptionAr": "قسّم التصاميم البانورامية إلى شرائح كاروسيل متصلة لإنستغرام ولينكدإن، وافحص مناطق أمان Reels وTikTok وShorts ونزّل قوالب PNG شفافة محلياً داخل المتصفح.",
+  "summaryEn": "Slice panoramic designs into seamless Instagram/LinkedIn carousel slides (2–10 cards) and preview or export transparent 1080×1920 safe-zone overlays for Reels, TikTok, Shorts, and Stories.",
+  "summaryAr": "قطّع صورك البانورامية إلى شرائح كاروسيل متصلة (2 إلى 10 شرائح) وافحص مناطق الأمان لـ Instagram Reels وTikTok وYouTube Shorts مع تنزيل قالب أمان PNG شفاف محلياً.",
+  "keywordsEn": [
+    "Instagram carousel splitter seamless",
+    "Reels safe zone checker 1080x1920",
+    "TikTok safe zone PNG overlay",
+    "YouTube Shorts safe area template",
+    "panoramic image slicer browser",
+    "LinkedIn carousel splitter"
+  ],
+  "keywordsAr": [
+    "تقسيم الصور كاروسيل إنستغرام",
+    "منطقة أمان الريلز Reels safe zone",
+    "منطقة الأمان تيك توك TikTok",
+    "قالب أمان يوتيوب شورتس",
+    "تقطيع صور بانوراما بدون رفع",
+    "مقاسات كاروسيل لينكدإن"
+  ],
+  "ogImage": "/assets/img/og/social-carousel-safezone-studio.png",
+  "thumbnail": "/assets/img/tools/social-carousel-safezone-studio.webp",
+  "relatedSlugs": [
+    "image-compressor-format-converter",
+    "brand-color-wcag-checker",
+    "print-dpi-bleed-calculator",
+    "cmyk-rgb-hex-converter"
+  ],
+  "faqEn": [
+    {
+      "q": "What canvas size should I design for a seamless 5-slide Instagram portrait carousel?",
+      "a": "Design a single wide panoramic canvas measuring 5400 × 1350 pixels (5 slides × 1080 px wide by 1350 px tall for 4:5 portrait ratio). Drop it into the Carousel Splitter, choose 5 slides at 4:5, and download five pixel-aligned slices."
+    },
+    {
+      "q": "What is the safest area for text in Instagram Reels, TikTok, and YouTube Shorts?",
+      "a": "Keep titles, captions, and logos inside the central safe zone—at least 250 px below the top edge, 420–460 px above the bottom edge (to clear captions and audio bars), and 150–180 px away from the right edge where action buttons sit."
+    },
+    {
+      "q": "Can I download a transparent Safe-Zone PNG overlay for Photoshop, Figma, or CapCut?",
+      "a": "Yes. In the Reels & Shorts Safe-Zone tab, pick Instagram Reels, TikTok, YouTube Shorts, or Instagram Story and click Download PNG Safe-Zone Overlay to save a crisp 1080×1920 transparent guide you can place as a top layer."
+    },
+    {
+      "q": "Are my unreleased campaign visuals uploaded to any server?",
+      "a": "No. Carousel slicing, canvas cropping, safe-zone previews, and PNG/WebP/JPEG exports execute 100% locally inside your browser with zero server uploads."
+    },
+    {
+      "q": "Does the splitter preserve high resolution without watermarks?",
+      "a": "Yes. Every exported slide renders at exact target pixel dimensions (1080×1350, 1080×1080, or 1920×1080) cleanly with zero watermarks or forced sign-ups."
+    }
+  ],
+  "faqAr": [
+    {
+      "q": "ما مقاس اللوحة الصحيح لتصميم كاروسيل إنستغرام متصل من 5 شرائح طولية؟",
+      "a": "صمّم لوحة بانورامية واحدة بمقاس 5400 × 1350 بكسل (5 شرائح × 1080 بكسل عرضاً و1350 بكسل ارتفاعاً لنسبة 4:5 الطولية)، ثم اسحبها إلى مقسّم الكاروسيل واختر 5 شرائح لتنزيلها مقصوصة بدقة متناهية."
+    },
+    {
+      "q": "ما هي المنطقة الآمنة للنصوص في فيديوهات Reels وTikTok وYouTube Shorts؟",
+      "a": "أبقِ العناوين والشعارات داخل المنطقة الوسطى الآمنة: اترك 250 بكسل على الأقل من الأعلى، و420–460 بكسل من الأسفل (لتفادي الوصف وشريط الصوت)، و150–180 بكسل من اليمين حيث تظهر أيقونات التفاعل."
+    },
+    {
+      "q": "هل يمكنني تنزيل قالب منطقة أمان PNG شفاف لاستخدامه في Photoshop أو Figma أو CapCut؟",
+      "a": "نعم، في تبويب أمان الريلز والستوري اختر المنصة المطلوبة واضغط «تنزيل طبقة أمان PNG شفافة» للحصول على دليل شفاف بمقاس 1080×1920 تضعه كطبقة علوية أثناء المونتاج أو التصميم."
+    },
+    {
+      "q": "هل تُرفع تصاميم حملاتي السرية إلى أي خادم خارجي أثناء التقسيم؟",
+      "a": "لا، تتم جميع عمليات تقطيع الكاروسيل وفحص مناطق الأمان وتصدير ملفات PNG وWebP وJPEG محلياً بالكامل داخل متصفحك دون رفع أي صورة."
+    },
+    {
+      "q": "هل يحافظ المقسّم على الدقة العالية بدون علامات مائية؟",
+      "a": "نعم، تُصدّر كل شريحة بالأبعاد القياسية الدقيقة للمنصة (1080×1350 أو 1080×1080 أو 1920×1080) مجاناً وبلا أي علامة مائية أو تسجيل حساب."
+    }
+  ],
+  "uiStrings": {
+    "en": {
+      "tabCarousel": "Seamless Carousel Splitter",
+      "tabSafeZone": "Reels / TikTok / Shorts Safe-Zone",
+      "btnLoadSample": "Load Sample Artwork",
+      "btnReset": "Clear",
+      "dropCarTitle": "Drop panoramic artwork here or click to browse",
+      "dropCarSub": "PNG, JPG, WebP (up to 25 MB). Recommended: Slides × 1080 px wide. 100% client-side.",
+      "btnSelectImg": "Select Image",
+      "lblSlides": "Number of Slides",
+      "lblRatio": "Slide Aspect Ratio",
+      "ratio45": "4:5 Portrait (1080×1350 — Best IG)",
+      "ratio11": "1:1 Square (1080×1080)",
+      "ratio169": "16:9 Wide (1920×1080)",
+      "lblFormat": "Export Format",
+      "lblQuality": "Quality",
+      "lblFit": "Crop Mode",
+      "fitCover": "Fill Exact Ratio (Smart Center Crop)",
+      "fitNative": "Keep Full Height (Native Slice)",
+      "statCanvas": "Recommended Master Canvas",
+      "statSlideDim": "Exported Slide Size",
+      "statSlides": "Ready Slides",
+      "btnDownloadAll": "Download All Slides",
+      "btnDownloadSlide": "Slide {n}",
+      "emptyCarousel": "Upload a wide image or click Load Sample Artwork to preview seamless slice lines and download slides.",
+      "lblPlatform": "Target Vertical Platform (9:16 — 1080×1920)",
+      "platReels": "Instagram Reels",
+      "platTiktok": "TikTok",
+      "platShorts": "YouTube Shorts",
+      "platStory": "Instagram Story",
+      "optShowOverlay": "Show UI danger zones & safe box",
+      "btnUploadVert": "Upload 9:16 Preview Image",
+      "btnSampleVert": "Load 9:16 Sample",
+      "btnDlOverlay": "Download Transparent PNG Safe-Zone Guide",
+      "szTop": "Top Margin",
+      "szBottom": "Bottom UI Zone",
+      "szRight": "Right Action Rail",
+      "szSafeBox": "Safe Content Box",
+      "legDanger": "Platform UI Danger Zone",
+      "legSafe": "100% Safe Text & Logo Area",
+      "errFile": "Please choose a valid PNG, JPG, or WebP image (max 25 MB).",
+      "fbSliced": "Generated {n} seamless carousel slides locally.",
+      "fbDownloaded": "Download started.",
+      "fbOverlayDone": "Transparent 1080×1920 safe-zone PNG overlay downloaded.",
+      "btnDlComposite": "Download Composite Proof PNG (Image + Overlay)",
+      "dropVertHint": "Tip: Drag & drop a 9:16 image directly onto the phone preview",
+      "fbCompositeDone": "Composite 1080×1920 safe-zone proof PNG downloaded."
+    },
+    "ar": {
+      "tabCarousel": "مقسّم الكاروسيل المتصل",
+      "tabSafeZone": "فاحص أمان Reels وTikTok وShorts",
+      "btnLoadSample": "تحميل تصميم تجريبي",
+      "btnReset": "مسح",
+      "dropCarTitle": "اسحب التصميم البانورامي هنا أو اضغط للاختيار",
+      "dropCarSub": "يدعم PNG وJPG وWebP (حتى 25 ميجابايت). العرض المثالي: عدد الشرائح × 1080 بكسل. محلي 100%.",
+      "btnSelectImg": "اختيار صورة",
+      "lblSlides": "عدد الشرائح",
+      "lblRatio": "نسبة أبعاد الشريحة",
+      "ratio45": "طولي 4:5 (1080×1350 — الأفضل لإنستغرام)",
+      "ratio11": "مربع 1:1 (1080×1080)",
+      "ratio169": "عريض 16:9 (1920×1080)",
+      "lblFormat": "صيغة التصدير",
+      "lblQuality": "الجودة",
+      "lblFit": "طريقة القص",
+      "fitCover": "ملء النسبة بدقة (قص مركزي ذكي)",
+      "fitNative": "حفظ الارتفاع الأصلي للصورة",
+      "statCanvas": "مقاس اللوحة الأم الموصى به",
+      "statSlideDim": "مقاس الشريحة المصدّرة",
+      "statSlides": "الشرائح الجاهزة",
+      "btnDownloadAll": "تنزيل جميع الشرائح",
+      "btnDownloadSlide": "شريحة {n}",
+      "emptyCarousel": "ارفع صورة عريضة أو اضغط «تحميل تصميم تجريبي» لمعاينة خطوط التقطيع وتنزيل الشرائح فوراً.",
+      "lblPlatform": "المنصة العمودية المستهدفة (9:16 — 1080×1920)",
+      "platReels": "إنستغرام ريلز (Instagram Reels)",
+      "platTiktok": "تيك توك (TikTok)",
+      "platShorts": "يوتيوب شورتس (YouTube Shorts)",
+      "platStory": "ستوري إنستغرام (Instagram Story)",
+      "optShowOverlay": "إظهار مناطق الخطر والمربع الآمن",
+      "btnUploadVert": "رفع صورة معاينة 9:16",
+      "btnSampleVert": "تحميل نموذج 9:16",
+      "btnDlOverlay": "تنزيل طبقة أمان PNG شفافة (1080×1920)",
+      "szTop": "الهامش العلوي",
+      "szBottom": "منطقة الوصف السفلية",
+      "szRight": "عمود الأيقونات الجانبي",
+      "szSafeBox": "المساحة الآمنة للنصوص",
+      "legDanger": "منطقة خطر أزرار المنصة",
+      "legSafe": "منطقة آمنة 100% للنص والشعار",
+      "errFile": "يرجى اختيار صورة صالحة بصيغة PNG أو JPG أو WebP (بحد أقصى 25 ميجابايت).",
+      "fbSliced": "تم تقطيع {n} شرائح كاروسيل متصلة محلياً.",
+      "fbDownloaded": "بدأ تنزيل الملف.",
+      "fbOverlayDone": "تم تنزيل طبقة الأمان الشفافة PNG بمقاس 1080×1920.",
+      "btnDlComposite": "تنزيل بروفة مدمجة PNG (الصورة + طبقة الأمان)",
+      "dropVertHint": "تلميح: اسحب صورة 9:16 وأفلتها مباشرة فوق معاينة الهاتف",
+      "fbCompositeDone": "تم تنزيل البروفة المدمجة 1080×1920 بنجاح."
+    }
+  }
+}

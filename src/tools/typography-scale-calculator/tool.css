@@ -1,0 +1,201 @@
+/* EYELYSIS Tool 16 — Typography Scale & Fluid CSS clamp() Calculator */
+.typs-app {
+  --typs-success: #34D399;
+  --typs-danger: #FCA5A5;
+  --typs-danger-bg: rgba(248, 113, 113, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+[data-theme="light"] .typs-app {
+  --typs-success: #065F46;
+  --typs-danger: #991B1B;
+  --typs-danger-bg: rgba(153, 27, 27, 0.09);
+}
+
+.typs-print-header { display: none; }
+
+.typs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.typs-presets, .typs-toolbar-actions, .typs-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.typs-presets-label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+
+.typs-preset-btn, .typs-util-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.typs-preset-btn.is-active { background: var(--accent-primary); color: var(--accent-contrast); border-color: var(--accent-primary); }
+.typs-util-muted { color: var(--text-secondary); }
+
+.typs-alert {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-inline-start: 4px solid var(--typs-danger);
+  background: var(--typs-danger-bg);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.typs-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  min-width: 0;
+}
+
+.typs-card-title { font-size: 1.02rem; font-weight: 700; margin: 0 0 12px; color: var(--text-primary); }
+
+.typs-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.typs-span-full { grid-column: 1 / -1; }
+.typs-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.typs-field[hidden] { display: none; }
+.typs-field label { font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); }
+
+.typs-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input, var(--border-strong));
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.typs-range { width: 100%; min-height: 42px; accent-color: var(--accent-primary); cursor: pointer; }
+
+.typs-spec-list { display: flex; flex-direction: column; gap: 12px; }
+
+.typs-spec-row {
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.typs-spec-row:last-child { border-block-end: none; padding-block-end: 0; }
+
+.typs-spec-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--accent-primary);
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.typs-spec-sample {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.typs-spec-sample.is-body { font-weight: 400; color: var(--text-secondary); }
+
+.typs-table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.86rem; }
+.typs-table th, .typs-table td { padding: 9px 11px; text-align: start; border-block-end: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums; }
+.typs-table th { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); background: var(--bg-primary); }
+.typs-table code { font-size: 0.8rem; }
+.typs-clamp-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.typs-copy-mini {
+  min-height: 32px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.typs-copy-mini:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+.typs-copy-mini:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+
+.typs-export-bar { display: flex; flex-direction: column; gap: 10px; padding-block-start: 14px; border-block-start: 1px solid var(--border-subtle); }
+.typs-btn-primary, .typs-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.typs-btn-primary { background: var(--accent-primary); color: var(--accent-contrast); border: 1px solid var(--accent-primary); }
+.typs-btn-secondary { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-strong); }
+.typs-btn-primary:disabled, .typs-btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.typs-preset-btn:focus-visible, .typs-util-btn:focus-visible, .typs-btn-primary:focus-visible,
+.typs-btn-secondary:focus-visible, .typs-input:focus-visible, .typs-range:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.typs-feedback { min-height: 1.4em; font-size: 0.86rem; font-weight: 600; color: var(--typs-success); margin: 0; }
+
+@media print {
+  .typs-app { gap: 8px !important; }
+  .typs-print-header { display: block; padding-block-end: 6px; border-block-end: 2px solid var(--text-primary); }
+  .typs-print-title { font-size: 1.12rem; font-weight: 800; margin: 0 0 2px; }
+  .typs-print-meta { font-size: 0.78rem; color: var(--text-secondary); margin: 0 0 3px; }
+  .typs-print-inputs { font-size: 0.8rem; font-weight: 600; margin: 0; }
+  .typs-toolbar, .typs-form, .typs-copy-mini, .typs-export-bar { display: none !important; }
+  .typs-card { padding: 8px 10px !important; break-inside: avoid; }
+  .typs-spec-row { padding-block-end: 6px !important; }
+  .typs-table { min-width: 0 !important; font-size: 0.78rem !important; }
+  .typs-table th, .typs-table td { padding: 5px 6px !important; }
+}

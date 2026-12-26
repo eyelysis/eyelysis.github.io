@@ -1,0 +1,124 @@
+<div class="typs-app" id="typs-app">
+  <div class="typs-print-header">
+    <p class="typs-print-title">{{i18n.printTitle}}</p>
+    <p class="typs-print-meta" id="typs-print-meta">{{i18n.printGen}}</p>
+    <p class="typs-print-inputs" id="typs-print-inputs"></p>
+  </div>
+
+  <div class="typs-toolbar">
+    <div class="typs-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="typs-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="typs-preset-btn is-active" data-typs-preset="editorial" aria-pressed="true">{{i18n.presetEditorial}}</button>
+      <button type="button" class="typs-preset-btn" data-typs-preset="golden" aria-pressed="false">{{i18n.presetGolden}}</button>
+      <button type="button" class="typs-preset-btn" data-typs-preset="saas" aria-pressed="false">{{i18n.presetSaas}}</button>
+      <button type="button" class="typs-preset-btn" data-typs-preset="arabic" aria-pressed="false">{{i18n.presetArabic}}</button>
+    </div>
+    <div class="typs-toolbar-actions">
+      <button type="button" class="typs-util-btn" id="typs-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="typs-util-btn typs-util-muted" id="typs-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="typs-alert" id="typs-alert" role="alert" hidden></div>
+
+  <form class="typs-card typs-form" id="typs-form" novalidate>
+    <h2 class="typs-card-title">{{i18n.secConfig}}</h2>
+    <div class="typs-controls-grid">
+      <div class="typs-field">
+        <label for="typs-base">{{i18n.lblBase}}</label>
+        <input id="typs-base" type="number" inputmode="decimal" min="10" max="32" step="1" value="16" class="typs-input" dir="ltr">
+      </div>
+      <div class="typs-field">
+        <label for="typs-ratio">{{i18n.lblRatio}}</label>
+        <select id="typs-ratio" class="typs-input">
+          <option value="1.067">{{i18n.r1067}}</option>
+          <option value="1.125">{{i18n.r1125}}</option>
+          <option value="1.200">{{i18n.r1200}}</option>
+          <option value="1.250" selected>{{i18n.r1250}}</option>
+          <option value="1.333">{{i18n.r1333}}</option>
+          <option value="1.414">{{i18n.r1414}}</option>
+          <option value="1.500">{{i18n.r1500}}</option>
+          <option value="1.618">{{i18n.r1618}}</option>
+          <option value="custom">{{i18n.rCustom}}</option>
+        </select>
+      </div>
+      <div class="typs-field" id="typs-custom-wrap" hidden>
+        <label for="typs-custom">{{i18n.lblCustomRatio}}</label>
+        <input id="typs-custom" type="number" inputmode="decimal" min="1.05" max="2.0" step="0.005" value="1.250" class="typs-input" dir="ltr">
+      </div>
+      <div class="typs-field">
+        <label for="typs-root">{{i18n.lblRoot}}</label>
+        <input id="typs-root" type="number" inputmode="numeric" min="10" max="24" step="1" value="16" class="typs-input" dir="ltr">
+      </div>
+      <div class="typs-field">
+        <label for="typs-min-vp">{{i18n.lblMinVp}}</label>
+        <input id="typs-min-vp" type="number" inputmode="numeric" min="280" max="900" step="1" value="375" class="typs-input" dir="ltr">
+      </div>
+      <div class="typs-field">
+        <label for="typs-max-vp">{{i18n.lblMaxVp}}</label>
+        <input id="typs-max-vp" type="number" inputmode="numeric" min="600" max="2400" step="1" value="1440" class="typs-input" dir="ltr">
+      </div>
+      <div class="typs-field">
+        <label for="typs-mob-factor">{{i18n.lblMobScale}}: <strong id="typs-mob-val" dir="ltr">0.80x</strong></label>
+        <input id="typs-mob-factor" type="range" min="0.60" max="1.00" step="0.02" value="0.80" class="typs-range">
+      </div>
+      <div class="typs-field">
+        <label for="typs-font">{{i18n.lblFont}}</label>
+        <select id="typs-font" class="typs-input">
+          <option value="inherit" selected>{{i18n.fontDefault}}</option>
+          <option value="'Inter', sans-serif">{{i18n.fontInter}}</option>
+          <option value="'Noto Serif Display', Georgia, serif">{{i18n.fontSerif}}</option>
+          <option value="'Cairo', sans-serif">{{i18n.fontCairo}}</option>
+          <option value="'IBM Plex Sans Arabic', sans-serif">{{i18n.fontPlex}}</option>
+          <option value="ui-monospace, SFMono-Regular, Menlo, monospace">{{i18n.fontMono}}</option>
+        </select>
+      </div>
+      <div class="typs-field typs-span-full">
+        <label for="typs-sample-txt">{{i18n.lblPreviewTxt}}</label>
+        <input id="typs-sample-txt" type="text" value="{{i18n.defaultPreview}}" class="typs-input">
+      </div>
+    </div>
+  </form>
+
+  <!-- Live Visual Specimen -->
+  <div class="typs-card">
+    <h2 class="typs-card-title">{{i18n.specTitle}}</h2>
+    <div class="typs-spec-list" id="typs-spec-list" aria-live="polite"></div>
+  </div>
+
+  <!-- Full Fluid clamp() Table -->
+  <div class="typs-card">
+    <h2 class="typs-card-title">{{i18n.tblTitle}}</h2>
+    <div class="table-scroll">
+      <table class="typs-table">
+        <thead>
+          <tr>
+            <th scope="col">{{i18n.colToken}}</th>
+            <th scope="col">{{i18n.colDesktop}}</th>
+            <th scope="col">{{i18n.colMobile}}</th>
+            <th scope="col">{{i18n.colLh}}</th>
+            <th scope="col">{{i18n.colClamp}}</th>
+          </tr>
+        </thead>
+        <tbody id="typs-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="typs-export-bar">
+    <div class="typs-export-actions">
+      <button type="button" class="typs-btn-primary" id="typs-copy-fluid">{{i18n.btnCopyFluid}}</button>
+      <button type="button" class="typs-btn-secondary" id="typs-copy-rem">{{i18n.btnCopyRem}}</button>
+      <button type="button" class="typs-btn-secondary" id="typs-copy-json">{{i18n.btnCopyJson}}</button>
+      <button type="button" class="typs-btn-secondary" id="typs-csv">{{i18n.btnCsv}}</button>
+      <button type="button" class="typs-btn-secondary" id="typs-print">{{i18n.btnPrint}}</button>
+    </div>
+    <p class="typs-feedback" id="typs-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>

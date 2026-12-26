@@ -1,0 +1,203 @@
+{
+  "slug": "svg-optimizer-pattern-generator",
+  "category": "graphic-design",
+  "version": "1.1.0",
+  "titleEn": "SVG Optimizer & Seamless Pattern Generator — Free | Eyelysis",
+  "titleAr": "محسّن وضغّاط SVG ومولد الأنماط المتكررة | Eyelysis",
+  "h1En": "SVG Optimizer & Seamless Pattern Generator",
+  "h1Ar": "محسّن SVG ومولد الأنماط الهندسية المتكررة",
+  "descriptionEn": "Minify and clean SVG code 100% locally with decimal rounding and metadata stripping, or design seamless geometric SVG/CSS background patterns with PNG export.",
+  "descriptionAr": "اضغط ونظّف أكواد SVG محلياً 100% مع تقريب الكسور وحذف البيانات الزائدة، أو صمّم أنماط خلفيات SVG/CSS هندسية متكررة وصدّرها بصيغ SVG وCSS وPNG.",
+  "summaryEn": "Clean bloated SVG exports locally with precision decimal rounding and CSS Data URI output, plus build seamless geometric background patterns exportable as SVG, CSS, or 1200×1200 PNG.",
+  "summaryAr": "نظّف ملفات SVG الثقيلة محلياً بتقريب الإحداثيات وحذف حشو برامج التصميم مع إخراج CSS Data URI، وصمّم أنماط خلفيات هندسية متكررة قابلة للتصدير بصيغ SVG وCSS وPNG.",
+  "keywordsEn": [
+    "SVG optimizer client side",
+    "minify SVG online private",
+    "SVG to CSS data URI converter",
+    "seamless SVG pattern generator",
+    "CSS background SVG pattern maker",
+    "clean Illustrator Figma SVG"
+  ],
+  "keywordsAr": [
+    "محسّن وضغّاط SVG",
+    "تقليل حجم ملفات SVG",
+    "تحويل SVG إلى CSS Data URI",
+    "مولد أنماط خلفيات SVG",
+    "أنماط هندسية متكررة CSS",
+    "تنظيف ملفات فيكتور SVG"
+  ],
+  "ogImage": "/assets/img/og/svg-optimizer-pattern-generator.png",
+  "thumbnail": "/assets/img/tools/svg-optimizer-pattern-generator.webp",
+  "relatedSlugs": [
+    "image-compressor-format-converter",
+    "brand-color-wcag-checker",
+    "cmyk-rgb-hex-converter",
+    "typography-scale-calculator"
+  ],
+  "faqEn": [
+    {
+      "q": "Why are SVG files exported from Illustrator or Figma often larger than needed?",
+      "a": "Design tools embed XML declarations, editor namespaces (Inkscape/Sodipodi/Adobe), hidden metadata, comments, empty group tags, and 6-to-8 decimal coordinate precision that browsers do not need. Stripping bloat and rounding coordinates to 2 decimals commonly cuts SVG weight by 35% to 70%."
+    },
+    {
+      "q": "Is previewing an uploaded SVG safe against XSS scripts?",
+      "a": "Yes. Unlike naive tools that inject uploaded SVG markup directly into the page via innerHTML, this optimizer strips active script blocks during cleaning and renders visual previews strictly inside an isolated <img> Blob URL so scripts cannot execute."
+    },
+    {
+      "q": "How do I use the generated CSS Data URI background pattern on my website?",
+      "a": "Click Copy CSS Background in Tab 2 and paste the snippet directly into any CSS class or section selector. Because it uses an inline URL-encoded SVG tile, it loads instantaneously with zero extra HTTP requests and scales sharply on Retina screens."
+    },
+    {
+      "q": "What decimal precision should I choose when optimizing SVG paths?",
+      "a": "Two decimal places (2) is the sweet spot for UI icons, logos, and illustrations under 1000px viewBox, shrinking path strings significantly with zero visible distortion. Use 1 decimal for geometric backgrounds and 3 decimals for intricate maps."
+    },
+    {
+      "q": "Are my custom logos or brand SVGs uploaded to a server?",
+      "a": "Never. Both SVG optimization and seamless pattern tile generation run 100% locally inside your browser with zero server communication."
+    }
+  ],
+  "faqAr": [
+    {
+      "q": "لماذا تكون ملفات SVG المصدّرة من Illustrator أو Figma أكبر حجماً من اللازم؟",
+      "a": "تُضمّن برامج التصميم ترويسات XML وبيانات تعريفية وتعليقات ومساحات أسماء خاصة بالمحرر ومجموعات فارغة مع إحداثيات بـ 6 إلى 8 خانات عشرية لا يحتاجها المتصفح؛ وحذف هذا الحشو وتقريب الأرقام إلى خانتين يقلّص الحجم غالباً بنسبة 35% إلى 70%."
+    },
+    {
+      "q": "هل معاينة ملف SVG المرفوع آمنة ضد أكواد XSS؟",
+      "a": "نعم، على عكس الأدوات التي تحقن كود SVG مباشرة في الصفحة عبر innerHTML، تحذف هذه الأداة وسوم السكربت وتعرض المعاينة حصرياً داخل وسم <img> معزول عبر Blob URL يمنع تنفيذ أي سكربت."
+    },
+    {
+      "q": "كيف أستخدم نمط الخلفية المُولّد ككود CSS Data URI في موقعي؟",
+      "a": "اضغط «نسخ كود CSS للخلفية» في التبويب الثاني وألصقه مباشرة داخل أي فئة CSS؛ وبما أنه نمط SVG مضمّن فلن يتطلب أي طلب خادم إضافي وسيبقى حاداً على شاشات Retina."
+    },
+    {
+      "q": "ما عدد الخانات العشرية الأنسب عند ضغط مسارات SVG؟",
+      "a": "خانتان عشريتان (2) هما الخيار المثالي للشعارات والأيقونات والرسوم التوضيحية؛ حيث تقلّلان حجم النص بقوة دون أي تشوه مرئي، بينما تناسب خانة واحدة الخلفيات الهندسية و3 خانات للخرائط الدقيقة."
+    },
+    {
+      "q": "هل تُرفع شعارات عملائي أو ملفات SVG إلى أي خادم خارجي؟",
+      "a": "أبداً، تعمل عمليات تحسين وضغط SVG وتوليد الأنماط الهندسية المتكررة محلياً بالكامل 100% داخل متصفحك."
+    }
+  ],
+  "uiStrings": {
+    "en": {
+      "tabOpt": "SVG Optimizer & Cleaner",
+      "tabPat": "Seamless SVG Pattern Studio",
+      "btnLoadSample": "Load Sample",
+      "btnReset": "Clear",
+      "lblSvgIn": "Paste Raw SVG Markup or Upload a Local .svg File",
+      "btnUpload": "Upload .svg",
+      "optComments": "Strip XML comments & DOCTYPE",
+      "optMeta": "Remove <metadata>, <title>, <desc>",
+      "optEditor": "Remove editor attributes (Inkscape/Adobe)",
+      "optEmpty": "Remove empty <g> groups",
+      "optCollapse": "Minify whitespace & newlines",
+      "optSecurity": "Sanitize <script> & inline handlers",
+      "lblPrecision": "Decimal Precision",
+      "precNone": "Keep Original",
+      "prec1": "1 decimal (smallest)",
+      "prec2": "2 decimals (recommended)",
+      "prec3": "3 decimals (high detail)",
+      "stOrig": "Original Size",
+      "stOut": "Optimized Size",
+      "stSaved": "Weight Saved",
+      "lblSvgOut": "Optimized SVG Output",
+      "lblPreview": "Safe Isolated Preview",
+      "btnCopySvg": "Copy Optimized SVG",
+      "btnCopyUri": "Copy CSS Data URI",
+      "btnDlSvg": "Download .svg",
+      "lblPatType": "Geometric Pattern",
+      "patGrid": "Architectural Grid",
+      "patDots": "Precision Polka Dots",
+      "patDiag": "Diagonal Editorial Hatch",
+      "patCross": "Swiss Crosshatch",
+      "patRings": "Concentric Golden Rings",
+      "patDiamonds": "Diamond Lattice",
+      "lblTileSize": "Tile Size (px)",
+      "lblStroke": "Stroke / Dot Weight",
+      "lblOpacity": "Pattern Opacity",
+      "lblFg": "Pattern Color",
+      "lblBg": "Background Color",
+      "btnCopyCss": "Copy CSS Background",
+      "btnDlTileSvg": "Download Tile .svg",
+      "btnDlPng": "Download 1200×1200 PNG",
+      "lblCssOut": "Ready-to-Paste CSS Rule",
+      "errInvalidSvg": "Input does not appear to contain a valid <svg> root element.",
+      "errFileLarge": "SVG file exceeds 5 MB browser safety limit.",
+      "fbCopied": "Copied to clipboard.",
+      "fbCopyErr": "Clipboard blocked. Please copy manually.",
+      "fbDlSvg": "SVG file downloaded.",
+      "fbDlPng": "1200×1200 seamless pattern PNG downloaded.",
+      "bgDark": "Dark",
+      "bgLight": "Light",
+      "bgChecker": "Checker",
+      "patPresetsLabel": "Theme Presets",
+      "patPresetObsidian": "Obsidian & Gold",
+      "patPresetPorcelain": "Porcelain Editorial",
+      "patPresetBlueprint": "Blueprint Slate",
+      "lblRotate": "Pattern Rotation",
+      "optIncludeBg": "Include background fill in downloaded .svg",
+      "errFileEmpty": "Uploaded SVG file is empty or unreadable.",
+      "errPngFail": "Could not render pattern PNG in this browser; please download the .svg tile instead."
+    },
+    "ar": {
+      "tabOpt": "محسّن وضغّاط SVG",
+      "tabPat": "استوديو الأنماط المتكررة SVG",
+      "btnLoadSample": "تحميل مثال جاهز",
+      "btnReset": "مسح",
+      "lblSvgIn": "الصق كود SVG الخام أو ارفع ملف .svg محلي",
+      "btnUpload": "رفع ملف .svg",
+      "optComments": "حذف تعليقات XML وDOCTYPE",
+      "optMeta": "حذف <metadata> و<title> و<desc>",
+      "optEditor": "حذف خصائص المحررات (Inkscape/Adobe)",
+      "optEmpty": "حذف المجموعات الفارغة <g>",
+      "optCollapse": "ضغط المسافات والأسطر الزائدة",
+      "optSecurity": "تنظيف وسوم <script> والأحداث المضمنة",
+      "lblPrecision": "دقة الكسور العشرية",
+      "precNone": "إبقاء الأرقام كما هي",
+      "prec1": "خانة واحدة (أصغر حجم)",
+      "prec2": "خانتان (موصى به)",
+      "prec3": "3 خانات (دقة عالية)",
+      "stOrig": "الحجم الأصلي",
+      "stOut": "الحجم بعد الضغط",
+      "stSaved": "نسبة التوفير",
+      "lblSvgOut": "كود SVG المضغوط",
+      "lblPreview": "معاينة آمنة معزولة",
+      "btnCopySvg": "نسخ SVG المضغوط",
+      "btnCopyUri": "نسخ كود CSS Data URI",
+      "btnDlSvg": "تنزيل ملف .svg",
+      "lblPatType": "النمط الهندسي",
+      "patGrid": "شبكة معمارية (Grid)",
+      "patDots": "نقاط هندسية منتظمة (Dots)",
+      "patDiag": "خطوط مائلة تحريرية (Diagonal)",
+      "patCross": "تقاطع سويسري (Crosshatch)",
+      "patRings": "دوائر متحدة المركز (Rings)",
+      "patDiamonds": "شبكة معينات (Diamonds)",
+      "lblTileSize": "مقاس الوحدة المتكررة (px)",
+      "lblStroke": "سماكة الخط / النقطة",
+      "lblOpacity": "شفافية النمط",
+      "lblFg": "لون النمط",
+      "lblBg": "لون الخلفية",
+      "btnCopyCss": "نسخ كود CSS للخلفية",
+      "btnDlTileSvg": "تنزيل وحدة .svg",
+      "btnDlPng": "تنزيل خلفية PNG 1200×1200",
+      "lblCssOut": "كود CSS جاهز للصق",
+      "errInvalidSvg": "النص المدخل لا يحتوي على وسم <svg> جذري صالح.",
+      "errFileLarge": "يتجاوز ملف SVG حد الأمان (5 ميجابايت).",
+      "fbCopied": "تم النسخ إلى الحافظة.",
+      "fbCopyErr": "تعذّر النسخ التلقائي؛ يرجى النسخ يدوياً.",
+      "fbDlSvg": "تم تنزيل ملف SVG بنجاح.",
+      "fbDlPng": "تم تنزيل صورة الخلفية PNG بمقاس 1200×1200.",
+      "bgDark": "داكن",
+      "bgLight": "فاتح",
+      "bgChecker": "شفاف",
+      "patPresetsLabel": "قوالب ألوان جاهزة",
+      "patPresetObsidian": "أوبسيديان وذهبي",
+      "patPresetPorcelain": "بورسلين تحريري",
+      "patPresetBlueprint": "مخطط هندسي أزرق",
+      "lblRotate": "زاوية تدوير النمط",
+      "optIncludeBg": "تضمين لون الخلفية داخل ملف .svg المُنزَّل",
+      "errFileEmpty": "ملف SVG المرفوع فارغ أو تعذّرت قراءته.",
+      "errPngFail": "تعذّر توليد صورة PNG في هذا المتصفح؛ يرجى تنزيل وحدة .svg بدلاً منها."
+    }
+  }
+}

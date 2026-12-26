@@ -1,0 +1,197 @@
+<div class="mfps-app" id="mfps-app">
+  <div class="mfps-print-header">
+    <p class="mfps-print-title">{{i18n.printTitle}}</p>
+    <p class="mfps-print-meta" id="mfps-print-meta">{{i18n.printGen}}</p>
+    <p class="mfps-print-inputs" id="mfps-print-inputs"></p>
+  </div>
+
+  <div class="mfps-toolbar">
+    <div class="mfps-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="mfps-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="mfps-preset-btn is-active" data-mfps-preset="reel" aria-pressed="true">{{i18n.presetReel}}</button>
+      <button type="button" class="mfps-preset-btn" data-mfps-preset="explainer" aria-pressed="false">{{i18n.presetExplainer}}</button>
+      <button type="button" class="mfps-preset-btn" data-mfps-preset="arabic" aria-pressed="false">{{i18n.presetArabic}}</button>
+    </div>
+    <div class="mfps-toolbar-actions">
+      <button type="button" class="mfps-util-btn" id="mfps-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="mfps-util-btn mfps-util-muted" id="mfps-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mfps-tabs" role="tablist" aria-label="{{i18n.tabScript}}">
+    <button type="button" class="mfps-tab is-active" role="tab" aria-selected="true" aria-controls="mfps-panel-script" id="mfps-tab-script" data-mfps-tab="script">{{i18n.tabScript}}</button>
+    <button type="button" class="mfps-tab" role="tab" aria-selected="false" aria-controls="mfps-panel-tc" id="mfps-tab-tc" data-mfps-tab="tc">{{i18n.tabTimecode}}</button>
+  </div>
+
+  <div class="mfps-alert" id="mfps-alert" role="alert" hidden></div>
+
+  <!-- TAB 1: SCRIPT TO DURATION & FRAMES -->
+  <div class="mfps-panel" id="mfps-panel-script" role="tabpanel" aria-labelledby="mfps-tab-script">
+    <div class="mfps-grid">
+      <form class="mfps-card mfps-form" id="mfps-form-script" novalidate>
+        <div class="mfps-field">
+          <label for="mfps-script">{{i18n.lblScript}}</label>
+          <textarea id="mfps-script" class="mfps-textarea" rows="7"></textarea>
+        </div>
+        <div class="mfps-2col">
+          <div class="mfps-field">
+            <label for="mfps-pace">{{i18n.lblPace}}</label>
+            <select id="mfps-pace" class="mfps-input">
+              <option value="115">{{i18n.paceSlow}}</option>
+              <option value="135" selected>{{i18n.paceNormal}}</option>
+              <option value="160">{{i18n.paceFast}}</option>
+              <option value="custom">{{i18n.paceCustom}}</option>
+            </select>
+          </div>
+          <div class="mfps-field">
+            <label for="mfps-wpm">{{i18n.lblWpm}}</label>
+            <input id="mfps-wpm" type="number" inputmode="numeric" min="40" max="300" step="5" value="135" class="mfps-input" dir="ltr">
+          </div>
+          <div class="mfps-field">
+            <label for="mfps-pause">{{i18n.lblPause}}</label>
+            <input id="mfps-pause" type="number" inputmode="decimal" min="0" max="600" step="0.5" value="3" class="mfps-input" dir="ltr">
+          </div>
+          <div class="mfps-field">
+            <label for="mfps-fps">{{i18n.lblFps}}</label>
+            <select id="mfps-fps" class="mfps-input">
+              <option value="23.976">{{i18n.fps23976}}</option>
+              <option value="24">{{i18n.fps24}}</option>
+              <option value="25">{{i18n.fps25}}</option>
+              <option value="29.97">{{i18n.fps2997}}</option>
+              <option value="30" selected>{{i18n.fps30}}</option>
+              <option value="60">{{i18n.fps60}}</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <div class="mfps-results" aria-live="polite">
+        <div class="mfps-kpi-grid">
+          <div class="mfps-kpi mfps-kpi-featured">
+            <span class="mfps-kpi-label">{{i18n.kpiDuration}}</span>
+            <strong class="mfps-kpi-val" id="mfps-out-dur" dir="ltr">00:28.8</strong>
+            <span class="mfps-kpi-sub" id="mfps-out-speak-sub">{{i18n.kpiSpeakSub}}</span>
+          </div>
+          <div class="mfps-kpi">
+            <span class="mfps-kpi-label">{{i18n.kpiWords}}</span>
+            <strong class="mfps-kpi-val" id="mfps-out-words" dir="ltr">58</strong>
+            <span class="mfps-kpi-sub" id="mfps-out-chars">{{i18n.kpiCharsSub}}: 320</span>
+          </div>
+          <div class="mfps-kpi">
+            <span class="mfps-kpi-label">{{i18n.kpiFrames}}</span>
+            <strong class="mfps-kpi-val" id="mfps-out-frames" dir="ltr">863</strong>
+            <span class="mfps-kpi-sub" id="mfps-out-fps-sub">30 FPS</span>
+          </div>
+          <div class="mfps-kpi">
+            <span class="mfps-kpi-label">{{i18n.kpiTimecode}}</span>
+            <strong class="mfps-kpi-val mfps-mono" id="mfps-out-tc" dir="ltr">00:00:28:23</strong>
+            <span class="mfps-kpi-sub">{{i18n.kpiTcSub}}</span>
+          </div>
+        </div>
+
+        <!-- Competitive Upgrade: Reverse Word Budget Strip -->
+        <div class="mfps-budget-strip">
+          <span class="mfps-budget-title">{{i18n.budgetTitle}}</span>
+          <div class="mfps-budget-grid">
+            <div class="mfps-budget-item"><span>{{i18n.budget30}}</span><strong id="mfps-b-30" dir="ltr">61</strong></div>
+            <div class="mfps-budget-item"><span>{{i18n.budget60}}</span><strong id="mfps-b-60" dir="ltr">128</strong></div>
+            <div class="mfps-budget-item"><span>{{i18n.budget90}}</span><strong id="mfps-b-90" dir="ltr">196</strong></div>
+          </div>
+        </div>
+
+        <div class="mfps-card">
+          <h2 class="mfps-subhead">{{i18n.tblTitle}}</h2>
+          <div class="table-scroll">
+            <table class="mfps-table">
+              <thead>
+                <tr>
+                  <th scope="col">{{i18n.colFps}}</th>
+                  <th scope="col">{{i18n.colTotalFrames}}</th>
+                  <th scope="col">{{i18n.colTc}}</th>
+                  <th scope="col">{{i18n.colMsFrame}}</th>
+                </tr>
+              </thead>
+              <tbody id="mfps-fps-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: FPS & SMPTE TIMECODE LAB -->
+  <div class="mfps-panel" id="mfps-panel-tc" role="tabpanel" aria-labelledby="mfps-tab-tc" hidden>
+    <div class="mfps-grid">
+      <form class="mfps-card mfps-form" id="mfps-form-tc" novalidate>
+        <div class="mfps-field">
+          <label for="mfps-tc-fps">{{i18n.lblTcFps}}</label>
+          <select id="mfps-tc-fps" class="mfps-input">
+            <option value="23.976">{{i18n.fps23976}}</option>
+            <option value="24">{{i18n.fps24}}</option>
+            <option value="25">{{i18n.fps25}}</option>
+            <option value="29.97">{{i18n.fps2997}}</option>
+            <option value="30" selected>{{i18n.fps30}}</option>
+            <option value="60">{{i18n.fps60}}</option>
+          </select>
+        </div>
+        <div class="mfps-field">
+          <label for="mfps-frames-in">{{i18n.lblFramesIn}}</label>
+          <input id="mfps-frames-in" type="number" inputmode="numeric" min="0" step="1" value="1350" class="mfps-input" dir="ltr">
+        </div>
+        <div class="mfps-2col">
+          <div class="mfps-field">
+            <label for="mfps-tc-a">{{i18n.lblTcA}}</label>
+            <input id="mfps-tc-a" type="text" value="00:01:15:12" class="mfps-input mfps-mono" dir="ltr" spellcheck="false">
+          </div>
+          <div class="mfps-field">
+            <label for="mfps-tc-b">{{i18n.lblTcB}}</label>
+            <input id="mfps-tc-b" type="text" value="00:00:28:18" class="mfps-input mfps-mono" dir="ltr" spellcheck="false">
+          </div>
+        </div>
+        <div class="mfps-field">
+          <label for="mfps-tc-op">{{i18n.lblTcOp}}</label>
+          <select id="mfps-tc-op" class="mfps-input">
+            <option value="add" selected>{{i18n.opAdd}}</option>
+            <option value="sub">{{i18n.opSub}}</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="mfps-results" aria-live="polite">
+        <div class="mfps-kpi-grid">
+          <div class="mfps-kpi mfps-kpi-featured">
+            <span class="mfps-kpi-label">{{i18n.kpiTcFromF}}</span>
+            <strong class="mfps-kpi-val mfps-mono" id="mfps-out-f2tc" dir="ltr">00:00:45:00</strong>
+          </div>
+          <div class="mfps-kpi">
+            <span class="mfps-kpi-label">{{i18n.kpiSecFromF}}</span>
+            <strong class="mfps-kpi-val" id="mfps-out-f2sec" dir="ltr">45.00 s</strong>
+          </div>
+          <div class="mfps-kpi mfps-kpi-featured">
+            <span class="mfps-kpi-label">{{i18n.kpiTcMath}}</span>
+            <strong class="mfps-kpi-val mfps-mono" id="mfps-out-tcmath" dir="ltr">00:01:44:00</strong>
+          </div>
+          <div class="mfps-kpi">
+            <span class="mfps-kpi-label">{{i18n.kpiTcMathFrames}}</span>
+            <strong class="mfps-kpi-val" id="mfps-out-tcmath-f" dir="ltr">3,120</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mfps-export-bar">
+    <div class="mfps-export-actions">
+      <button type="button" class="mfps-btn-primary" id="mfps-copy">{{i18n.btnCopy}}</button>
+      <button type="button" class="mfps-btn-secondary" id="mfps-csv">{{i18n.btnCsv}}</button>
+      <button type="button" class="mfps-btn-secondary" id="mfps-print">{{i18n.btnPrint}}</button>
+    </div>
+    <p class="mfps-feedback" id="mfps-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>

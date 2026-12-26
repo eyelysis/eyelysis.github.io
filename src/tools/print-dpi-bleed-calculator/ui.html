@@ -1,0 +1,139 @@
+<div class="pdpi-app" id="pdpi-app">
+  <div class="pdpi-print-header">
+    <p class="pdpi-print-title">{{i18n.printTitle}}</p>
+    <p class="pdpi-print-meta" id="pdpi-print-meta">{{i18n.printGen}}</p>
+    <p class="pdpi-print-inputs" id="pdpi-print-inputs"></p>
+  </div>
+
+  <div class="pdpi-toolbar">
+    <div class="pdpi-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="pdpi-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="pdpi-preset-btn" data-pdpi-preset="card" aria-pressed="false">{{i18n.presetCard}}</button>
+      <button type="button" class="pdpi-preset-btn is-active" data-pdpi-preset="a4" aria-pressed="true">{{i18n.presetA4}}</button>
+      <button type="button" class="pdpi-preset-btn" data-pdpi-preset="poster" aria-pressed="false">{{i18n.presetPoster}}</button>
+      <button type="button" class="pdpi-preset-btn" data-pdpi-preset="rollup" aria-pressed="false">{{i18n.presetRollup}}</button>
+    </div>
+    <div class="pdpi-toolbar-actions">
+      <button type="button" class="pdpi-util-btn" id="pdpi-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="pdpi-util-btn pdpi-util-muted" id="pdpi-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="pdpi-alert" id="pdpi-alert" role="alert" hidden></div>
+
+  <div class="pdpi-grid">
+    <form class="pdpi-inputs" id="pdpi-form" novalidate>
+      <div class="pdpi-card">
+        <div class="pdpi-card-head-row">
+          <h2 class="pdpi-card-title">{{i18n.sectionSpecs}}</h2>
+          <button type="button" class="pdpi-util-btn pdpi-swap-btn" id="pdpi-swap-orient">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m7 16-4-4 4-4"/><path d="M3 12h18"/><path d="m17 8 4 4-4 4"/></svg>
+            <span>{{i18n.btnSwapOrient}}</span>
+          </button>
+        </div>
+        <div class="pdpi-fields">
+          <div class="pdpi-field pdpi-field-full">
+            <label for="pdpi-unit">{{i18n.lblUnit}}</label>
+            <select id="pdpi-unit" class="pdpi-input">
+              <option value="mm" selected>{{i18n.unitMm}}</option>
+              <option value="cm">{{i18n.unitCm}}</option>
+              <option value="in">{{i18n.unitIn}}</option>
+            </select>
+          </div>
+          <div class="pdpi-field">
+            <label for="pdpi-width">{{i18n.lblWidth}}</label>
+            <input id="pdpi-width" type="number" inputmode="decimal" min="1" step="any" value="210" class="pdpi-input" dir="ltr">
+          </div>
+          <div class="pdpi-field">
+            <label for="pdpi-height">{{i18n.lblHeight}}</label>
+            <input id="pdpi-height" type="number" inputmode="decimal" min="1" step="any" value="297" class="pdpi-input" dir="ltr">
+          </div>
+          <div class="pdpi-field">
+            <label for="pdpi-bleed">{{i18n.lblBleed}}</label>
+            <input id="pdpi-bleed" type="number" inputmode="decimal" min="0" step="any" value="3" class="pdpi-input" dir="ltr">
+          </div>
+          <div class="pdpi-field">
+            <label for="pdpi-safe">{{i18n.lblSafe}}</label>
+            <input id="pdpi-safe" type="number" inputmode="decimal" min="0" step="any" value="5" class="pdpi-input" dir="ltr">
+          </div>
+          <div class="pdpi-field pdpi-field-full">
+            <label for="pdpi-dpi">{{i18n.lblDpi}}</label>
+            <input id="pdpi-dpi" type="number" inputmode="numeric" min="10" max="2400" step="1" value="300" class="pdpi-input" dir="ltr">
+          </div>
+        </div>
+      </div>
+
+      <div class="pdpi-card">
+        <h2 class="pdpi-card-title">{{i18n.sectionPhotoCheck}}</h2>
+        <div class="pdpi-fields">
+          <div class="pdpi-field">
+            <label for="pdpi-img-w">{{i18n.lblImgW}}</label>
+            <input id="pdpi-img-w" type="number" inputmode="numeric" min="0" step="1" value="2551" class="pdpi-input" dir="ltr">
+          </div>
+          <div class="pdpi-field">
+            <label for="pdpi-img-h">{{i18n.lblImgH}}</label>
+            <input id="pdpi-img-h" type="number" inputmode="numeric" min="0" step="1" value="3579" class="pdpi-input" dir="ltr">
+          </div>
+        </div>
+        <div class="pdpi-photo-box" aria-live="polite">
+          <span class="pdpi-photo-badge" id="pdpi-photo-badge">{{i18n.photoStatusNone}}</span>
+          <span class="pdpi-photo-sub" id="pdpi-photo-sub"></span>
+        </div>
+      </div>
+    </form>
+
+    <div class="pdpi-results" aria-live="polite">
+      <h2 class="pdpi-section-head">{{i18n.kpiTitle}}</h2>
+      <div class="pdpi-kpi-grid">
+        <div class="pdpi-kpi pdpi-kpi-featured">
+          <span class="pdpi-kpi-label">{{i18n.kpiBleedPx}}</span>
+          <strong class="pdpi-kpi-val" id="pdpi-out-bleed-px" dir="ltr">2,551 × 3,579 px</strong>
+          <span class="pdpi-kpi-sub" id="pdpi-out-bleed-mm" dir="ltr">216.0 × 303.0 mm</span>
+          <span class="pdpi-kpi-sub" id="pdpi-out-bleed-side">+35 px / side</span>
+        </div>
+        <div class="pdpi-kpi">
+          <span class="pdpi-kpi-label">{{i18n.kpiTrimPx}}</span>
+          <strong class="pdpi-kpi-val" id="pdpi-out-trim-px" dir="ltr">2,480 × 3,508 px</strong>
+          <span class="pdpi-kpi-sub" id="pdpi-out-trim-mm" dir="ltr">210.0 × 297.0 mm</span>
+        </div>
+        <div class="pdpi-kpi">
+          <span class="pdpi-kpi-label">{{i18n.kpiSafePx}}</span>
+          <strong class="pdpi-kpi-val" id="pdpi-out-safe-px" dir="ltr">2,362 × 3,390 px</strong>
+          <span class="pdpi-kpi-sub" id="pdpi-out-safe-mm" dir="ltr">200.0 × 287.0 mm</span>
+        </div>
+        <div class="pdpi-kpi">
+          <span class="pdpi-kpi-label">{{i18n.kpiMp}}</span>
+          <strong class="pdpi-kpi-val" id="pdpi-out-mp" dir="ltr">9.13 MP</strong>
+          <span class="pdpi-kpi-sub" id="pdpi-out-mb" dir="ltr">CMYK: 34.8 MB · RGB: 26.1 MB</span>
+        </div>
+      </div>
+
+      <div class="pdpi-card">
+        <h3 class="pdpi-subhead">{{i18n.diagramTitle}}</h3>
+        <p class="pdpi-subdesc">{{i18n.diagramSub}}</p>
+        <div class="pdpi-legend">
+          <span class="pdpi-leg"><span class="pdpi-sw pdpi-sw-bleed"></span>{{i18n.legBleed}}</span>
+          <span class="pdpi-leg"><span class="pdpi-sw pdpi-sw-trim"></span>{{i18n.legTrim}}</span>
+          <span class="pdpi-leg"><span class="pdpi-sw pdpi-sw-safe"></span>{{i18n.legSafe}}</span>
+        </div>
+        <div class="pdpi-svg-wrap" id="pdpi-blueprint" dir="ltr"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pdpi-export-bar">
+    <div class="pdpi-export-actions">
+      <button type="button" class="pdpi-btn-primary" id="pdpi-svg">{{i18n.btnSvg}}</button>
+      <button type="button" class="pdpi-btn-secondary" id="pdpi-copy">{{i18n.btnCopy}}</button>
+      <button type="button" class="pdpi-btn-secondary" id="pdpi-csv">{{i18n.btnCsv}}</button>
+      <button type="button" class="pdpi-btn-secondary" id="pdpi-print">{{i18n.btnPrint}}</button>
+    </div>
+    <p class="pdpi-feedback" id="pdpi-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>

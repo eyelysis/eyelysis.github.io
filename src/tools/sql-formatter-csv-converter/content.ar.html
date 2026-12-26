@@ -1,0 +1,107 @@
+<section>
+  <h2>طريقة استخدام منسق SQL ومحول CSV إلى SQL وJSON</h2>
+  <p>استعلامات SQL المكتوبة في سطر واحد متشابك تبطّئ مراجعة الكود، وكتابة أوامر <code>CREATE TABLE</code> و<code>INSERT</code> يدوياً من جداول البيانات تعرّضك لأخطاء علامات التنصيص. نظّم استعلاماتك وحوّل جداولك محلياً بأربع خطوات:</p>
+  <ol>
+    <li><strong>اختر الوضع أو المثال الجاهز:</strong> استخدم تبويب <strong>منسق وضغط SQL</strong> لترتيب الاستعلامات، أو <strong>محول CSV إلى SQL وJSON</strong> لتحويل الجداول إلى سكربتات قواعد بيانات، أو اضغط <strong>تحميل مثال جاهز</strong>.</li>
+    <li><strong>اضبط أسلوب التنسيق:</strong> في وضع المنسق اختر <strong>أحرف كبيرة (UPPERCASE)</strong> أو <strong>صغيرة</strong> للكلمات المفتاحية، وحدّد المسافة البادئة (مسافتان، 4 مسافات، أو Tab)، ثم اضغط <strong>تنسيق وتجميل</strong> أو <strong>ضغط في سطر واحد</strong>.</li>
+    <li><strong>خصّص لهجة قاعدة البيانات:</strong> في وضع المحول أدخل <strong>اسم الجدول</strong>، واختر <strong>PostgreSQL</strong> أو <strong>MySQL</strong> أو <strong>SQL Server</strong> أو <strong>SQLite</strong>، وفعّل <strong>CREATE TABLE</strong> و<strong>تجميع INSERT</strong> و<strong>SQL NULL</strong>.</li>
+    <li><strong>نسخ أو تنزيل السكربت:</strong> اضغط <strong>نسخ النتيجة</strong> أو <strong>تنزيل الملف</strong> لحفظ ملف <code>.sql</code> أو <code>.json</code> جاهزاً للتنفيذ.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>آلية التحليل اللغوي لـ SQL واستنتاج أنواع الأعمدة</h2>
+  <p>أدوات التنسيق السطحية التي تستخدم البحث والاستبدال تفسد النصوص حين تحتوي قيمة عميل على كلمة "from" أو "select". يستخدم هذا الاستوديو محللاً لغوياً يفصل الكلمات المفتاحية عن النصوص والتعليقات، كما يستنتج المحول أنواع أعمدة SQL بدقة:</p>
+  <div class="formula-box" dir="ltr">
+    PostgreSQL / ANSI Identifier: "column_name"<br>
+    MySQL / MariaDB Identifier: `column_name`<br>
+    SQL Server T-SQL Identifier: [column_name]<br>
+    Safe String Literal Escaping: O'Connor  --&gt;  'O''Connor'<br>
+    Type Inference Precedence: BOOLEAN/BIT &rarr; INTEGER &rarr; DECIMAL(12,2) &rarr; DATE (YYYY-MM-DD) &rarr; VARCHAR(255)
+  </div>
+  <p>تجميع 50 صفاً في أمر <code>INSERT INTO</code> واحد يتوافق مع أفضل ممارسات الأداء في قواعد البيانات العلائقية مثل PostgreSQL وMySQL وSQLite، حيث يقلّل عدد جولات الإرسال الشبكية ويخفض عبء سجل المعاملات ويختصر وقت الإدخال، مع إبقاء السكربت مرتباً وواضحاً لمراجعة الفريق وتدقيق الجودة قبل الترحيل.</p>
+</section>
+
+<section>
+  <h2>مثال عملي: تحويل جدول طلبات CSV إلى سكربت PostgreSQL</h2>
+  <p>لنفترض جدولاً من 4 طلبات يضم أرقام طلبات صحيحة (<code>1001</code>)، واسماً يحوي فاصلة عليا (<code>Omar O'Connor</code>)، وحقلاً منطقياً للدفع (<code>true/false</code>)، ومبالغ عشرية (<code>125.50</code>)، وتواريخ قياسية (<code>2026-11-01</code>)، وخلية دولة فارغة.</p>
+  <p>باختيار <strong>PostgreSQL / ANSI</strong> وتفعيل <strong>CREATE TABLE</strong> و<strong>تجميع INSERT</strong> و<strong>SQL NULL</strong>، تُولّد الأداة فوراً أمر إنشاء الجدول بأنواع دقيقة (<code>INTEGER</code> و<code>VARCHAR(255)</code> و<code>BOOLEAN</code> و<code>DECIMAL(12,2)</code> و<code>DATE</code>)، مع تهريب الاسم إلى <code>'Omar O''Connor'</code> وتحويل الخلية الفارغة إلى <code>NULL</code> لتعمل الجملة دون أي خطأ من أول تشغيل.</p>
+</section>
+
+<section>
+  <h2>جدول مقارنة لهجات SQL وأنواع البيانات</h2>
+  <p>تختلف محركات قواعد البيانات في طريقة حصر أسماء الأعمدة ونوع البيانات المنطقية؛ راجع هذه المقارنة السريعة عند نقل السكربتات بين البيئات:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">لهجة SQL</th>
+          <th scope="col">حصر المعرّفات</th>
+          <th scope="col">النوع المنطقي</th>
+          <th scope="col">تهريب التنصيص</th>
+          <th scope="col">إدخال متعدد الصفوف</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>PostgreSQL / ANSI</td>
+          <td dir="ltr">"table_name"</td>
+          <td dir="ltr">BOOLEAN (TRUE/FALSE)</td>
+          <td dir="ltr">'' (مضاعف)</td>
+          <td>مدعوم</td>
+        </tr>
+        <tr>
+          <td>MySQL / MariaDB</td>
+          <td dir="ltr">`table_name`</td>
+          <td dir="ltr">BOOLEAN / TINYINT(1)</td>
+          <td dir="ltr">'' (مضاعف)</td>
+          <td>مدعوم</td>
+        </tr>
+        <tr>
+          <td>SQL Server (T-SQL)</td>
+          <td dir="ltr">[table_name]</td>
+          <td dir="ltr">BIT (1 / 0)</td>
+          <td dir="ltr">'' (مضاعف)</td>
+          <td>حتى 1,000 صف</td>
+        </tr>
+        <tr>
+          <td>SQLite</td>
+          <td dir="ltr">"table_name"</td>
+          <td dir="ltr">BOOLEAN / INTEGER</td>
+          <td dir="ltr">'' (مضاعف)</td>
+          <td>مدعوم</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>أخطاء شائعة ونصائح المحترفين في استيراد SQL</h2>
+  <ul>
+    <li><strong>تنظيف ملفات CSV قبل تحويلها إلى SQL:</strong> وجود رموز عملات مثل <code>$125.50</code> أو كلمات <code>N/A</code> يجبر المحول على اختيار <code>VARCHAR</code> بدل <code>DECIMAL</code>؛ نظّف ملفك أولاً عبر <a href="/ar/tools/csv-cleaner-auditor/">منظف ومدقق CSV</a>.</li>
+    <li><strong>عدم لصق مخططات الجداول السرية في مواقع خارجية:</strong> لصق أسماء جداول شركتك وبيانات العملاء في منسقات سحابية يعرّضها للتسجيل على خوادم خارجية؛ تحفظ هذه الأداة استعلاماتك داخل المتصفح 100% دون إرسال أي بايت عبر الشبكة.</li>
+    <li><strong>مراجعة أطوال الأعمدة والمفاتيح قبل التنفيذ الإنتاجي:</strong> يمنح المحول الحقول النصية نوع <code>VARCHAR(255)</code> والأرقام العشرية نوع <code>DECIMAL(12,2)</code> لتسريع الاستيراد التجريبي؛ وعند إنشاء جداول إنتاجية دائمة أضف المفاتيح الأساسية والفهارس وحوّل حقول الأوصاف الطويلة إلى <code>TEXT</code>.</li>
+    <li><strong>الاحتفاظ بالنسخة المنسقة داخل مستودعات الكود:</strong> اعتمد النسخة المنسقة المقروءة في Git وتقارير التحليل لتسهيل مراجعة الفريق، واقتصر على خيار «ضغط في سطر واحد» عند الحاجة لتمرير الاستعلام داخل سطر الأوامر أو ملفات الإعدادات.</li>
+    <li><strong>استكمال التحليل التسويقي والإحصائي:</strong> بعد استخراج الأرقام، حلّلها عبر <a href="/ar/tools/roas-ad-profit-calculator/">حاسبة ROAS</a> و<a href="/ar/tools/sample-size-ab-test-calculator/">حاسبة اختبار A/B</a> في <a href="/ar/data-analytics/">قسم تحليل البيانات</a>.</li>
+  </ul>
+  <p>تعمل جميع العمليات محلياً داخل متصفحك؛ راجع <a href="/ar/privacy-policy/">سياسة الخصوصية</a> و<a href="/ar/disclaimer/">إخلاء المسؤولية</a>.</p>
+</section>
+
+<section>
+  <h2>الأسئلة الشائعة</h2>
+  <h3>ما لهجات قواعد البيانات (SQL Dialects) التي تدعمها الأداة؟</h3>
+  <p>يدعم الاستوديو كلاً من ANSI SQL القياسية وPostgreSQL (تنصيص مزدوج للمعرّفات) وMySQL (علامات Backticks) وSQL Server T-SQL (أقواس مربعة) وSQLite مع ضبط تلقائي لأسماء الأعمدة وأنواع البيانات.</p>
+
+  <h3>هل يغيّر منسق SQL النصوص الموجودة داخل علامات التنصيص أو التعليقات؟</h3>
+  <p>لا، يعزل المحلّل اللغوي السلاسل النصية المفردة ('...') وأسماء الأعمدة المحصورة وتعليقات السطر الواحد (--) والتعليقات المتعددة (/* ... */) بحيث لا يمسّ تنسيق الكلمات المفتاحية أي قيمة فعلية.</p>
+
+  <h3>كيف يمنع محول CSV إلى SQL أخطاء علامات التنصيص في النصوص؟</h3>
+  <p>تُهرّب كل علامة تنصيص مفردة داخل خلايا النص تلقائياً بمضاعفتها ('') وفق معيار SQL القياسي، وتتحوّل الخلايا الفارغة إلى NULL عند تفعيل الخيار مع تنظيف أسماء الجداول والأعمدة.</p>
+
+  <h3>لماذا يُفضّل استخدام جُمل INSERT المجمّعة متعددة الصفوف؟</h3>
+  <p>تجميع 50 صفاً في جملة INSERT واحدة يقلل بشكل كبير من عدد الطلبات وحمل سجل المعاملات في PostgreSQL وMySQL وSQLite، مما يسرّع إدخال البيانات الضخمة حتى 10 أضعاف.</p>
+
+  <h3>هل تُرسل استعلامات SQL أو جداول CSV الخاصة بشركتي إلى أي خادم؟</h3>
+  <p>أبداً، يعمل منسق SQL ومحول CSV إلى SQL وJSON بالكامل داخل متصفحك دون أي اتصال بخوادم خارجية.</p>
+</section>

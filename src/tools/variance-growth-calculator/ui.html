@@ -1,0 +1,199 @@
+<div class="varg-app" id="varg-app">
+  <div class="varg-print-header">
+    <p class="varg-print-title">{{i18n.printTitle}}</p>
+    <p class="varg-print-meta" id="varg-print-meta">{{i18n.printGen}}</p>
+    <p class="varg-print-inputs" id="varg-print-inputs"></p>
+  </div>
+
+  <div class="varg-toolbar">
+    <div class="varg-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="varg-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="varg-preset-btn is-active" data-varg-preset="rev" aria-pressed="true">{{i18n.presetRev}}</button>
+      <button type="button" class="varg-preset-btn" data-varg-preset="budget" aria-pressed="false">{{i18n.presetBudget}}</button>
+      <button type="button" class="varg-preset-btn" data-varg-preset="cagr" aria-pressed="false">{{i18n.presetCagr}}</button>
+    </div>
+    <div class="varg-toolbar-actions">
+      <button type="button" class="varg-util-btn" id="varg-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="varg-util-btn varg-util-muted" id="varg-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="varg-tabs" role="tablist" aria-label="{{i18n.tabSingle}}">
+    <button type="button" class="varg-tab is-active" role="tab" aria-selected="true" aria-controls="varg-panel-single" id="varg-tab-single" data-varg-tab="single">{{i18n.tabSingle}}</button>
+    <button type="button" class="varg-tab" role="tab" aria-selected="false" aria-controls="varg-panel-cagr" id="varg-tab-cagr" data-varg-tab="cagr">{{i18n.tabCagr}}</button>
+    <button type="button" class="varg-tab" role="tab" aria-selected="false" aria-controls="varg-panel-series" id="varg-tab-series" data-varg-tab="series">{{i18n.tabSeries}}</button>
+  </div>
+
+  <div class="varg-alert" id="varg-alert" role="alert" hidden></div>
+
+  <!-- Shared Currency & Account Mode Bar -->
+  <div class="varg-curr-row">
+    <div class="varg-curr-item">
+      <label for="varg-currency">{{i18n.lblCurrency}}</label>
+      <select id="varg-currency" class="varg-input varg-curr-sel">
+        <option value="USD">{{i18n.currUSD}}</option>
+        <option value="SAR">{{i18n.currSAR}}</option>
+        <option value="AED">{{i18n.currAED}}</option>
+        <option value="JOD">{{i18n.currJOD}}</option>
+        <option value="EGP">{{i18n.currEGP}}</option>
+        <option value="EUR">{{i18n.currEUR}}</option>
+        <option value="GBP">{{i18n.currGBP}}</option>
+      </select>
+    </div>
+    <div class="varg-curr-item">
+      <label for="varg-type">{{i18n.lblMetricType}}</label>
+      <select id="varg-type" class="varg-input varg-type-sel">
+        <option value="rev" selected>{{i18n.typeRev}}</option>
+        <option value="cost">{{i18n.typeCost}}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- TAB 1: BUDGET VS ACTUAL / YOY -->
+  <div class="varg-panel" id="varg-panel-single" role="tabpanel" aria-labelledby="varg-tab-single">
+    <div class="varg-grid">
+      <form class="varg-card varg-form" id="varg-form-single" novalidate>
+        <div class="varg-field">
+          <label for="varg-prior">{{i18n.lblPrior}}</label>
+          <input id="varg-prior" type="number" inputmode="decimal" step="any" value="185000" class="varg-input" dir="ltr">
+        </div>
+        <div class="varg-field">
+          <label for="varg-actual">{{i18n.lblActual}}</label>
+          <input id="varg-actual" type="number" inputmode="decimal" step="any" value="229400" class="varg-input" dir="ltr">
+        </div>
+      </form>
+
+      <div class="varg-results" aria-live="polite">
+        <div class="varg-verdict-row">
+          <span class="varg-status" id="varg-verdict">{{i18n.verdFav}}</span>
+        </div>
+        <div class="varg-kpi-grid">
+          <div class="varg-kpi varg-kpi-featured">
+            <span class="varg-kpi-label">{{i18n.kpiPctVar}}</span>
+            <strong class="varg-kpi-val" id="varg-out-pct" dir="ltr">+24.0%</strong>
+          </div>
+          <div class="varg-kpi">
+            <span class="varg-kpi-label">{{i18n.kpiAbsVar}}</span>
+            <strong class="varg-kpi-val" id="varg-out-abs" dir="ltr">+$44,400.00</strong>
+          </div>
+          <div class="varg-kpi">
+            <span class="varg-kpi-label">{{i18n.kpiMultiple}}</span>
+            <strong class="varg-kpi-val" id="varg-out-mult" dir="ltr">1.24x</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: MULTI-YEAR CAGR -->
+  <div class="varg-panel" id="varg-panel-cagr" role="tabpanel" aria-labelledby="varg-tab-cagr" hidden>
+    <div class="varg-grid">
+      <form class="varg-card varg-form" id="varg-form-cagr" novalidate>
+        <div class="varg-field">
+          <label for="varg-start">{{i18n.lblStartVal}}</label>
+          <input id="varg-start" type="number" inputmode="decimal" min="0.01" step="any" value="120000" class="varg-input" dir="ltr">
+        </div>
+        <div class="varg-field">
+          <label for="varg-end">{{i18n.lblEndVal}}</label>
+          <input id="varg-end" type="number" inputmode="decimal" min="0.01" step="any" value="380000" class="varg-input" dir="ltr">
+        </div>
+        <div class="varg-field">
+          <label for="varg-periods">{{i18n.lblPeriods}}</label>
+          <input id="varg-periods" type="number" inputmode="decimal" min="0.25" max="100" step="0.5" value="5" class="varg-input" dir="ltr">
+        </div>
+      </form>
+
+      <div class="varg-results" aria-live="polite">
+        <div class="varg-kpi-grid varg-kpi-2col">
+          <div class="varg-kpi varg-kpi-featured">
+            <span class="varg-kpi-label">{{i18n.kpiCagr}}</span>
+            <strong class="varg-kpi-val" id="varg-out-cagr" dir="ltr">+25.93%</strong>
+          </div>
+          <div class="varg-kpi">
+            <span class="varg-kpi-label">{{i18n.kpiTotalGrowth}}</span>
+            <strong class="varg-kpi-val" id="varg-out-totg" dir="ltr">+216.7%</strong>
+          </div>
+          <div class="varg-kpi">
+            <span class="varg-kpi-label">{{i18n.kpiEndMult}}</span>
+            <strong class="varg-kpi-val" id="varg-out-cmult" dir="ltr">3.17x</strong>
+          </div>
+          <div class="varg-kpi">
+            <span class="varg-kpi-label">{{i18n.kpiDouble}}</span>
+            <strong class="varg-kpi-val" id="varg-out-double" dir="ltr">3.0 yrs</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: MULTI-PERIOD GROWTH SERIES -->
+  <div class="varg-panel" id="varg-panel-series" role="tabpanel" aria-labelledby="varg-tab-series" hidden>
+    <div class="varg-grid">
+      <form class="varg-card varg-form" id="varg-form-series" novalidate>
+        <div class="varg-field">
+          <div class="varg-ser-head">
+            <label for="varg-series-in">{{i18n.lblSeries}}</label>
+            <div>
+              <button type="button" class="varg-util-btn varg-mini" id="varg-up-csv">{{i18n.btnUploadCsv}}</button>
+              <label for="varg-file-csv" class="sr-only">{{i18n.btnUploadCsv}}</label>
+              <input type="file" id="varg-file-csv" accept=".csv,.tsv,.txt,text/csv,text/plain" class="sr-only">
+            </div>
+          </div>
+          <textarea id="varg-series-in" class="varg-textarea" rows="8" dir="ltr" spellcheck="false"></textarea>
+        </div>
+      </form>
+
+      <div class="varg-results" aria-live="polite">
+        <div class="varg-kpi-grid">
+          <div class="varg-kpi varg-kpi-featured">
+            <span class="varg-kpi-label">{{i18n.kpiSerCagr}}</span>
+            <strong class="varg-kpi-val" id="varg-ser-cagr" dir="ltr">+13.1%</strong>
+          </div>
+          <div class="varg-kpi">
+            <span class="varg-kpi-label">{{i18n.kpiSerAvg}}</span>
+            <strong class="varg-kpi-val" id="varg-ser-avg" dir="ltr">+13.7%</strong>
+          </div>
+          <div class="varg-kpi">
+            <span class="varg-kpi-label">{{i18n.kpiSerCum}}</span>
+            <strong class="varg-kpi-val" id="varg-ser-cum" dir="ltr">+63.9%</strong>
+          </div>
+        </div>
+        <div class="varg-card">
+          <h2 class="varg-subhead">{{i18n.chartTitle}}</h2>
+          <div class="varg-svg-wrap" id="varg-svg-wrap" dir="ltr"></div>
+        </div>
+        <div class="varg-card">
+          <div class="table-scroll">
+            <table class="varg-table">
+              <thead>
+                <tr>
+                  <th scope="col">{{i18n.colPeriod}}</th>
+                  <th scope="col">{{i18n.colValue}}</th>
+                  <th scope="col">{{i18n.colAbsDelta}}</th>
+                  <th scope="col">{{i18n.colPctDelta}}</th>
+                  <th scope="col">{{i18n.colCumGrowth}}</th>
+                </tr>
+              </thead>
+              <tbody id="varg-series-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="varg-export-bar">
+    <div class="varg-export-actions">
+      <button type="button" class="varg-btn-primary" id="varg-copy">{{i18n.btnCopy}}</button>
+      <button type="button" class="varg-btn-secondary" id="varg-csv">{{i18n.btnCsv}}</button>
+      <button type="button" class="varg-btn-secondary" id="varg-print">{{i18n.btnPrint}}</button>
+    </div>
+    <p class="varg-feedback" id="varg-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>

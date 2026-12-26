@@ -1,0 +1,289 @@
+<div class="ablab-app" id="ablab-app">
+  <div class="ablab-print-header">
+    <p class="ablab-print-title">{{i18n.printTitle}}</p>
+    <p class="ablab-print-meta" id="ablab-print-meta">{{i18n.printGen}}</p>
+    <p class="ablab-print-inputs" id="ablab-print-inputs"></p>
+  </div>
+
+  <div class="ablab-toolbar">
+    <div class="ablab-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="ablab-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="ablab-preset-btn is-active" data-ablab-preset="checkout" aria-pressed="true">{{i18n.presetCheckout}}</button>
+      <button type="button" class="ablab-preset-btn" data-ablab-preset="winner" aria-pressed="false">{{i18n.presetWinner}}</button>
+      <button type="button" class="ablab-preset-btn" data-ablab-preset="survey" aria-pressed="false">{{i18n.presetSurvey}}</button>
+    </div>
+    <div class="ablab-toolbar-actions">
+      <button type="button" class="ablab-util-btn" id="ablab-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="ablab-util-btn ablab-util-muted" id="ablab-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 3-Mode Tab Bar with aria-controls & Arrow-Key Support -->
+  <div class="ablab-tabs" role="tablist" aria-label="{{i18n.tabPlanner}}">
+    <button type="button" class="ablab-tab is-active" role="tab" aria-selected="true" aria-controls="ablab-panel-planner" id="ablab-tab-planner" data-ablab-tab="planner">{{i18n.tabPlanner}}</button>
+    <button type="button" class="ablab-tab" role="tab" aria-selected="false" aria-controls="ablab-panel-significance" id="ablab-tab-sig" data-ablab-tab="significance">{{i18n.tabSignificance}}</button>
+    <button type="button" class="ablab-tab" role="tab" aria-selected="false" aria-controls="ablab-panel-survey" id="ablab-tab-survey" data-ablab-tab="survey">{{i18n.tabSurvey}}</button>
+  </div>
+
+  <div class="ablab-alert" id="ablab-alert" role="alert" hidden></div>
+
+  <!-- TAB 1: A/B SAMPLE SIZE & DURATION PLANNER -->
+  <div class="ablab-panel" id="ablab-panel-planner" role="tabpanel" aria-labelledby="ablab-tab-planner">
+    <div class="ablab-grid">
+      <form class="ablab-card ablab-form" id="ablab-form-planner" novalidate>
+        <div class="ablab-fields">
+          <div class="ablab-field">
+            <label for="ablab-baseline">{{i18n.lblBaseline}}</label>
+            <input id="ablab-baseline" type="number" inputmode="decimal" min="0.01" max="99" step="0.1" value="3.5" class="ablab-input" dir="ltr">
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-mde">{{i18n.lblMde}}</label>
+            <input id="ablab-mde" type="number" inputmode="decimal" min="0.1" max="500" step="0.5" value="15" class="ablab-input" dir="ltr">
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-mde-mode">{{i18n.lblMdeMode}}</label>
+            <select id="ablab-mde-mode" class="ablab-input">
+              <option value="relative">{{i18n.mdeRel}}</option>
+              <option value="absolute">{{i18n.mdeAbs}}</option>
+            </select>
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-conf">{{i18n.lblConfidence}}</label>
+            <select id="ablab-conf" class="ablab-input" dir="ltr">
+              <option value="90">90%</option>
+              <option value="95" selected>95%</option>
+              <option value="99">99%</option>
+            </select>
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-power">{{i18n.lblPower}}</label>
+            <select id="ablab-power" class="ablab-input" dir="ltr">
+              <option value="80" selected>80%</option>
+              <option value="85">85%</option>
+              <option value="90">90%</option>
+              <option value="95">95%</option>
+            </select>
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-tails">{{i18n.lblTails}}</label>
+            <select id="ablab-tails" class="ablab-input">
+              <option value="2" selected>{{i18n.tailTwo}}</option>
+              <option value="1">{{i18n.tailOne}}</option>
+            </select>
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-variants">{{i18n.lblVariants}}</label>
+            <input id="ablab-variants" type="number" inputmode="numeric" min="2" max="5" step="1" value="2" class="ablab-input" dir="ltr">
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-daily">{{i18n.lblDailyTraffic}}</label>
+            <input id="ablab-daily" type="number" inputmode="numeric" min="1" step="100" value="3500" class="ablab-input" dir="ltr">
+          </div>
+        </div>
+      </form>
+
+      <div class="ablab-results" aria-live="polite">
+        <div class="ablab-kpi-grid">
+          <div class="ablab-kpi ablab-kpi-featured">
+            <span class="ablab-kpi-label">{{i18n.kpiPerVariant}}</span>
+            <strong class="ablab-kpi-val" id="ablab-out-pervar" dir="ltr">20,622</strong>
+            <span class="ablab-kpi-sub" id="ablab-out-target-rate">{{i18n.kpiTargetRateSub}}: 4.03%</span>
+          </div>
+          <div class="ablab-kpi">
+            <span class="ablab-kpi-label">{{i18n.kpiTotalSample}}</span>
+            <strong class="ablab-kpi-val" id="ablab-out-total" dir="ltr">41,244</strong>
+            <span class="ablab-kpi-sub" id="ablab-out-variants-sub">2</span>
+          </div>
+          <div class="ablab-kpi">
+            <span class="ablab-kpi-label">{{i18n.kpiDuration}}</span>
+            <strong class="ablab-kpi-val" id="ablab-out-days" dir="ltr">12</strong>
+            <span class="ablab-kpi-sub" id="ablab-out-weeks-sub">1.7</span>
+          </div>
+          <div class="ablab-kpi">
+            <span class="ablab-kpi-label">{{i18n.kpiAlphaPower}}</span>
+            <strong class="ablab-kpi-val" id="ablab-out-ap" dir="ltr">α=0.05 / 80%</strong>
+            <span class="ablab-kpi-sub" id="ablab-out-tails-sub">{{i18n.tailTwo}}</span>
+          </div>
+        </div>
+
+        <div class="ablab-card">
+          <h2 class="ablab-subhead">{{i18n.matrixTitle}}</h2>
+          <p class="ablab-subdesc">{{i18n.matrixSub}}</p>
+          <div class="table-scroll">
+            <table class="ablab-table">
+              <thead>
+                <tr>
+                  <th scope="col">{{i18n.colRelLift}}</th>
+                  <th scope="col">{{i18n.colVarRate}}</th>
+                  <th scope="col">{{i18n.colPerVar}}</th>
+                  <th scope="col">{{i18n.colTotal}}</th>
+                  <th scope="col">{{i18n.colDays}}</th>
+                </tr>
+              </thead>
+              <tbody id="ablab-mde-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: LIVE A/B SIGNIFICANCE ANALYZER (Z-TEST + SRM + BAYESIAN) -->
+  <div class="ablab-panel" id="ablab-panel-significance" role="tabpanel" aria-labelledby="ablab-tab-sig" hidden>
+    <div class="ablab-grid">
+      <form class="ablab-card ablab-form" id="ablab-form-sig" novalidate>
+        <div class="ablab-fields">
+          <div class="ablab-field">
+            <label for="ablab-vis-a">{{i18n.lblVisA}}</label>
+            <input id="ablab-vis-a" type="number" inputmode="numeric" min="1" step="1" value="12500" class="ablab-input" dir="ltr">
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-conv-a">{{i18n.lblConvA}}</label>
+            <input id="ablab-conv-a" type="number" inputmode="numeric" min="0" step="1" value="425" class="ablab-input" dir="ltr">
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-vis-b">{{i18n.lblVisB}}</label>
+            <input id="ablab-vis-b" type="number" inputmode="numeric" min="1" step="1" value="12600" class="ablab-input" dir="ltr">
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-conv-b">{{i18n.lblConvB}}</label>
+            <input id="ablab-conv-b" type="number" inputmode="numeric" min="0" step="1" value="498" class="ablab-input" dir="ltr">
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-sig-conf">{{i18n.lblSigConf}}</label>
+            <select id="ablab-sig-conf" class="ablab-input" dir="ltr">
+              <option value="90">90%</option>
+              <option value="95" selected>95%</option>
+              <option value="99">99%</option>
+            </select>
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-sig-tails">{{i18n.lblSigTails}}</label>
+            <select id="ablab-sig-tails" class="ablab-input">
+              <option value="2" selected>{{i18n.tailTwo}}</option>
+              <option value="1">{{i18n.tailOne}}</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <div class="ablab-results" aria-live="polite">
+        <div class="ablab-verdict-row">
+          <span class="ablab-status" id="ablab-sig-verdict">{{i18n.verdictSigWin}}</span>
+        </div>
+
+        <div class="ablab-srm-warn" id="ablab-srm-warn" role="status" hidden></div>
+
+        <div class="ablab-kpi-grid ablab-kpi-3col">
+          <div class="ablab-kpi">
+            <span class="ablab-kpi-label">{{i18n.kpiRateA}}</span>
+            <strong class="ablab-kpi-val" id="ablab-out-ra" dir="ltr">3.40%</strong>
+          </div>
+          <div class="ablab-kpi">
+            <span class="ablab-kpi-label">{{i18n.kpiRateB}}</span>
+            <strong class="ablab-kpi-val" id="ablab-out-rb" dir="ltr">3.95%</strong>
+          </div>
+          <div class="ablab-kpi ablab-kpi-featured">
+            <span class="ablab-kpi-label">{{i18n.kpiRelLift}}</span>
+            <strong class="ablab-kpi-val" id="ablab-out-lift" dir="ltr">+16.2%</strong>
+            <span class="ablab-kpi-sub" id="ablab-out-absdiff">{{i18n.kpiAbsDiffSub}}: +0.55</span>
+          </div>
+          <div class="ablab-kpi">
+            <span class="ablab-kpi-label">{{i18n.kpiPval}}</span>
+            <strong class="ablab-kpi-val" id="ablab-out-pval" dir="ltr">0.0199</strong>
+            <span class="ablab-kpi-sub" id="ablab-out-zscore">{{i18n.kpiZscoreSub}}: 2.33</span>
+          </div>
+          <div class="ablab-kpi">
+            <span class="ablab-kpi-label">{{i18n.kpiCi95}}</span>
+            <strong class="ablab-kpi-val ablab-kpi-sm" id="ablab-out-ci" dir="ltr">[+0.09, +1.02]</strong>
+            <span class="ablab-kpi-sub">{{i18n.kpiCiSub}}</span>
+          </div>
+          <div class="ablab-kpi">
+            <span class="ablab-kpi-label">{{i18n.kpiBayesWin}}</span>
+            <strong class="ablab-kpi-val" id="ablab-out-bayes" dir="ltr">99.0%</strong>
+            <span class="ablab-kpi-sub" id="ablab-out-obspower">{{i18n.kpiObsPower}}: 64.4%</span>
+          </div>
+        </div>
+
+        <div class="ablab-card">
+          <h2 class="ablab-subhead">{{i18n.ciChartTitle}}</h2>
+          <p class="ablab-subdesc">{{i18n.ciChartSub}}</p>
+          <div class="ablab-svg-wrap" id="ablab-ci-chart" dir="ltr"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: SURVEY SAMPLE SIZE (COCHRAN + FINITE POPULATION CORRECTION) -->
+  <div class="ablab-panel" id="ablab-panel-survey" role="tabpanel" aria-labelledby="ablab-tab-survey" hidden>
+    <div class="ablab-grid">
+      <form class="ablab-card ablab-form" id="ablab-form-survey" novalidate>
+        <div class="ablab-fields">
+          <div class="ablab-field">
+            <label for="ablab-pop">{{i18n.lblPop}}</label>
+            <input id="ablab-pop" type="number" inputmode="numeric" min="0" step="100" value="25000" class="ablab-input" dir="ltr">
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-moe">{{i18n.lblMarginErr}}</label>
+            <input id="ablab-moe" type="number" inputmode="decimal" min="0.1" max="49" step="0.5" value="5" class="ablab-input" dir="ltr">
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-surv-conf">{{i18n.lblSurvConf}}</label>
+            <select id="ablab-surv-conf" class="ablab-input" dir="ltr">
+              <option value="90">90%</option>
+              <option value="95" selected>95%</option>
+              <option value="99">99%</option>
+            </select>
+          </div>
+          <div class="ablab-field">
+            <label for="ablab-prop">{{i18n.lblProp}}</label>
+            <input id="ablab-prop" type="number" inputmode="decimal" min="1" max="99" step="1" value="50" class="ablab-input" dir="ltr">
+          </div>
+          <div class="ablab-field ablab-field-full">
+            <label for="ablab-resp">{{i18n.lblRespRate}}</label>
+            <input id="ablab-resp" type="number" inputmode="decimal" min="1" max="100" step="1" value="20" class="ablab-input" dir="ltr">
+          </div>
+        </div>
+      </form>
+
+      <div class="ablab-results" aria-live="polite">
+        <div class="ablab-kpi-grid">
+          <div class="ablab-kpi ablab-kpi-featured">
+            <span class="ablab-kpi-label">{{i18n.kpiSurvSample}}</span>
+            <strong class="ablab-kpi-val" id="ablab-out-surv-n" dir="ltr">379</strong>
+            <span class="ablab-kpi-sub" id="ablab-out-surv-n0">{{i18n.kpiSurvUnadjSub}}: 385</span>
+          </div>
+          <div class="ablab-kpi">
+            <span class="ablab-kpi-label">{{i18n.kpiSurvInvites}}</span>
+            <strong class="ablab-kpi-val" id="ablab-out-surv-inv" dir="ltr">1,895</strong>
+            <span class="ablab-kpi-sub" id="ablab-out-surv-resp">20%</span>
+          </div>
+          <div class="ablab-kpi">
+            <span class="ablab-kpi-label">{{i18n.kpiSurvZ}}</span>
+            <strong class="ablab-kpi-val" id="ablab-out-surv-z" dir="ltr">1.96</strong>
+          </div>
+          <div class="ablab-kpi">
+            <span class="ablab-kpi-label">{{i18n.kpiSurvFpc}}</span>
+            <strong class="ablab-kpi-val" id="ablab-out-surv-cov" dir="ltr">1.52%</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Bar -->
+  <div class="ablab-export-bar">
+    <div class="ablab-export-actions">
+      <button type="button" class="ablab-btn-primary" id="ablab-copy">{{i18n.btnCopy}}</button>
+      <button type="button" class="ablab-btn-secondary" id="ablab-csv">{{i18n.btnCsv}}</button>
+      <button type="button" class="ablab-btn-secondary" id="ablab-print">{{i18n.btnPrint}}</button>
+    </div>
+    <p class="ablab-feedback" id="ablab-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>

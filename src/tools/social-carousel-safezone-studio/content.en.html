@@ -1,0 +1,104 @@
+<section>
+  <h2>How to Use the Carousel Splitter &amp; Reels Safe-Zone Studio</h2>
+  <p>Seamless swipeable carousels earn higher dwell time on Instagram and LinkedIn, while respecting vertical UI overlays prevents captions and brand logos from being buried behind like buttons. Prepare social graphics locally in four steps:</p>
+  <ol>
+    <li><strong>Choose Your Studio Tab:</strong> Open <strong>Seamless Carousel Splitter</strong> to slice panoramic designs, or switch to <strong>Reels / TikTok / Shorts Safe-Zone</strong> to check vertical 9:16 video covers and frames.</li>
+    <li><strong>Upload Artwork or Load a Sample:</strong> Drag and drop your wide banner (or click <strong>Load Sample Artwork</strong>), pick between <strong>2 and 10 slides</strong>, select <strong>4:5 Portrait (1080×1350)</strong>, <strong>1:1 Square</strong>, or <strong>16:9 Wide</strong>, and choose <strong>PNG</strong>, <strong>WebP</strong>, or <strong>JPEG</strong>.</li>
+    <li><strong>Inspect Safe Zones on Vertical Videos:</strong> In Tab 2, toggle between <strong>Instagram Reels</strong>, <strong>TikTok</strong>, <strong>YouTube Shorts</strong>, and <strong>Instagram Story</strong> to verify no text overlaps platform buttons or captions.</li>
+    <li><strong>Export Press-Crisp Assets:</strong> Click <strong>Download All Slides</strong> for numbered carousel cards, or <strong>Download Transparent PNG Safe-Zone Guide</strong> to drop directly into Figma, Photoshop, Premiere, or CapCut.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Seamless Panorama &amp; Vertical Safe-Zone Geometry</h2>
+  <p>Instagram and LinkedIn display carousel slides edge-to-edge with zero gutter gap. Designing one wide master canvas and slicing it along exact pixel boundaries lets typography, charts, and product imagery flow seamlessly across swipes:</p>
+  <div class="formula-box" dir="ltr">
+    Master Panorama Width (px) = Slide Width (1080 px) &times; Number of Slides (2 .. 10)<br>
+    Instagram 4:5 Portrait Master (5 Slides) = 5,400 &times; 1,350 px<br>
+    Vertical Safe Width (px) = 1,080 &minus; Left Margin &minus; Right Action Rail<br>
+    Vertical Safe Height (px) = 1,920 &minus; Top Header Zone &minus; Bottom Caption Zone
+  </div>
+  <p>Because all slicing runs client-side on an offscreen HTML5 Canvas, the splitter crops or scales every slide to exact integer pixel coordinates without re-uploading confidential brand campaigns or introducing server-side compression artifacts.</p>
+</section>
+
+<section>
+  <h2>Worked Real-World Example: 5-Slide Product Launch &amp; Reel Cover</h2>
+  <p>Suppose a creative team designs a 5-slide product reveal carousel for Instagram in high-engagement <strong>4:5 portrait format</strong>. Instead of building five disconnected 1080&times;1350 frames, the designer creates one <strong>5,400 &times; 1,350 px</strong> panoramic board where product photography bridges Slide 1 into Slide 2 and headline arrows cross Slide 3 into Slide 4.</p>
+  <p>Dropping that master file into the Carousel Splitter with <strong>5 slides</strong> and <strong>4:5 Portrait</strong> outputs five pixel-exact <strong>1,080 &times; 1,350 px</strong> PNGs numbered <code>slide-01</code> through <code>slide-05</code> in under a second. Next, switching to the Safe-Zone tab on <strong>TikTok</strong> shows that the safe text box measures <strong>840 &times; 1,230 px</strong> (leaving 230 px top, 460 px bottom, and 180 px right), letting the editor reposition a lower-third subtitle before exporting.</p>
+</section>
+
+<section>
+  <h2>2026 Vertical Platform Safe-Zone Reference Table (1080×1920)</h2>
+  <p>Use these platform-specific clearance rules whenever laying out hooks, subtitles, and brand watermarks for vertical short-form video:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Platform</th>
+          <th scope="col">Top Clearance</th>
+          <th scope="col">Bottom Clearance</th>
+          <th scope="col">Right Rail</th>
+          <th scope="col">Safe Content Area</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Instagram Reels</td>
+          <td dir="ltr">250 px</td>
+          <td dir="ltr">420 px</td>
+          <td dir="ltr">160 px</td>
+          <td dir="ltr">860 &times; 1,250 px</td>
+        </tr>
+        <tr>
+          <td>TikTok</td>
+          <td dir="ltr">230 px</td>
+          <td dir="ltr">460 px</td>
+          <td dir="ltr">180 px</td>
+          <td dir="ltr">840 &times; 1,230 px</td>
+        </tr>
+        <tr>
+          <td>YouTube Shorts</td>
+          <td dir="ltr">260 px</td>
+          <td dir="ltr">440 px</td>
+          <td dir="ltr">170 px</td>
+          <td dir="ltr">850 &times; 1,220 px</td>
+        </tr>
+        <tr>
+          <td>Instagram Story</td>
+          <td dir="ltr">250 px</td>
+          <td dir="ltr">260 px</td>
+          <td dir="ltr">60 px</td>
+          <td dir="ltr">960 &times; 1,410 px</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Social Design Mistakes and Pro Tips</h2>
+  <ul>
+    <li><strong>Splitting Important Faces or Words Across Slide Seams:</strong> Let backgrounds, arrows, and secondary visual props cross slide boundaries, but keep headline letters comfortably inside each 1080 px panel.</li>
+    <li><strong>Designing Once for Reels, TikTok, and Shorts:</strong> If cross-posting the same video everywhere, design inside the strictest combined box (260 px top, 460 px bottom, 180 px right) so captions stay legible on every app.</li>
+    <li><strong>Optimizing Exported Slides &amp; Checking Contrast:</strong> Verify headline legibility on mobile using our <a href="/tools/brand-color-wcag-checker/">WCAG Contrast Checker</a> and shrink heavy PNGs via our <a href="/tools/image-compressor-format-converter/">Private Image Compressor</a> inside the <a href="/graphic-design/">Graphic Design hub</a>.</li>
+  </ul>
+  <p>Your creative assets never leave your browser; see our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>What canvas size should I design for a seamless 5-slide Instagram portrait carousel?</h3>
+  <p>Design a single wide panoramic canvas measuring 5400 × 1350 pixels (5 slides × 1080 px wide by 1350 px tall for 4:5 portrait ratio). Drop it into the Carousel Splitter, choose 5 slides at 4:5, and download five pixel-aligned slices.</p>
+
+  <h3>What is the safest area for text in Instagram Reels, TikTok, and YouTube Shorts?</h3>
+  <p>Keep titles, captions, and logos inside the central safe zone—at least 250 px below the top edge, 420–460 px above the bottom edge (to clear captions and audio bars), and 150–180 px away from the right edge where action buttons sit.</p>
+
+  <h3>Can I download a transparent Safe-Zone PNG overlay for Photoshop, Figma, or CapCut?</h3>
+  <p>Yes. In the Reels &amp; Shorts Safe-Zone tab, pick Instagram Reels, TikTok, YouTube Shorts, or Instagram Story and click Download PNG Safe-Zone Overlay to save a crisp 1080×1920 transparent guide you can place as a top layer.</p>
+
+  <h3>Are my unreleased campaign visuals uploaded to any server?</h3>
+  <p>No. Carousel slicing, canvas cropping, safe-zone previews, and PNG/WebP/JPEG exports execute 100% locally inside your browser with zero server uploads.</p>
+
+  <h3>Does the splitter preserve high resolution without watermarks?</h3>
+  <p>Yes. Every exported slide renders at exact target pixel dimensions (1080×1350, 1080×1080, or 1920×1080) cleanly with zero watermarks or forced sign-ups.</p>
+</section>

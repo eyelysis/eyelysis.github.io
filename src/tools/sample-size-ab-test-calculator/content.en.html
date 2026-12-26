@@ -1,0 +1,107 @@
+<section>
+  <h2>How to Use the Sample Size &amp; A/B Test Calculator</h2>
+  <p>Underpowered A/B tests waste engineering sprints and mislead product teams with false winners. Plan rigorous experiments or validate live results in four steps:</p>
+  <ol>
+    <li><strong>Select Your Workflow Tab or Preset:</strong> Choose <strong>A/B Sample Size Planner</strong> before launch, <strong>Live A/B Significance (Z-Test)</strong> once data arrives, or <strong>Survey Sample Size</strong> for research questionnaires—or click <strong>Load Sample</strong> for instant benchmarks.</li>
+    <li><strong>Configure Experiment Parameters:</strong> Enter your <strong>Baseline Conversion Rate</strong>, <strong>Minimum Detectable Effect (MDE)</strong> (relative % or absolute percentage points), <strong>Confidence Level</strong> (typically 95%), <strong>Statistical Power</strong> (80%+), <strong>Test Type</strong>, and <strong>Daily Eligible Visitors</strong>.</li>
+    <li><strong>Evaluate Runtime or Significance:</strong> Inspect required visitors per variant, total duration in days and weeks, the <strong>MDE Sensitivity</strong> trade-off table, or the live <strong>P-Value</strong> and <strong>Confidence Interval Bar</strong>.</li>
+    <li><strong>Share Stakeholder Reports:</strong> Export clean documentation via <strong>Copy Summary</strong>, <strong>Export CSV</strong>, or <strong>Print / Save PDF</strong>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Statistical Methodology &amp; Exact Formulas</h2>
+  <p>This studio implements industry-standard frequentist normal approximations with Acklam's high-precision inverse normal CDF and Abramowitz–Stegun error-function integration, running 100% locally in JavaScript:</p>
+  <div class="formula-box" dir="ltr">
+    A/B Sample Size / Variant: n = ceil( (Z_{α/t} &times; &radic;(2&times;p&#772;(1&minus;p&#772;)) + Z_{β} &times; &radic;(p1(1&minus;p1) + p2(1&minus;p2)))&sup2; / (p2 &minus; p1)&sup2; )<br>
+    Two-Proportion Z-Score: Z = (pB &minus; pA) / &radic;(p_pool &times; (1 &minus; p_pool) &times; (1/nA + 1/nB))<br>
+    Two-Tailed P-Value: p = 2 &times; (1 &minus; &Phi;(|Z|))<br>
+    Confidence Interval: (pB &minus; pA) &plusmn; Z_{α/2} &times; &radic;(pA(1&minus;pA)/nA + pB(1&minus;pB)/nB)<br>
+    Cochran Survey Sample: n0 = (Z&sup2; &times; p(1&minus;p)) / e&sup2;  |  Finite Pop: n = ceil(n0 / (1 + (n0 &minus; 1) / N))
+  </div>
+  <p>Balancing <strong>Type I error (&alpha; = 0.05)</strong> and <strong>Type II error (&beta; = 0.20, 80% power)</strong> keeps false positives low while ensuring genuine lifts are not dismissed prematurely. In survey mode, multiplying the adjusted Cochran sample by <code>1 / Response Rate</code> reveals the exact number of invitations needed to hit your margin of error.</p>
+</section>
+
+<section>
+  <h2>Worked Real-World Example: Checkout Redesign Test</h2>
+  <p>Suppose an e-commerce store currently converts <strong>3.50%</strong> of checkout visitors and receives <strong>3,500 daily eligible visitors</strong>. The product team wants to detect at least a <strong>15% relative lift</strong> (raising conversion to <strong>4.03%</strong>) with <strong>95% confidence</strong>, <strong>80% statistical power</strong>, and a two-tailed test across two variants.</p>
+  <p>The planner calculates <strong>20,622 visitors per variant</strong>—<strong>41,244 total visitors</strong>—requiring approximately <strong>12 days</strong> (1.7 weeks, best rounded up to 2 full weeks to keep weekday-to-weekend ratios balanced). If management wants to detect a smaller 5% lift instead, the MDE sensitivity matrix immediately warns that sample size jumps to nearly 177,290 per variant (~102 days), helping teams prioritize higher-impact hypotheses.</p>
+  <p>Later, in the Live Z-Test tab, comparing Control A (<strong>425 / 12,500 = 3.40%</strong>) against Variant B (<strong>498 / 12,600 = 3.95%</strong>) returns a <strong>+16.2% relative lift</strong> (<strong>+0.55 pp</strong>), <strong>Z = 2.33</strong>, <strong>p = 0.0199</strong>, and a 95% confidence interval of <strong>[+0.09, +1.02] pp</strong>—clearing statistical significance cleanly.</p>
+</section>
+
+<section>
+  <h2>Experiment Confidence &amp; Power Reference Matrix</h2>
+  <p>Use these practical statistical defaults when selecting thresholds for marketing, product, and UX research experiments:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Experiment Context</th>
+          <th scope="col">Confidence (1 &minus; &alpha;)</th>
+          <th scope="col">Power (1 &minus; &beta;)</th>
+          <th scope="col">Test Type</th>
+          <th scope="col">Typical Target MDE</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>High-Volume Landing Page Copy</td>
+          <td dir="ltr">95%</td>
+          <td dir="ltr">80%</td>
+          <td>Two-Tailed</td>
+          <td dir="ltr">10% &ndash; 15% relative</td>
+        </tr>
+        <tr>
+          <td>Checkout / Pricing Flow Change</td>
+          <td dir="ltr">95% &ndash; 99%</td>
+          <td dir="ltr">85% &ndash; 90%</td>
+          <td>Two-Tailed</td>
+          <td dir="ltr">5% &ndash; 10% relative</td>
+        </tr>
+        <tr>
+          <td>Paid Ad Creative Rapid Screening</td>
+          <td dir="ltr">90%</td>
+          <td dir="ltr">80%</td>
+          <td>Two-Tailed</td>
+          <td dir="ltr">15% &ndash; 25% relative</td>
+        </tr>
+        <tr>
+          <td>Customer Satisfaction Survey</td>
+          <td dir="ltr">95% (&plusmn;5% MoE)</td>
+          <td dir="ltr">N/A (Cochran)</td>
+          <td>Proportion 50%</td>
+          <td dir="ltr">385 unadjusted responses</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Common A/B Testing Pitfalls and Pro Tips</h2>
+  <ul>
+    <li><strong>Avoiding the Peeking Trap:</strong> Checking significance every morning and calling a winner early can double or triple your real false-positive rate. Lock sample size before launch.</li>
+    <li><strong>Running Full 7-Day Cycles:</strong> Shopper intent differs sharply between Monday and Saturday. Even when required traffic arrives in 10 days, run a full 14-day cycle.</li>
+    <li><strong>Testing High-Leverage Hypotheses First:</strong> Low-traffic sites cannot practically detect 3% lifts. Use the MDE sensitivity table to confirm your traffic supports meaningful experiments.</li>
+    <li><strong>Connecting Statistical Lift to Revenue Profit:</strong> Once Variant B wins, quantify its financial return using our <a href="/tools/roas-ad-profit-calculator/">ROAS &amp; Ad Profit Calculator</a> and <a href="/tools/profit-margin-breakeven-calculator/">Profit Margin &amp; Break-Even Calculator</a>, or browse <a href="/data-analytics/">Data Analytics tools</a>.</li>
+  </ul>
+  <p>Results are statistical planning estimates; review our <a href="/disclaimer/">Disclaimer</a> for scope notes.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>What is Minimum Detectable Effect (MDE) in A/B testing?</h3>
+  <p>Minimum Detectable Effect is the smallest relative or absolute lift over your baseline conversion rate that your experiment is powered to detect reliably. Smaller MDE targets require dramatically larger sample sizes because subtle differences are harder to separate from random noise.</p>
+
+  <h3>Should I use a two-tailed or one-tailed A/B significance test?</h3>
+  <p>Use a two-tailed test as your default in business experiments because it detects both positive lifts and unexpected regressions with equal rigor. One-tailed tests reduce sample requirements slightly but risk missing harmful changes.</p>
+
+  <h3>Why should I avoid stopping an A/B test early once p &lt; 0.05?</h3>
+  <p>Peeking at results daily and stopping the moment significance flashes inflates your false-positive rate far above 5%. Commit to your planned sample size and run full weekly cycles to capture weekday and weekend behavior fairly.</p>
+
+  <h3>How does finite population correction affect survey sample size?</h3>
+  <p>When surveying a small known audience (such as 2,000 enterprise customers), Cochran's finite population correction reduces the required sample size because each response represents a meaningful share of the total group.</p>
+
+  <h3>Does this statistical calculator upload my experiment data?</h3>
+  <p>No. Every Z-test, p-value, confidence interval, sample-size calculation, and CSV export executes 100% locally inside your browser using JavaScript.</p>
+</section>

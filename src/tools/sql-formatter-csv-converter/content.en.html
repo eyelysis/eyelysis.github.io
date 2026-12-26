@@ -1,0 +1,107 @@
+<section>
+  <h2>How to Use the SQL Formatter &amp; CSV-to-SQL Converter</h2>
+  <p>Unformatted one-line SQL queries slow down peer code reviews, while hand-writing <code>CREATE TABLE</code> and <code>INSERT</code> statements from spreadsheets introduces quoting typos. Clean queries or convert tables locally in four steps:</p>
+  <ol>
+    <li><strong>Select Your Mode or Sample:</strong> Choose <strong>SQL Formatter &amp; Minifier</strong> to beautify queries, or switch to <strong>CSV to SQL &amp; JSON Converter</strong> to turn tabular data into database scripts, or click <strong>Load Sample</strong>.</li>
+    <li><strong>Configure Formatting Rules:</strong> In formatter mode, select <strong>UPPERCASE</strong> or <strong>lowercase</strong> keywords, choose <strong>2 Spaces</strong>, <strong>4 Spaces</strong>, or <strong>Tab</strong> indentation, and click <strong>Format / Beautify</strong> or <strong>Minify</strong>.</li>
+    <li><strong>Customize Dialect &amp; DDL Generation:</strong> In converter mode, enter your <strong>SQL Table Name</strong>, select <strong>PostgreSQL</strong>, <strong>MySQL</strong>, <strong>SQL Server</strong>, or <strong>SQLite</strong>, and toggle <strong>CREATE TABLE</strong>, <strong>Batch Multi-Row INSERT</strong>, or <strong>SQL NULL</strong> handling.</li>
+    <li><strong>Copy or Download:</strong> Click <strong>Copy Output</strong> or <strong>Download File</strong> to save a clean <code>.sql</code> or <code>.json</code> script.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>SQL Tokenization &amp; Automatic Type Inference Rules</h2>
+  <p>Naive find-and-replace formatters corrupt string values when a customer comment contains words like "select" or "from". This utility runs a dedicated lexical tokenizer that separates SQL keywords from quoted literals and comments before indenting clauses, while CSV conversion infers strict column types automatically:</p>
+  <div class="formula-box" dir="ltr">
+    PostgreSQL / ANSI Identifier: "column_name"<br>
+    MySQL / MariaDB Identifier: `column_name`<br>
+    SQL Server T-SQL Identifier: [column_name]<br>
+    Safe String Literal Escaping: O'Connor  --&gt;  'O''Connor'<br>
+    Type Inference Precedence: BOOLEAN/BIT &rarr; INTEGER &rarr; DECIMAL(12,2) &rarr; DATE (YYYY-MM-DD) &rarr; VARCHAR(255)
+  </div>
+  <p>Batching 50 tuples per <code>INSERT INTO</code> statement follows best practices across relational engines, minimizing transaction commit overhead while keeping generated scripts human-readable for Git pull requests and database migrations.</p>
+</section>
+
+<section>
+  <h2>Worked Real-World Example: Turning Order CSVs Into PostgreSQL Scripts</h2>
+  <p>Suppose an analytics team exports 4 rows of order data containing integer IDs (<code>1001</code>), a customer name with an apostrophe (<code>Omar O'Connor</code>), a boolean payment flag (<code>true/false</code>), decimal totals (<code>125.50</code>), ISO dates (<code>2026-11-01</code>), and one blank country cell.</p>
+  <p>Selecting <strong>PostgreSQL / ANSI</strong> with <strong>CREATE TABLE</strong>, <strong>Batch Multi-Row INSERT</strong>, and <strong>SQL NULL</strong> enabled immediately generates a typed <code>CREATE TABLE "ecommerce_orders"</code> statement with <code>INTEGER</code>, <code>VARCHAR(255)</code>, <code>BOOLEAN</code>, <code>DECIMAL(12,2)</code>, and <code>DATE</code> columns. In the batched <code>INSERT</code> block, <code>Omar O'Connor</code> is safely escaped to <code>'Omar O''Connor'</code> and the missing country becomes unquoted <code>NULL</code>—executing cleanly on the very first run.</p>
+</section>
+
+<section>
+  <h2>SQL Dialect Quoting &amp; Data Type Reference Matrix</h2>
+  <p>Different database engines enforce different identifier delimiters and boolean types. Reference this comparison table when migrating scripts across stacks:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">SQL Dialect</th>
+          <th scope="col">Identifier Quotes</th>
+          <th scope="col">Boolean Type</th>
+          <th scope="col">String Quote Escape</th>
+          <th scope="col">Multi-Row INSERT</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>PostgreSQL / ANSI</td>
+          <td dir="ltr">"table_name"</td>
+          <td dir="ltr">BOOLEAN (TRUE/FALSE)</td>
+          <td dir="ltr">'' (doubled)</td>
+          <td>Supported</td>
+        </tr>
+        <tr>
+          <td>MySQL / MariaDB</td>
+          <td dir="ltr">`table_name`</td>
+          <td dir="ltr">BOOLEAN / TINYINT(1)</td>
+          <td dir="ltr">'' (doubled)</td>
+          <td>Supported</td>
+        </tr>
+        <tr>
+          <td>SQL Server (T-SQL)</td>
+          <td dir="ltr">[table_name]</td>
+          <td dir="ltr">BIT (1 / 0)</td>
+          <td dir="ltr">'' (doubled)</td>
+          <td>Up to 1,000 rows</td>
+        </tr>
+        <tr>
+          <td>SQLite</td>
+          <td dir="ltr">"table_name"</td>
+          <td dir="ltr">BOOLEAN / INTEGER</td>
+          <td dir="ltr">'' (doubled)</td>
+          <td>Supported</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Common SQL &amp; Migration Mistakes and Pro Tips</h2>
+  <ul>
+    <li><strong>Cleaning Dirty CSVs Before Generating SQL:</strong> Currency symbols like <code>$125.50</code> or placeholder strings like <code>N/A</code> force columns to fall back to <code>VARCHAR</code> instead of <code>DECIMAL</code>. Run your file through our <a href="/tools/csv-cleaner-auditor/">CSV Data Cleaner &amp; Quality Auditor</a> first.</li>
+    <li><strong>Pasting Confidential Production Schemas Into Server-Based Formatters:</strong> Keep proprietary table names, API keys, and customer rows strictly off external web servers by running formatting and conversion inside browser-local utilities.</li>
+    <li><strong>Reviewing Inferred Column Lengths Before Production Migrations:</strong> Automatic type inference defaults text columns to <code>VARCHAR(255)</code> and decimals to <code>DECIMAL(12,2)</code> for rapid prototyping; before deploying permanent production tables, review primary keys, indexes, and long description columns that may require <code>TEXT</code>.</li>
+    <li><strong>Using Minified SQL Only for Embedded Logs:</strong> Keep human-readable formatted SQL inside Git repositories and analytics dashboards, reserving one-line minified output strictly for compact CLI flags or log payload inspection.</li>
+    <li><strong>Testing Analytical Queries on Real Metrics:</strong> Pair formatted marketing queries with our <a href="/tools/roas-ad-profit-calculator/">ROAS Calculator</a> and <a href="/tools/sample-size-ab-test-calculator/">A/B Test Significance Calculator</a> inside our <a href="/data-analytics/">Data Analytics hub</a>.</li>
+  </ul>
+  <p>All parsing and formatting runs locally; see our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/disclaimer/">Disclaimer</a>.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>Which SQL dialects are supported by the formatter and CSV converter?</h3>
+  <p>The studio supports Standard ANSI SQL, PostgreSQL (double-quoted identifiers), MySQL (backtick identifiers), SQL Server T-SQL (square brackets), and SQLite, automatically adjusting identifier quoting and column types.</p>
+
+  <h3>Does the SQL formatter modify text inside string literals or comments?</h3>
+  <p>No. The tokenizer isolates single-quoted string literals, quoted column identifiers, single-line (--) comments, and block (/* ... */) comments so keyword capitalization and line breaks never alter your actual query values.</p>
+
+  <h3>How does CSV-to-SQL prevent broken quotes or syntax errors?</h3>
+  <p>Every single quote inside a CSV text cell is automatically escaped by doubling it ('' per ANSI SQL), empty cells convert cleanly to SQL NULL when enabled, and table/column names are sanitized for safe execution.</p>
+
+  <h3>Why should I use Multi-Row Batch INSERT statements instead of single-row inserts?</h3>
+  <p>Batching 50 rows per INSERT statement drastically cuts network round-trips and transaction log overhead in PostgreSQL, MySQL, and SQLite, loading large datasets up to 10x faster than individual statements.</p>
+
+  <h3>Are my SQL queries or CSV tables ever sent to a remote API?</h3>
+  <p>Never. Both the SQL tokenizer/formatter and the CSV-to-SQL/JSON generator run 100% client-side inside your browser with zero server calls.</p>
+</section>

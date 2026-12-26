@@ -1,0 +1,127 @@
+<div class="sqlx-app" id="sqlx-app">
+  <div class="sqlx-toolbar">
+    <div class="sqlx-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="sqlx-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="sqlx-preset-btn is-active" data-sqlx-preset="sql" aria-pressed="true">{{i18n.presetSql}}</button>
+      <button type="button" class="sqlx-preset-btn" data-sqlx-preset="csv" aria-pressed="false">{{i18n.presetCsv}}</button>
+    </div>
+    <div class="sqlx-toolbar-actions">
+      <button type="button" class="sqlx-util-btn" id="sqlx-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="sqlx-util-btn sqlx-util-muted" id="sqlx-clear">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="sqlx-tabs" role="tablist" aria-label="{{i18n.tabFormat}}">
+    <button type="button" class="sqlx-tab is-active" role="tab" aria-selected="true" aria-controls="sqlx-panel-format" id="sqlx-tab-format" data-sqlx-tab="format">{{i18n.tabFormat}}</button>
+    <button type="button" class="sqlx-tab" role="tab" aria-selected="false" aria-controls="sqlx-panel-csvsql" id="sqlx-tab-csvsql" data-sqlx-tab="csvsql">{{i18n.tabCsvSql}}</button>
+  </div>
+
+  <div class="sqlx-alert" id="sqlx-alert" role="alert" hidden></div>
+
+  <!-- TAB 1: SQL FORMATTER & MINIFIER -->
+  <div class="sqlx-panel" id="sqlx-panel-format" role="tabpanel" aria-labelledby="sqlx-tab-format">
+    <div class="sqlx-controls">
+      <div class="sqlx-field">
+        <label for="sqlx-case">{{i18n.lblCase}}</label>
+        <select id="sqlx-case" class="sqlx-input">
+          <option value="upper" selected>{{i18n.caseUpper}}</option>
+          <option value="lower">{{i18n.caseLower}}</option>
+        </select>
+      </div>
+      <div class="sqlx-field">
+        <label for="sqlx-indent">{{i18n.lblIndent}}</label>
+        <select id="sqlx-indent" class="sqlx-input">
+          <option value="2" selected>{{i18n.ind2}}</option>
+          <option value="4">{{i18n.ind4}}</option>
+          <option value="tab">{{i18n.indTab}}</option>
+        </select>
+      </div>
+      <div class="sqlx-mode-btns" role="group" aria-label="{{i18n.tabFormat}}">
+        <button type="button" class="sqlx-mode-btn is-active" id="sqlx-do-beautify" aria-pressed="true">{{i18n.btnBeautify}}</button>
+        <button type="button" class="sqlx-mode-btn" id="sqlx-do-minify" aria-pressed="false">{{i18n.btnMinify}}</button>
+      </div>
+    </div>
+
+    <div class="sqlx-editor-grid">
+      <div class="sqlx-card">
+        <label for="sqlx-sql-in" class="sqlx-label">{{i18n.lblSqlIn}}</label>
+        <textarea id="sqlx-sql-in" class="sqlx-code" rows="12" dir="ltr" spellcheck="false"></textarea>
+      </div>
+      <div class="sqlx-card">
+        <label for="sqlx-sql-out" class="sqlx-label">{{i18n.lblSqlOut}}</label>
+        <textarea id="sqlx-sql-out" class="sqlx-code" rows="12" dir="ltr" readonly spellcheck="false"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CSV TO SQL & JSON CONVERTER -->
+  <div class="sqlx-panel" id="sqlx-panel-csvsql" role="tabpanel" aria-labelledby="sqlx-tab-csvsql" hidden>
+    <div class="sqlx-controls">
+      <div class="sqlx-field" id="sqlx-table-field">
+        <label for="sqlx-table">{{i18n.lblTable}}</label>
+        <input id="sqlx-table" type="text" value="ecommerce_orders" class="sqlx-input" dir="ltr" spellcheck="false">
+      </div>
+      <div class="sqlx-field" id="sqlx-dialect-field">
+        <label for="sqlx-dialect">{{i18n.lblDialect}}</label>
+        <select id="sqlx-dialect" class="sqlx-input" dir="ltr">
+          <option value="postgres" selected>PostgreSQL / ANSI</option>
+          <option value="mysql">MySQL / MariaDB</option>
+          <option value="mssql">SQL Server (T-SQL)</option>
+          <option value="sqlite">SQLite</option>
+        </select>
+      </div>
+      <div class="sqlx-field">
+        <label for="sqlx-outfmt">{{i18n.lblOutFmt}}</label>
+        <select id="sqlx-outfmt" class="sqlx-input">
+          <option value="sql" selected>{{i18n.fmtSql}}</option>
+          <option value="json">{{i18n.fmtJson}}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sqlx-checks">
+      <label class="sqlx-check" id="sqlx-create-wrap" for="sqlx-opt-create"><input type="checkbox" id="sqlx-opt-create" checked><span>{{i18n.optCreate}}</span></label>
+      <label class="sqlx-check" id="sqlx-batch-wrap" for="sqlx-opt-batch"><input type="checkbox" id="sqlx-opt-batch" checked><span>{{i18n.optBatch}}</span></label>
+      <label class="sqlx-check" for="sqlx-opt-null"><input type="checkbox" id="sqlx-opt-null" checked><span>{{i18n.optNull}}</span></label>
+    </div>
+
+    <div class="sqlx-editor-grid">
+      <div class="sqlx-card">
+        <div class="sqlx-card-head">
+          <label for="sqlx-csv-in" class="sqlx-label">{{i18n.lblCsvIn}}</label>
+          <div>
+            <button type="button" class="sqlx-util-btn sqlx-upload-mini" id="sqlx-csv-upload">{{i18n.btnUploadCsv}}</button>
+            <label for="sqlx-csv-file" class="sr-only">{{i18n.btnUploadCsv}}</label>
+            <input type="file" id="sqlx-csv-file" accept=".csv,.tsv,.txt,text/csv,text/plain" class="sr-only">
+          </div>
+        </div>
+        <textarea id="sqlx-csv-in" class="sqlx-code" rows="10" dir="ltr" spellcheck="false"></textarea>
+      </div>
+      <div class="sqlx-card">
+        <label for="sqlx-conv-out" class="sqlx-label">{{i18n.lblConvOut}}</label>
+        <textarea id="sqlx-conv-out" class="sqlx-code" rows="10" dir="ltr" readonly spellcheck="false"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats & Export Bar -->
+  <div class="sqlx-stats" aria-live="polite">
+    <div class="sqlx-stat"><span>{{i18n.statStmts}}</span><strong id="sqlx-st-stmts" dir="ltr">0</strong></div>
+    <div class="sqlx-stat"><span>{{i18n.statLines}}</span><strong id="sqlx-st-lines" dir="ltr">0</strong></div>
+    <div class="sqlx-stat"><span>{{i18n.statChars}}</span><strong id="sqlx-st-chars" dir="ltr">0</strong></div>
+  </div>
+
+  <div class="sqlx-export-bar">
+    <div class="sqlx-export-actions">
+      <button type="button" class="sqlx-btn-primary" id="sqlx-copy">{{i18n.btnCopy}}</button>
+      <button type="button" class="sqlx-btn-secondary" id="sqlx-download">{{i18n.btnDownload}}</button>
+    </div>
+    <p class="sqlx-feedback" id="sqlx-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>

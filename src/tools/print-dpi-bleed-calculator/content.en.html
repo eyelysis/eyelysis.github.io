@@ -1,0 +1,113 @@
+<section>
+  <h2>How to Use the Print Size, DPI &amp; Bleed Calculator</h2>
+  <p>Sending a low-resolution file or forgetting bleed margins is the fastest way to ruin an expensive print run. Generate press-ready dimensions and vector guides in four steps:</p>
+  <ol>
+    <li><strong>Pick a Format Preset or Unit:</strong> Click <strong>Business Card</strong>, <strong>A4 Flyer</strong>, <strong>A2 Poster</strong>, or <strong>Roll-Up Banner</strong>, or choose millimeters, centimeters, or inches to enter custom <strong>Trim Width</strong> and <strong>Trim Height</strong>.</li>
+    <li><strong>Set Bleed, Safe Zone &amp; DPI:</strong> Keep the standard <strong>3 mm bleed</strong> and <strong>5 mm safe zone</strong> for offset sheets, then choose <strong>300 DPI</strong> for close-reading items or <strong>100–150 DPI</strong> for large signage.</li>
+    <li><strong>Verify Existing Photo Sharpness (Optional):</strong> Enter your photo's pixel width and height to calculate effective print DPI and maximum sharp print size at 300 DPI.</li>
+    <li><strong>Export Pre-Press Guides:</strong> Click <strong>Download SVG Template</strong> for Illustrator or Figma, <strong>Copy Spec Sheet</strong>, <strong>Export CSV Specs</strong>, or <strong>Print / Save PDF</strong>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Pre-Press Mathematics: Converting Physical Units to Pixels</h2>
+  <p>Digital canvases measure pixels while print houses measure millimeters or inches. Dots Per Inch (DPI)—technically Pixels Per Inch (PPI) in your design file—bridges the two worlds by setting how densely pixels pack onto physical paper:</p>
+  <div class="formula-box" dir="ltr">
+    Bleed Canvas Width (mm) = Trim Width + (2 &times; Bleed Margin)<br>
+    Safe Zone Width (mm) = Trim Width &minus; (2 &times; Safe Margin)<br>
+    Required Pixels = round( (Dimension_mm / 25.4) &times; Target_DPI )<br>
+    Effective Image DPI = min( Image_Width_px / (Bleed_Width_mm / 25.4), Image_Height_px / (Bleed_Height_mm / 25.4) )<br>
+    Uncompressed CMYK File Size (MB) = (Width_px &times; Height_px &times; 4 bytes) / 1,048,576
+  </div>
+  <p>Always multiply bleed and safe margins by <strong>2</strong> because margins apply to both left and right edges (and top and bottom edges). Exporting your raster artboard at exact bleed pixel dimensions guarantees your design fills the press sheet cleanly without accidental upscaling by the printer.</p>
+</section>
+
+<section>
+  <h2>Worked Real-World Example: A4 Marketing Flyer</h2>
+  <p>Suppose a brand is printing an <strong>A4 flyer (210 &times; 297 mm)</strong> at <strong>300 DPI</strong> with a standard <strong>3 mm bleed</strong> on every side and a <strong>5 mm safe zone</strong> for copy and logos.</p>
+  <p>Adding 6 mm (3 mm &times; 2) to both axes expands the full artboard to <strong>216.0 &times; 303.0 mm</strong>. Dividing by 25.4 mm/inch and multiplying by 300 DPI gives an exact press canvas of <strong>2,551 &times; 3,579 pixels</strong> (<strong>9.13 megapixels</strong>, roughly <strong>34.8 MB</strong> uncompressed in 8-bit CMYK). Meanwhile, the final cut area measures <strong>2,480 &times; 3,508 pixels</strong>, and all body copy stays comfortably inside the <strong>200.0 &times; 287.0 mm</strong> safe box (2,362 &times; 3,390 px).</p>
+  <p>If a client supplies a 1200 &times; 1680 px photo for the cover, entering those dimensions into the photo checker immediately flags <strong>141 Effective DPI</strong>—showing the photo must be reshot or scaled down rather than stretched across the full A4 page.</p>
+</section>
+
+<section>
+  <h2>Standard Print Formats, Viewing Distance &amp; DPI Matrix</h2>
+  <p>Match your project's physical viewing distance to the right DPI target and bleed allowance so files stay sharp without bloated gigabyte exports:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Print Format</th>
+          <th scope="col">Trim Size</th>
+          <th scope="col">Standard Bleed</th>
+          <th scope="col">Recommended DPI</th>
+          <th scope="col">Full Bleed Canvas (px)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Business Card (ISO)</td>
+          <td dir="ltr">90 &times; 50 mm</td>
+          <td dir="ltr">3 mm</td>
+          <td dir="ltr">300 DPI</td>
+          <td dir="ltr">1,134 &times; 661 px</td>
+        </tr>
+        <tr>
+          <td>A5 Flyer / Leaflet</td>
+          <td dir="ltr">148 &times; 210 mm</td>
+          <td dir="ltr">3 mm</td>
+          <td dir="ltr">300 DPI</td>
+          <td dir="ltr">1,819 &times; 2,551 px</td>
+        </tr>
+        <tr>
+          <td>A4 Brochure / Magazine</td>
+          <td dir="ltr">210 &times; 297 mm</td>
+          <td dir="ltr">3 mm</td>
+          <td dir="ltr">300 DPI</td>
+          <td dir="ltr">2,551 &times; 3,579 px</td>
+        </tr>
+        <tr>
+          <td>A2 Wall Poster</td>
+          <td dir="ltr">420 &times; 594 mm</td>
+          <td dir="ltr">5 mm</td>
+          <td dir="ltr">150 DPI</td>
+          <td dir="ltr">2,539 &times; 3,567 px</td>
+        </tr>
+        <tr>
+          <td>Roll-Up Trade Banner</td>
+          <td dir="ltr">85 &times; 200 cm</td>
+          <td dir="ltr">1 cm</td>
+          <td dir="ltr">100 DPI</td>
+          <td dir="ltr">3,425 &times; 7,953 px</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Common Pre-Press Mistakes and Pro Tips</h2>
+  <ul>
+    <li><strong>Designing Large Banners at 300 DPI:</strong> A 3-meter exhibition backdrop at 300 DPI exceeds 35,000 pixels and crashes design apps unnecessarily. Drop to 100–150 DPI for standing-distance banners.</li>
+    <li><strong>Placing Thin Borders Right on the Trim Line:</strong> Even a 1 mm cutter shift makes tight outer frames look lopsided. Keep decorative borders at least 5–6 mm inside the trim edge.</li>
+    <li><strong>Confusing Web Compression With Print Masters:</strong> Keep high-res print masters uncompressed, and use our <a href="/tools/image-compressor-format-converter/">Private Image Compressor</a> only for digital previews, alongside our <a href="/tools/brand-color-wcag-checker/">Brand Color &amp; WCAG Checker</a> and <a href="/graphic-design/">Graphic Design hub</a>.</li>
+  </ul>
+  <p>Always verify final press dielines and ICC color profiles with your print house; see our <a href="/disclaimer/">Disclaimer</a>.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>Why do printers require 3 mm (0.125 in) bleed around designs?</h3>
+  <p>Industrial guillotines can shift by 0.5 to 1.5 mm while trimming stacked sheets. Extending backgrounds 3 mm past the trim edge ensures no thin white paper slivers appear along the finished border.</p>
+
+  <h3>Is 300 DPI always required for every print project?</h3>
+  <p>300 DPI is the gold standard for close-viewing items like business cards, flyers, brochures, and books. Large-format prints viewed from 1 to 5 meters—such as roll-up banners and billboards—print cleanly at 100 to 150 DPI or even 30 to 72 DPI.</p>
+
+  <h3>What is the difference between Trim Size, Bleed Size, and Safe Zone?</h3>
+  <p>Trim Size is the final cut document dimension. Bleed Size adds extra outer margin (usually 3 mm per side) that gets trimmed away. Safe Zone sits inside the trim line (typically 5 mm) to protect text and logos from accidental clipping.</p>
+
+  <h3>How do I know if my existing photo has enough pixels for printing?</h3>
+  <p>Enter your photo's pixel width and height in the Image DPI Check section. The calculator computes effective DPI across your target trim dimensions and grades print sharpness automatically.</p>
+
+  <h3>Can I open the downloaded SVG blueprint in Illustrator or Figma?</h3>
+  <p>Yes. The exported SVG template uses exact physical millimeter dimensions with clearly separated Bleed, Trim, and Safe Zone vector guides ready to import into Adobe Illustrator, InDesign, Affinity Designer, or Figma.</p>
+</section>

@@ -1,0 +1,106 @@
+<section>
+  <h2>How to Use the Typography Scale &amp; CSS clamp() Calculator</h2>
+  <p>Picking heading font sizes by eye leads to inconsistent visual hierarchy across mobile and desktop screens. Generate a mathematically harmonious, fluid typography system in four steps:</p>
+  <ol>
+    <li><strong>Pick a Scale Preset or Ratio:</strong> Click <strong>Editorial (1.250 Major 3rd)</strong>, <strong>Golden Ratio (1.618)</strong>, <strong>Compact SaaS UI (1.125)</strong>, or <strong>Arabic Web (1.200)</strong>, or pick any musical interval from 1.067 to 1.618 or a custom ratio.</li>
+    <li><strong>Configure Base Size &amp; Fluid Viewports:</strong> Set your <strong>Base Body Size</strong> (typically 16px), <strong>Root HTML Size</strong> (16px), <strong>Mobile / Desktop Viewports</strong> (375px &rarr; 1440px), and <strong>Mobile Heading Scale Factor</strong>.</li>
+    <li><strong>Test Real Copy Live:</strong> Type your own brand headline into <strong>Live Preview Specimen Text</strong> to verify H1–H6 rhythm, line-height balance, and visual contrast immediately.</li>
+    <li><strong>Export Design Tokens:</strong> Click <strong>Copy Fluid CSS (:root)</strong> for responsive <code>clamp()</code> tokens, <strong>Copy Static CSS (rem)</strong>, <strong>Copy JSON Tokens</strong>, <strong>Export CSV</strong>, or <strong>Print / Save PDF</strong>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Modular Scale &amp; Fluid CSS clamp() Mathematics</h2>
+  <p>A modular type scale generates every heading step by multiplying the base body size by powers of a single harmonic ratio, while fluid CSS <code>clamp()</code> interpolates linearly between mobile and desktop breakpoints:</p>
+  <div class="formula-box" dir="ltr">
+    Step Size (px) = Base_Size &times; (Ratio ^ Step_Exponent)   [H1 = +5 .. Body = 0 .. Caption = &minus;2]<br>
+    REM Value = Step_Size_px / Root_HTML_px<br>
+    Fluid Slope (vw) = ((Max_px &minus; Min_px) / (Max_Viewport &minus; Min_Viewport)) &times; 100<br>
+    Fluid Intercept (rem) = (Min_px &minus; Slope &times; Min_Viewport) / Root_HTML_px<br>
+    CSS Output: clamp(Min_rem, Intercept_rem + Slope_vw, Max_rem)
+  </div>
+  <p>Expressing the preferred middle argument as <code>rem + vw</code> instead of pure <code>vw</code> guarantees compliance with WCAG 1.4.4 Resize Text—users who zoom their browser to 200% still get properly enlarged typography.</p>
+</section>
+
+<section>
+  <h2>Worked Real-World Example: Editorial 1.250 Major Third System</h2>
+  <p>Starting from a <strong>16px base body</strong> (1.000rem) with a <strong>1.250 Major Third ratio</strong> and a <strong>0.80x mobile heading factor</strong> across viewports from <strong>375px to 1440px</strong> creates a refined eight-step system:</p>
+  <p><strong>Body</strong> sits at 16.0px (1.000rem), <strong>H4</strong> rises to 25.0px (1.563rem), <strong>H3</strong> reaches 31.3px (1.953rem), <strong>H2</strong> hits 39.1px (2.441rem), and <strong>H1</strong> scales to <strong>48.8px (3.052rem)</strong> on desktop while smoothly shrinking down to <strong>39.1px (2.441rem)</strong> on 375px phones via a single CSS rule: <code>clamp(2.441rem, 2.226rem + 0.917vw, 3.052rem)</code>. Zero extra media queries are needed to keep headlines readable on every device.</p>
+</section>
+
+<section>
+  <h2>Modular Typography Ratios Reference Matrix</h2>
+  <p>Select the scale ratio that matches your project's content density, screen space, and brand personality:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Scale Name</th>
+          <th scope="col">Ratio</th>
+          <th scope="col">H1 @ 16px Base</th>
+          <th scope="col">Best Design Context</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Major Second</td>
+          <td dir="ltr">1.125</td>
+          <td dir="ltr">28.8 px</td>
+          <td>Data-dense SaaS dashboards, analytics tables, and admin UI</td>
+        </tr>
+        <tr>
+          <td>Minor Third</td>
+          <td dir="ltr">1.200</td>
+          <td dir="ltr">39.8 px</td>
+          <td>Mobile-first sites, Arabic web portals, and documentation</td>
+        </tr>
+        <tr>
+          <td>Major Third</td>
+          <td dir="ltr">1.250</td>
+          <td dir="ltr">48.8 px</td>
+          <td>General marketing websites, blogs, and e-commerce storefronts</td>
+        </tr>
+        <tr>
+          <td>Perfect Fourth</td>
+          <td dir="ltr">1.333</td>
+          <td dir="ltr">67.3 px</td>
+          <td>Editorial magazines, portfolios, and creative agencies</td>
+        </tr>
+        <tr>
+          <td>Golden Ratio (&phi;)</td>
+          <td dir="ltr">1.618</td>
+          <td dir="ltr">177.5 px</td>
+          <td>High-drama luxury hero banners (pair with tighter mobile factor)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Typography System Mistakes and Pro Tips</h2>
+  <ul>
+    <li><strong>Using Golden Ratio Without a Mobile Clamp:</strong> A 1.618 ratio produces dramatic desktop titles that overflow mobile screens instantly; lower the <strong>Mobile Heading Scale Factor</strong> to 0.65x–0.70x and export fluid <code>clamp()</code> rules.</li>
+    <li><strong>Forgetting Bilingual Line-Height Differences:</strong> Arabic scripts (such as Cairo and IBM Plex Sans Arabic) have taller vertical profiles than Latin sans-serifs; increase line-height by +0.10 to +0.15 on Arabic pages.</li>
+    <li><strong>Completing Your Brand Design System:</strong> Pair exported typography tokens with accessible palette tokens from our <a href="/tools/brand-color-wcag-checker/">WCAG Contrast Checker</a>, print ink specs in our <a href="/tools/cmyk-rgb-hex-converter/">CMYK/RGB Converter</a>, and vector patterns in our <a href="/tools/svg-optimizer-pattern-generator/">SVG Pattern Studio</a> inside <a href="/graphic-design/">Graphic Design utilities</a>.</li>
+  </ul>
+  <p>Everything calculates locally in your browser; see our <a href="/about/">About Eyelysis</a> page.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>Which modular typography scale ratio is best for websites and blogs?</h3>
+  <p>Major Third (1.250) and Minor Third (1.200) are the most versatile ratios for blogs, SaaS apps, and bilingual websites—creating clear visual hierarchy without oversized mobile headlines. Golden Ratio (1.618) works best for bold editorial hero pages.</p>
+
+  <h3>Why should I use CSS clamp() instead of fixed pixel font sizes?</h3>
+  <p>CSS clamp(min, preferred, max) scales headings smoothly between mobile and desktop viewport widths using a single line of CSS without writing dozens of @media breakpoints, while preserving browser zoom accessibility when built with rem units.</p>
+
+  <h3>Why is 16px the recommended minimum body font size?</h3>
+  <p>16px (1rem) ensures comfortable reading distance on smartphones and desktops and prevents iOS Safari from auto-zooming form inputs. Using rem units relative to the root font size respects users who increase their browser default text size.</p>
+
+  <h3>How should line-height change between body text and large H1 headlines?</h3>
+  <p>Body paragraphs read best with generous line-height (1.55 to 1.75 in English, and 1.70 to 1.85 in Arabic for tall diacritics and ascenders). Large display headings (H1–H2) need tighter line-height (1.10 to 1.25) so multi-line titles hold together visually.</p>
+
+  <h3>Can I export the generated type scale directly into CSS or Tailwind?</h3>
+  <p>Yes. Click Copy Fluid CSS (:root) for ready-to-paste clamp() variables, Copy Static CSS (rem) for fixed scales, Copy JSON Tokens for Tailwind or Figma, or Export CSV and 1-page PDF for brand style guides.</p>
+</section>

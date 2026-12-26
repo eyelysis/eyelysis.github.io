@@ -1,0 +1,266 @@
+/* EYELYSIS Tool 08 — SQL Formatter & CSV-to-SQL / JSON Converter */
+.sqlx-app {
+  --sqlx-success: #34D399;
+  --sqlx-danger: #FCA5A5;
+  --sqlx-danger-bg: rgba(248, 113, 113, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+[data-theme="light"] .sqlx-app {
+  --sqlx-success: #065F46;
+  --sqlx-danger: #991B1B;
+  --sqlx-danger-bg: rgba(153, 27, 27, 0.09);
+}
+
+.sqlx-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.sqlx-presets,
+.sqlx-toolbar-actions,
+.sqlx-tabs,
+.sqlx-mode-btns,
+.sqlx-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sqlx-presets-label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+
+.sqlx-preset-btn,
+.sqlx-util-btn,
+.sqlx-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sqlx-preset-btn.is-active,
+.sqlx-tab.is-active {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  border-color: var(--accent-primary);
+}
+
+.sqlx-util-muted { color: var(--text-secondary); }
+
+.sqlx-alert {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-inline-start: 4px solid var(--sqlx-danger);
+  background: var(--sqlx-danger-bg);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.sqlx-panel[hidden] { display: none; }
+
+.sqlx-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  align-items: end;
+  margin-block-end: 14px;
+}
+
+.sqlx-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sqlx-field label { font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); }
+
+.sqlx-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input, var(--border-strong));
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.sqlx-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-block-end: 14px;
+}
+
+.sqlx-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.sqlx-check input { width: 18px; height: 18px; accent-color: var(--accent-primary); }
+
+.sqlx-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .sqlx-editor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.sqlx-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sqlx-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sqlx-mode-btn.is-active {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  border-color: var(--accent-primary);
+}
+
+.sqlx-mode-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.sqlx-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sqlx-upload-mini {
+  min-height: 36px;
+  padding: 6px 11px;
+  font-size: 0.8rem;
+}
+
+.sqlx-field[hidden],
+.sqlx-check[hidden] {
+  display: none;
+}
+
+.sqlx-label { font-size: 0.88rem; font-weight: 700; color: var(--text-primary); }
+
+.sqlx-code {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input, var(--border-strong));
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.sqlx-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.sqlx-stat {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sqlx-stat span { font-size: 0.78rem; color: var(--text-secondary); }
+.sqlx-stat strong { font-size: 1.18rem; font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; text-align: start; }
+
+.sqlx-export-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.sqlx-btn-primary,
+.sqlx-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sqlx-btn-primary { background: var(--accent-primary); color: var(--accent-contrast); border: 1px solid var(--accent-primary); }
+.sqlx-btn-secondary { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-strong); }
+.sqlx-btn-primary:disabled,
+.sqlx-btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.sqlx-preset-btn:focus-visible,
+.sqlx-util-btn:focus-visible,
+.sqlx-tab:focus-visible,
+.sqlx-btn-primary:focus-visible,
+.sqlx-btn-secondary:focus-visible,
+.sqlx-input:focus-visible,
+.sqlx-code:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.sqlx-feedback { min-height: 1.4em; font-size: 0.86rem; font-weight: 600; color: var(--sqlx-success); margin: 0; }
+
+@media print {
+  .sqlx-toolbar, .sqlx-tabs, .sqlx-controls, .sqlx-checks, .sqlx-export-bar { display: none !important; }
+  .sqlx-editor-grid { grid-template-columns: 1fr !important; }
+  .sqlx-card { break-inside: avoid; }
+}

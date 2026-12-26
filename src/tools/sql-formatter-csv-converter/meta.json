@@ -1,0 +1,169 @@
+{
+  "slug": "sql-formatter-csv-converter",
+  "category": "data-analytics",
+  "version": "1.1.0",
+  "titleEn": "SQL Query Formatter & CSV-to-SQL / JSON Converter | Eyelysis",
+  "titleAr": "منسق استعلامات SQL ومحول CSV إلى SQL وJSON | Eyelysis",
+  "h1En": "SQL Query Formatter & CSV-to-SQL / JSON Converter",
+  "h1Ar": "منسق استعلامات SQL ومحول CSV إلى SQL وJSON",
+  "descriptionEn": "Format and minify SQL queries cleanly, or convert CSV into CREATE TABLE, batched INSERT scripts, and JSON for PostgreSQL, MySQL, and T-SQL.",
+  "descriptionAr": "نسّق واضغط استعلامات SQL بوضوح، أو حوّل ملفات CSV تلقائياً إلى أوامر CREATE TABLE وINSERT المجمّعة وJSON لقواعد PostgreSQL وMySQL وSQL Server محلياً.",
+  "summaryEn": "Beautify or minify complex SQL queries with dialect-aware formatting, and transform CSV data into typed CREATE TABLE DDL, batched INSERT statements, or clean JSON 100% locally.",
+  "summaryAr": "نسّق أو اضغط استعلامات SQL المعقدة بأسلوب احترافي، وحوّل جداول CSV إلى أوامر CREATE TABLE وINSERT المجمّعة أو JSON منسق محلياً بالكامل داخل متصفحك.",
+  "keywordsEn": [
+    "SQL formatter online private",
+    "SQL beautifier and minifier",
+    "CSV to SQL INSERT generator",
+    "CSV to CREATE TABLE converter",
+    "CSV to JSON converter browser",
+    "PostgreSQL MySQL query formatter"
+  ],
+  "keywordsAr": [
+    "منسق استعلامات SQL",
+    "تجميل كود SQL",
+    "تحويل CSV إلى SQL INSERT",
+    "توليد CREATE TABLE من CSV",
+    "تحويل CSV إلى JSON",
+    "أداة قواعد بيانات محلية"
+  ],
+  "ogImage": "/assets/img/og/sql-formatter-csv-converter.png",
+  "thumbnail": "/assets/img/tools/sql-formatter-csv-converter.webp",
+  "relatedSlugs": [
+    "csv-cleaner-auditor",
+    "roas-ad-profit-calculator",
+    "sample-size-ab-test-calculator",
+    "profit-margin-breakeven-calculator"
+  ],
+  "faqEn": [
+    {
+      "q": "Which SQL dialects are supported by the formatter and CSV converter?",
+      "a": "The studio supports Standard ANSI SQL, PostgreSQL (double-quoted identifiers), MySQL (backtick identifiers), SQL Server T-SQL (square brackets), and SQLite, automatically adjusting identifier quoting and column types."
+    },
+    {
+      "q": "Does the SQL formatter modify text inside string literals or comments?",
+      "a": "No. The tokenizer isolates single-quoted string literals, quoted column identifiers, single-line (--) comments, and block (/* ... */) comments so keyword capitalization and line breaks never alter your actual query values."
+    },
+    {
+      "q": "How does CSV-to-SQL prevent broken quotes or syntax errors?",
+      "a": "Every single quote inside a CSV text cell is automatically escaped by doubling it ('' per ANSI SQL), empty cells convert cleanly to SQL NULL when enabled, and table/column names are sanitized for safe execution."
+    },
+    {
+      "q": "Why should I use Multi-Row Batch INSERT statements instead of single-row inserts?",
+      "a": "Batching 50 rows per INSERT statement drastically cuts network round-trips and transaction log overhead in PostgreSQL, MySQL, and SQLite, loading large datasets up to 10x faster than individual statements."
+    },
+    {
+      "q": "Are my SQL queries or CSV tables ever sent to a remote API?",
+      "a": "Never. Both the SQL tokenizer/formatter and the CSV-to-SQL/JSON generator run 100% client-side inside your browser with zero server calls."
+    }
+  ],
+  "faqAr": [
+    {
+      "q": "ما لهجات قواعد البيانات (SQL Dialects) التي تدعمها الأداة؟",
+      "a": "يدعم الاستوديو كلاً من ANSI SQL القياسية وPostgreSQL (تنصيص مزدوج للمعرّفات) وMySQL (علامات Backticks) وSQL Server T-SQL (أقواس مربعة) وSQLite مع ضبط تلقائي لأسماء الأعمدة وأنواع البيانات."
+    },
+    {
+      "q": "هل يغيّر منسق SQL النصوص الموجودة داخل علامات التنصيص أو التعليقات؟",
+      "a": "لا، يعزل المحلّل اللغوي السلاسل النصية المفردة ('...') وأسماء الأعمدة المحصورة وتعليقات السطر الواحد (--) والتعليقات المتعددة (/* ... */) بحيث لا يمسّ تنسيق الكلمات المفتاحية أي قيمة فعلية."
+    },
+    {
+      "q": "كيف يمنع محول CSV إلى SQL أخطاء علامات التنصيص في النصوص؟",
+      "a": "تُهرّب كل علامة تنصيص مفردة داخل خلايا النص تلقائياً بمضاعفتها ('') وفق معيار SQL القياسي، وتتحوّل الخلايا الفارغة إلى NULL عند تفعيل الخيار مع تنظيف أسماء الجداول والأعمدة."
+    },
+    {
+      "q": "لماذا يُفضّل استخدام جُمل INSERT المجمّعة متعددة الصفوف؟",
+      "a": "تجميع 50 صفاً في جملة INSERT واحدة يقلل بشكل كبير من عدد الطلبات وحمل سجل المعاملات في PostgreSQL وMySQL وSQLite، مما يسرّع إدخال البيانات الضخمة حتى 10 أضعاف."
+    },
+    {
+      "q": "هل تُرسل استعلامات SQL أو جداول CSV الخاصة بشركتي إلى أي خادم؟",
+      "a": "أبداً، يعمل منسق SQL ومحول CSV إلى SQL وJSON بالكامل داخل متصفحك دون أي اتصال بخوادم خارجية."
+    }
+  ],
+  "uiStrings": {
+    "en": {
+      "presetsLabel": "Sample Workloads",
+      "presetSql": "Analytics CTE & Join Query",
+      "presetCsv": "Orders CSV to SQL/JSON",
+      "btnLoadSample": "Load Sample",
+      "btnReset": "Clear",
+      "tabFormat": "SQL Formatter & Minifier",
+      "tabCsvSql": "CSV to SQL & JSON Converter",
+      "lblSqlIn": "Input SQL Query",
+      "lblSqlOut": "Formatted SQL Output",
+      "lblCase": "Keyword Case",
+      "caseUpper": "UPPERCASE",
+      "caseLower": "lowercase",
+      "lblIndent": "Indentation",
+      "ind2": "2 Spaces",
+      "ind4": "4 Spaces",
+      "indTab": "Tab",
+      "btnBeautify": "Format / Beautify",
+      "btnMinify": "Minify (One-Line)",
+      "lblCsvIn": "Input CSV Data (with Header Row)",
+      "lblTable": "SQL Table Name",
+      "lblDialect": "SQL Dialect",
+      "lblOutFmt": "Output Format",
+      "fmtSql": "SQL Script (DDL + INSERT)",
+      "fmtJson": "Formatted JSON Array",
+      "optCreate": "Include CREATE TABLE statement",
+      "optBatch": "Batch multi-row INSERT (50 rows)",
+      "optNull": "Convert empty cells to SQL NULL",
+      "lblConvOut": "Generated Output",
+      "statStmts": "Statements / Rows",
+      "statLines": "Output Lines",
+      "statChars": "Output Characters",
+      "btnCopy": "Copy Output",
+      "btnDownload": "Download File",
+      "fbCopied": "Output copied to clipboard.",
+      "fbCopyErr": "Clipboard blocked. Please copy manually.",
+      "fbDownloaded": "File downloaded successfully.",
+      "errEmpty": "Enter SQL or CSV content to generate output.",
+      "btnUploadCsv": "Upload CSV File",
+      "errCsvRows": "CSV input needs at least a header row and 1 data row.",
+      "errFileEmpty": "Uploaded file is empty or unreadable.",
+      "errFileLarge": "File exceeds 15 MB browser safety limit."
+    },
+    "ar": {
+      "presetsLabel": "أمثلة جاهزة",
+      "presetSql": "استعلام تحليلي CTE وJoin",
+      "presetCsv": "تحويل طلبات CSV إلى SQL/JSON",
+      "btnLoadSample": "تحميل مثال جاهز",
+      "btnReset": "مسح",
+      "tabFormat": "منسق وضغط SQL",
+      "tabCsvSql": "محول CSV إلى SQL وJSON",
+      "lblSqlIn": "استعلام SQL الأصلي",
+      "lblSqlOut": "استعلام SQL المنسق",
+      "lblCase": "حالة الكلمات المفتاحية",
+      "caseUpper": "أحرف كبيرة (UPPERCASE)",
+      "caseLower": "أحرف صغيرة (lowercase)",
+      "lblIndent": "المسافة البادئة",
+      "ind2": "مسافتان (2 Spaces)",
+      "ind4": "4 مسافات (4 Spaces)",
+      "indTab": "جدولة (Tab)",
+      "btnBeautify": "تنسيق وتجميل",
+      "btnMinify": "ضغط في سطر واحد",
+      "lblCsvIn": "بيانات CSV (الصف الأول أسماء الأعمدة)",
+      "lblTable": "اسم جدول SQL",
+      "lblDialect": "لهجة قاعدة البيانات",
+      "lblOutFmt": "صيغة المخرج",
+      "fmtSql": "سكربت SQL (CREATE + INSERT)",
+      "fmtJson": "مصفوفة JSON منسقة",
+      "optCreate": "تضمين أمر إنشاء الجدول CREATE TABLE",
+      "optBatch": "تجميع صفوف INSERT (50 صفاً في الأمر)",
+      "optNull": "تحويل الخلايا الفارغة إلى SQL NULL",
+      "lblConvOut": "الكود المُولّد",
+      "statStmts": "الأوامر / الصفوف",
+      "statLines": "عدد الأسطر",
+      "statChars": "عدد الأحرف",
+      "btnCopy": "نسخ النتيجة",
+      "btnDownload": "تنزيل الملف",
+      "fbCopied": "تم نسخ الكود إلى الحافظة.",
+      "fbCopyErr": "تعذّر النسخ التلقائي؛ يرجى النسخ يدوياً.",
+      "fbDownloaded": "تم تنزيل الملف بنجاح.",
+      "errEmpty": "أدخل كود SQL أو بيانات CSV أولاً.",
+      "btnUploadCsv": "رفع ملف CSV",
+      "errCsvRows": "يجب أن تحتوي بيانات CSV على صف عناوين وصف بيانات واحد على الأقل.",
+      "errFileEmpty": "الملف المرفوع فارغ أو تعذّرت قراءته.",
+      "errFileLarge": "يتجاوز حجم الملف حد الأمان في المتصفح (15 ميجابايت)."
+    }
+  }
+}

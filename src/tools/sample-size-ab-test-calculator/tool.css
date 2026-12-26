@@ -1,0 +1,285 @@
+/* EYELYSIS Tool 05 — Sample Size & A/B Test Significance Calculator */
+.ablab-app {
+  --ablab-success: #34D399;
+  --ablab-warn: #FCD34D;
+  --ablab-danger: #FCA5A5;
+  --ablab-success-bg: rgba(52, 211, 153, 0.10);
+  --ablab-warn-bg: rgba(251, 191, 36, 0.11);
+  --ablab-danger-bg: rgba(248, 113, 113, 0.11);
+  --ablab-neutral-bg: rgba(212, 170, 101, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+[data-theme="light"] .ablab-app {
+  --ablab-success: #065F46;
+  --ablab-warn: #78350F;
+  --ablab-danger: #991B1B;
+  --ablab-success-bg: rgba(6, 95, 70, 0.09);
+  --ablab-warn-bg: rgba(146, 64, 14, 0.10);
+  --ablab-danger-bg: rgba(153, 27, 27, 0.09);
+  --ablab-neutral-bg: rgba(130, 91, 29, 0.10);
+}
+
+.ablab-print-header { display: none; }
+
+.ablab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.ablab-presets,
+.ablab-toolbar-actions,
+.ablab-tabs,
+.ablab-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ablab-presets-label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+
+.ablab-preset-btn,
+.ablab-util-btn,
+.ablab-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ablab-preset-btn:hover,
+.ablab-util-btn:hover,
+.ablab-tab:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.ablab-preset-btn.is-active,
+.ablab-tab.is-active {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  border-color: var(--accent-primary);
+}
+
+.ablab-util-muted { color: var(--text-secondary); }
+
+.ablab-alert {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-inline-start: 4px solid var(--ablab-danger);
+  background: var(--ablab-danger-bg);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.ablab-srm-warn {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border-inline-start: 4px solid var(--ablab-warn);
+  background: var(--ablab-warn-bg);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.ablab-panel[hidden] { display: none; }
+
+.ablab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .ablab-grid { grid-template-columns: minmax(320px, 410px) minmax(0, 1fr); }
+}
+
+.ablab-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  min-width: 0;
+}
+
+.ablab-results { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.ablab-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 480px) {
+  .ablab-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ablab-field-full { grid-column: 1 / -1; }
+}
+
+.ablab-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ablab-field label { font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); }
+
+.ablab-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input, var(--border-strong));
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ablab-verdict-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+.ablab-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: var(--ablab-success-bg);
+  color: var(--ablab-success);
+  border: 1px solid currentColor;
+}
+
+.ablab-status.is-loss { background: var(--ablab-danger-bg); color: var(--ablab-danger); }
+.ablab-status.is-neutral { background: var(--ablab-warn-bg); color: var(--ablab-warn); }
+
+.ablab-kpi-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 520px) {
+  .ablab-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1120px) {
+  .ablab-kpi-3col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.ablab-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.ablab-kpi-featured { border-color: var(--border-strong); background: var(--bg-card); }
+.ablab-kpi-label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+
+.ablab-kpi-val {
+  font-size: 1.48rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.ablab-kpi-sm { font-size: 1.12rem; }
+.ablab-kpi-featured .ablab-kpi-val { color: var(--accent-primary); }
+.ablab-kpi-sub { font-size: 0.78rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+
+.ablab-subhead { font-size: 1rem; font-weight: 700; margin: 0 0 4px; color: var(--text-primary); }
+.ablab-subdesc { font-size: 0.84rem; color: var(--text-secondary); margin: 0 0 12px; }
+
+.ablab-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 480px;
+  font-size: 0.88rem;
+}
+
+.ablab-table th,
+.ablab-table td {
+  padding: 9px 11px;
+  text-align: start;
+  border-block-end: 1px solid var(--border-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.ablab-table th { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); background: var(--bg-primary); }
+.ablab-table tbody tr.is-baseline { background: var(--ablab-neutral-bg); font-weight: 700; }
+
+.ablab-svg-wrap { width: 100%; overflow-x: auto; }
+.ablab-ci-svg { width: 100%; height: auto; display: block; max-height: 115px; }
+
+.ablab-export-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.ablab-btn-primary,
+.ablab-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ablab-btn-primary { background: var(--accent-primary); color: var(--accent-contrast); border: 1px solid var(--accent-primary); }
+.ablab-btn-secondary { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-strong); }
+.ablab-btn-primary:disabled,
+.ablab-btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.ablab-preset-btn:focus-visible,
+.ablab-util-btn:focus-visible,
+.ablab-tab:focus-visible,
+.ablab-btn-primary:focus-visible,
+.ablab-btn-secondary:focus-visible,
+.ablab-input:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.ablab-feedback { min-height: 1.4em; font-size: 0.86rem; font-weight: 600; color: var(--ablab-success); margin: 0; }
+
+@media print {
+  .ablab-app { gap: 10px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ablab-print-header { display: block; padding-block-end: 8px; border-block-end: 2px solid var(--text-primary); }
+  .ablab-print-title { font-size: 1.14rem; font-weight: 800; margin: 0 0 2px; }
+  .ablab-print-meta { font-size: 0.78rem; color: var(--text-secondary); margin: 0 0 3px; }
+  .ablab-print-inputs { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); margin: 0; }
+  .ablab-toolbar, .ablab-tabs, .ablab-form, .ablab-export-bar { display: none !important; }
+  .ablab-grid { grid-template-columns: 1fr !important; gap: 10px !important; }
+  .ablab-card, .ablab-kpi { padding: 10px 12px !important; break-inside: avoid; }
+  .ablab-table { min-width: 0 !important; font-size: 0.8rem !important; }
+}
