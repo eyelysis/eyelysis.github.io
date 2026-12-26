@@ -1,0 +1,171 @@
+{
+  "slug": "image-compressor-format-converter",
+  "category": "graphic-design",
+  "version": "1.1.0",
+  "titleEn": "Private Image Compressor & WebP Converter | Eyelysis",
+  "titleAr": "ضاغط ومحول الصور المحلي (WebP / PNG / JPG) | Eyelysis",
+  "h1En": "Private Client-Side Image Compressor & Converter",
+  "h1Ar": "ضاغط ومحول الصور المحلي (WebP / PNG / JPG)",
+  "descriptionEn": "Compress, resize, and convert PNG, JPG, and WebP images 100% locally in your browser with zero server uploads. Instant savings metrics and batch downloads.",
+  "descriptionAr": "اضغط الصور وغيّر مقاساتها وحوّلها بين WebP وJPEG وPNG محلياً 100% داخل متصفحك بدون رفع أي ملف للإنترنت، مع معاينة فورية ونسبة التوفير.",
+  "summaryEn": "Shrink image weights, resize dimensions with aspect-ratio lock, and convert between WebP, JPEG, and PNG completely offline inside your browser—zero uploads, zero watermarks.",
+  "summaryAr": "قلّص حجم الصور وغيّر أبعادها مع الحفاظ على النسبة وحوّلها بين WebP وJPEG وPNG محلياً بالكامل داخل متصفحك دون رفع ملفاتك أو فقدان الخصوصية.",
+  "keywordsEn": [
+    "private image compressor",
+    "browser image converter WebP",
+    "compress images without uploading",
+    "PNG to WebP converter client side",
+    "bulk image resizer browser",
+    "Core Web Vitals image optimizer"
+  ],
+  "keywordsAr": [
+    "ضاغط صور بدون رفع",
+    "تحويل الصور إلى WebP",
+    "تقليل حجم الصور للمواقع",
+    "ضغط PNG و JPG محلياً",
+    "تغيير مقاس الصور في المتصفح",
+    "تحسين صور Core Web Vitals"
+  ],
+  "ogImage": "/assets/img/og/image-compressor-format-converter.png",
+  "thumbnail": "/assets/img/tools/image-compressor-format-converter.webp",
+  "relatedSlugs": [
+    "brand-color-wcag-checker",
+    "svg-optimizer-pattern-generator",
+    "social-carousel-safezone-studio",
+    "print-dpi-bleed-calculator"
+  ],
+  "faqEn": [
+    {
+      "q": "Are my images uploaded to any server during compression?",
+      "a": "No. Every compression, resize, and WebP/JPEG/PNG conversion runs 100% locally inside your browser using the native HTML5 Canvas API. Your client photos, documents, and design assets never leave your device."
+    },
+    {
+      "q": "Why should I convert PNG or JPEG images to WebP for websites?",
+      "a": "WebP typically delivers 25% to 65% smaller file sizes than equivalent JPEG or PNG files while preserving crisp visual detail and supporting transparency, directly improving Largest Contentful Paint (LCP) and Core Web Vitals."
+    },
+    {
+      "q": "What happens to transparent backgrounds when converting PNG to JPEG?",
+      "a": "JPEG does not support alpha transparency, so transparent pixels turn solid black by default in many converters. This tool lets you choose a clean Matte Background color (defaulting to white #FFFFFF) before encoding."
+    },
+    {
+      "q": "Why does the quality slider not shrink PNG output sizes?",
+      "a": "PNG is a lossless format where browser encoders ignore lossy quality ratios. To shrink a PNG substantially while keeping transparency, switch Target Format to WebP at 80%–85% quality or cap Maximum Width."
+    },
+    {
+      "q": "How many images can I compress at once?",
+      "a": "You can drop or select up to 10 images at a time (up to 25 MB each), adjust global format, quality, and max width live, compare before-and-after savings, and download files individually or sequentially."
+    }
+  ],
+  "faqAr": [
+    {
+      "q": "هل تُرفع صوري إلى أي خادم خارجي أثناء الضغط أو التحويل؟",
+      "a": "لا، تتم جميع عمليات الضغط وتغيير المقاس والتحويل إلى WebP أو JPEG أو PNG محلياً بنسبة 100% داخل متصفحك عبر واجهة HTML5 Canvas القياسية، فلا تغادر صورك أو ملفات عملائك جهازك إطلاقاً."
+    },
+    {
+      "q": "لماذا يُنصح بتحويل صور المواقع من PNG أو JPEG إلى صيغة WebP؟",
+      "a": "تقلّل صيغة WebP حجم الصور عادةً بنسبة 25% إلى 65% مقارنة بـ JPEG وPNG مع الحفاظ على حدة التفاصيل ودعم الشفافية، مما يسرّع مؤشر LCP ويحسّن أداء Core Web Vitals والسيو."
+    },
+    {
+      "q": "ماذا يحدث للخلفية الشفافة عند تحويل صورة PNG إلى JPEG؟",
+      "a": "لا تدعم صيغة JPEG الشفافية، لذلك تتحول المساحات الشفافة للأسود في كثير من الأدوات. تتيح لك هذه الأداة اختيار لون خلفية بديل نظيف (الأبيض #FFFFFF افتراضياً) قبل الحفظ."
+    },
+    {
+      "q": "لماذا لا يغيّر مؤشر الجودة حجم الملف عند اختيار صيغة PNG؟",
+      "a": "لأن PNG صيغة حفظ غير فاقدة للبيانات (Lossless) ولا تتأثر بنسبة الضغط الفاقد. لتقليل حجم صورة شفافة بقوة، حوّلها إلى صيغة WebP بجودة 80%–85% أو قلّل الحد الأقصى للعرض."
+    },
+    {
+      "q": "كم عدد الصور التي يمكنني ضغطها دفعة واحدة؟",
+      "a": "يمكنك سحب أو اختيار حتى 10 صور في الدفعة الواحدة (بحد أقصى 25 ميجابايت للصورة)، وضبط الصيغة والجودة والعرض الأقصى للجميع دفعة واحدة ثم تنزيل النتائج فوراً."
+    }
+  ],
+  "uiStrings": {
+    "en": {
+      "presetsLabel": "Sample Test Images",
+      "presetHero": "Web Hero (1600x900)",
+      "presetProduct": "Product Card (1200x1200)",
+      "btnLoadSample": "Load Sample Image",
+      "btnReset": "Clear Queue",
+      "dropTitle": "Drop images here or click to browse",
+      "dropSub": "PNG, JPG, WebP, GIF, BMP — up to 10 images (max 25 MB each). 100% local processing.",
+      "btnSelectFiles": "Select Images",
+      "lblFormat": "Target Format",
+      "fmtWebp": "WebP (Smallest for Web)",
+      "fmtJpeg": "JPEG (Universal Photos)",
+      "fmtPng": "PNG (Lossless / Transparency)",
+      "lblQuality": "Compression Quality",
+      "lblMaxWidth": "Max Width (px, optional)",
+      "maxWidthPh": "Keep original width",
+      "lblMatte": "JPEG Matte Background",
+      "statFiles": "Images Queued",
+      "statOriginal": "Original Total",
+      "statCompressed": "Compressed Total",
+      "statSaved": "Total Saved",
+      "btnReprocess": "Re-Apply Settings",
+      "btnDownloadAll": "Download All",
+      "colOrig": "Original",
+      "colOut": "Output",
+      "colSaved": "Saved",
+      "btnDownload": "Download",
+      "btnRemove": "Remove",
+      "emptyQueue": "No images queued yet. Drop your files above or click Load Sample Image to test compression immediately.",
+      "errUnsupported": "Skipped unsupported or empty file(s): {names}.",
+      "errTooLarge": "Skipped file(s) over 25 MB limit: {names}.",
+      "errMaxFiles": "Maximum 10 images per batch. Extra files were skipped.",
+      "pngHint": "Note: PNG is lossless; the quality slider applies to WebP and JPEG. Use Max Width or WebP for smaller files.",
+      "fbReady": "Processed {count} image(s) locally.",
+      "fbDownloaded": "Download started.",
+      "btnCompare": "Compare",
+      "cmpTitle": "Before / After Visual Comparison",
+      "cmpOriginal": "Original",
+      "cmpCompressed": "Compressed",
+      "cmpSliderLabel": "Drag slider to compare original and compressed image",
+      "cmpClose": "Close preview",
+      "errDecodeFailed": "Could not decode or encode file(s): {names}.",
+      "warnWebpFallback": "Note: Your browser does not support WebP encoding and automatically saved as PNG."
+    },
+    "ar": {
+      "presetsLabel": "صور تجريبية فورية",
+      "presetHero": "غلاف ويب (1600×900)",
+      "presetProduct": "صورة منتج (1200×1200)",
+      "btnLoadSample": "تحميل صورة تجريبية",
+      "btnReset": "مسح القائمة",
+      "dropTitle": "اسحب الصور وأفلتها هنا أو اضغط للاختيار",
+      "dropSub": "يدعم PNG وJPG وWebP وGIF — حتى 10 صور (بحد 25 ميجابايت للصورة). معالجة محلية 100%.",
+      "btnSelectFiles": "اختيار الصور",
+      "lblFormat": "الصيغة المستهدفة",
+      "fmtWebp": "WebP (الأصغر للويب)",
+      "fmtJpeg": "JPEG (للصور الفوتوغرافية)",
+      "fmtPng": "PNG (بدون فقدان / شفافية)",
+      "lblQuality": "جودة الضغط",
+      "lblMaxWidth": "أقصى عرض (بكسل، اختياري)",
+      "maxWidthPh": "الإبقاء على العرض الأصلي",
+      "lblMatte": "لون خلفية JPEG للشفافية",
+      "statFiles": "عدد الصور",
+      "statOriginal": "الحجم الأصلي",
+      "statCompressed": "الحجم بعد الضغط",
+      "statSaved": "إجمالي التوفير",
+      "btnReprocess": "تطبيق الإعدادات",
+      "btnDownloadAll": "تنزيل الكل",
+      "colOrig": "الأصلي",
+      "colOut": "الناتج",
+      "colSaved": "التوفير",
+      "btnDownload": "تنزيل",
+      "btnRemove": "إزالة",
+      "emptyQueue": "لا توجد صور بعد. اسحب صورك للأعلى أو اضغط «تحميل صورة تجريبية» لتجربة الضغط والتحويل فوراً.",
+      "errUnsupported": "تم تجاوز ملفات غير مدعومة أو فارغة: {names}.",
+      "errTooLarge": "تم تجاوز ملفات تتخطى حد 25 ميجابايت: {names}.",
+      "errMaxFiles": "الحد الأقصى 10 صور في الدفعة الواحدة؛ تم تجاوز الصور الإضافية.",
+      "pngHint": "ملاحظة: صيغة PNG غير فاقدة للبيانات؛ مؤشر الجودة يؤثر في WebP وJPEG فقط. استخدم WebP أو أقصى عرض لتقليل الحجم.",
+      "fbReady": "تمت معالجة {count} صورة محلياً بنجاح.",
+      "fbDownloaded": "بدأ تنزيل الملف.",
+      "btnCompare": "مقارنة",
+      "cmpTitle": "مقارنة بصرية قبل وبعد الضغط",
+      "cmpOriginal": "الأصلية",
+      "cmpCompressed": "المضغوطة",
+      "cmpSliderLabel": "اسحب المؤشر للمقارنة بين الصورة الأصلية والمضغوطة",
+      "cmpClose": "إغلاق المعاينة",
+      "errDecodeFailed": "تعذّر قراءة أو ترميز الملفات التالية: {names}.",
+      "warnWebpFallback": "ملاحظة: متصفحك لا يدعم ترميز WebP وتم الحفظ تلقائياً بصيغة PNG."
+    }
+  }
+}

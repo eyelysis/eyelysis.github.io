@@ -1,0 +1,97 @@
+<section>
+  <h2>How to Use the Private Image Compressor &amp; Converter</h2>
+  <p>Oversized hero banners and uncompressed PNG product photos are the single fastest way to degrade mobile speed and Google Core Web Vitals. Optimize your images privately in four steps:</p>
+  <ol>
+    <li><strong>Add Images or Load a Sample:</strong> Drag up to 10 PNG, JPG, WebP, or GIF images into the dropzone, click <strong>Select Images</strong>, or press <strong>Load Sample Image</strong> to benchmark live compression immediately without uploading files.</li>
+    <li><strong>Choose Target Format &amp; Quality:</strong> Select <strong>WebP</strong> for modern web pages, <strong>JPEG</strong> for universal photographic compatibility, or <strong>PNG</strong> for lossless graphics, then drag the <strong>Compression Quality</strong> slider (80%–85% hits the sweet spot for WebP and JPEG).</li>
+    <li><strong>Set Optional Max Width or Matte Color:</strong> Enter a <strong>Max Width (px)</strong> to downscale oversized camera exports proportionally while preserving aspect ratio, or choose a <strong>JPEG Matte Background</strong> to flatten PNG transparency cleanly.</li>
+    <li><strong>Inspect Savings &amp; Download:</strong> Review total kilobytes saved in the live stats bar and click <strong>Download</strong> on individual assets or <strong>Download All</strong>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How Browser-Local Canvas Compression Works</h2>
+  <p>Traditional online compressors transmit your files across third-party servers, raising privacy concerns for unreleased client designs, invoices, or product shoots. This tool executes entirely inside your browser's rendering engine using the native HTML5 Canvas API and Blob encoder:</p>
+  <div class="formula-box" dir="ltr">
+    Scaled Height = round(Original Height &times; (Max Width / Original Width))<br>
+    Output Bytes = canvas.toBlob(Target MIME, Quality [0.10 .. 1.00])<br>
+    Compression Savings (%) = ((Original Bytes &minus; Output Bytes) / Original Bytes) &times; 100
+  </div>
+  <p>When you drop an image, the browser decodes pixel data locally in RAM, scales dimensions cleanly onto an offscreen canvas, applies your chosen matte fill if exporting to JPEG, encodes the new binary file via native C++ codecs built into Chrome, Safari, Firefox, or Edge, and immediately releases temporary object URLs after download to keep mobile memory lean.</p>
+</section>
+
+<section>
+  <h2>Worked Real-World Example: E-Commerce Product Gallery</h2>
+  <p>Imagine launching a 10-image e-commerce product page where each photographer-delivered PNG measures <strong>2400&times;2400 pixels</strong> and weighs <strong>1.85 MB</strong>—an <strong>18.5 MB</strong> payload that stalls mobile shoppers on 4G connections and pushes Largest Contentful Paint (LCP) past 6 seconds.</p>
+  <p>Dropping those 10 images into the compressor, setting <strong>Max Width</strong> to <strong>1200 px</strong> (ideal for 2x retina cards displayed at 600 px), choosing <strong>WebP</strong>, and dialing <strong>Compression Quality</strong> to <strong>82%</strong> shrinks each file to roughly <strong>68 KB</strong>. Total page image weight falls from <strong>18.5 MB down to 680 KB</strong>—a <strong>96.3% reduction</strong> with virtually indistinguishable visual sharpness on desktop and mobile displays.</p>
+</section>
+
+<section>
+  <h2>Web Image Format &amp; Weight Budget Reference Table</h2>
+  <p>Match each asset type to the right format, quality setting, and file-size ceiling to pass Google PageSpeed Insights consistently:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Format</th>
+          <th scope="col">Compression Type</th>
+          <th scope="col">Transparency</th>
+          <th scope="col">Recommended Quality</th>
+          <th scope="col">Best Use Case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>WebP</strong></td>
+          <td>Lossy &amp; Lossless</td>
+          <td>Yes (Alpha)</td>
+          <td dir="ltr">78% &ndash; 85%</td>
+          <td>Default for blogs, hero banners, and e-commerce cards (&lt; 100 KB)</td>
+        </tr>
+        <tr>
+          <td><strong>JPEG</strong></td>
+          <td>Lossy</td>
+          <td>No (Matte fill)</td>
+          <td dir="ltr">75% &ndash; 85%</td>
+          <td>Email newsletters, legacy CMS platforms, and photographic print proofs</td>
+        </tr>
+        <tr>
+          <td><strong>PNG</strong></td>
+          <td>Lossless</td>
+          <td>Yes (Alpha)</td>
+          <td dir="ltr">Lossless</td>
+          <td>Crisp UI screenshots, Open Graph social cards, and logos with flat tones</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Common Image Optimization Mistakes and Pro Tips</h2>
+  <ul>
+    <li><strong>Uploading 4K Images for 600px Cards:</strong> Compressing a 4000px image without resizing wastes bandwidth on pixels users never see. Always pair WebP conversion with a sensible <strong>Max Width</strong> (such as 1200px or 1600px).</li>
+    <li><strong>Converting PNG to JPEG Without a Matte Background:</strong> Transparent logos and product cutouts turn ugly black if flattened naively. Pick a matching page surface color in <strong>JPEG Matte Background</strong> first.</li>
+    <li><strong>Over-Compressing Text &amp; UI Graphics:</strong> Dropping JPEG quality below 65% introduces fuzzy ringing around sharp letters and brand marks. Keep typography-heavy graphics at 82%+ WebP or lossless PNG.</li>
+    <li><strong>Pairing Visual Speed With Accessible Design:</strong> Before exporting final web banners, check headline contrast inside our <a href="/tools/brand-color-wcag-checker/">Brand Color &amp; WCAG Contrast Checker</a> or browse the <a href="/graphic-design/">Graphic Design hub</a>.</li>
+  </ul>
+  <p>Your files stay strictly on your device; read our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/about/">About Eyelysis</a> for full technical guarantees.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>Are my images uploaded to any server during compression?</h3>
+  <p>No. Every compression, resize, and WebP/JPEG/PNG conversion runs 100% locally inside your browser using the native HTML5 Canvas API. Your client photos, documents, and design assets never leave your device.</p>
+
+  <h3>Why should I convert PNG or JPEG images to WebP for websites?</h3>
+  <p>WebP typically delivers 25% to 65% smaller file sizes than equivalent JPEG or PNG files while preserving crisp visual detail and supporting transparency, directly improving Largest Contentful Paint (LCP) and Core Web Vitals.</p>
+
+  <h3>What happens to transparent backgrounds when converting PNG to JPEG?</h3>
+  <p>JPEG does not support alpha transparency, so transparent pixels turn solid black by default in many converters. This tool lets you choose a clean Matte Background color (defaulting to white #FFFFFF) before encoding.</p>
+
+  <h3>Why does the quality slider not shrink PNG output sizes?</h3>
+  <p>PNG is a lossless format where browser encoders ignore lossy quality ratios. To shrink a PNG substantially while keeping transparency, switch Target Format to WebP at 80%–85% quality or cap Maximum Width.</p>
+
+  <h3>How many images can I compress at once?</h3>
+  <p>You can drop or select up to 10 images at a time (up to 25 MB each), adjust global format, quality, and max width live, compare before-and-after savings, and download files individually or sequentially.</p>
+</section>

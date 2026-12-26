@@ -1,0 +1,112 @@
+<div class="imgc-app" id="imgc-app">
+  <div class="imgc-toolbar">
+    <div class="imgc-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="imgc-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="imgc-preset-btn" data-imgc-sample="hero">{{i18n.presetHero}}</button>
+      <button type="button" class="imgc-preset-btn" data-imgc-sample="product">{{i18n.presetProduct}}</button>
+    </div>
+    <div class="imgc-toolbar-actions">
+      <button type="button" class="imgc-util-btn" id="imgc-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="imgc-util-btn imgc-util-muted" id="imgc-clear">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="imgc-alert" id="imgc-alert" role="alert" hidden></div>
+
+  <!-- Dropzone (WCAG 4.1.2 clean: no nested interactive role=button wrapping button) -->
+  <div class="imgc-dropzone" id="imgc-dropzone">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    <p class="imgc-drop-title">{{i18n.dropTitle}}</p>
+    <p class="imgc-drop-sub">{{i18n.dropSub}}</p>
+    <button type="button" id="imgc-browse-btn" class="imgc-btn-primary imgc-browse-label">{{i18n.btnSelectFiles}}</button>
+    <label for="imgc-file-input" class="sr-only">{{i18n.btnSelectFiles}}</label>
+    <input type="file" id="imgc-file-input" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" multiple class="sr-only">
+  </div>
+
+  <!-- Controls Panel -->
+  <div class="imgc-controls-card">
+    <div class="imgc-controls-grid">
+      <div class="imgc-field">
+        <label for="imgc-format">{{i18n.lblFormat}}</label>
+        <select id="imgc-format" class="imgc-input">
+          <option value="image/webp">{{i18n.fmtWebp}}</option>
+          <option value="image/jpeg">{{i18n.fmtJpeg}}</option>
+          <option value="image/png">{{i18n.fmtPng}}</option>
+        </select>
+      </div>
+
+      <div class="imgc-field">
+        <label for="imgc-quality">{{i18n.lblQuality}}: <strong id="imgc-quality-val" dir="ltr">82%</strong></label>
+        <input type="range" id="imgc-quality" min="10" max="100" step="1" value="82" class="imgc-range">
+      </div>
+
+      <div class="imgc-field">
+        <label for="imgc-max-width">{{i18n.lblMaxWidth}}</label>
+        <input type="number" id="imgc-max-width" min="64" max="8000" step="10" placeholder="{{i18n.maxWidthPh}}" class="imgc-input" dir="ltr">
+      </div>
+
+      <div class="imgc-field" id="imgc-matte-wrap" hidden>
+        <label for="imgc-matte">{{i18n.lblMatte}}</label>
+        <input type="color" id="imgc-matte" value="#FFFFFF" class="imgc-color">
+      </div>
+    </div>
+    <p class="imgc-hint-note" id="imgc-png-hint" hidden>{{i18n.pngHint}}</p>
+  </div>
+
+  <!-- Aggregate Summary Strip -->
+  <div class="imgc-stats-strip" aria-live="polite">
+    <div class="imgc-stat"><span>{{i18n.statFiles}}</span><strong id="imgc-st-files" dir="ltr">0</strong></div>
+    <div class="imgc-stat"><span>{{i18n.statOriginal}}</span><strong id="imgc-st-orig" dir="ltr">0 KB</strong></div>
+    <div class="imgc-stat"><span>{{i18n.statCompressed}}</span><strong id="imgc-st-out" dir="ltr">0 KB</strong></div>
+    <div class="imgc-stat imgc-stat-accent"><span>{{i18n.statSaved}}</span><strong id="imgc-st-saved" dir="ltr">0%</strong></div>
+  </div>
+
+  <!-- Results List -->
+  <div class="imgc-queue" id="imgc-queue" aria-live="polite">
+    <p class="imgc-empty" id="imgc-empty">{{i18n.emptyQueue}}</p>
+  </div>
+
+  <!-- Action Bar -->
+  <div class="imgc-export-bar">
+    <div class="imgc-export-actions">
+      <button type="button" class="imgc-btn-primary" id="imgc-download-all" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>{{i18n.btnDownloadAll}}</span>
+      </button>
+      <button type="button" class="imgc-btn-secondary" id="imgc-reprocess" disabled>{{i18n.btnReprocess}}</button>
+    </div>
+    <p class="imgc-feedback" id="imgc-feedback" role="status" aria-live="polite"></p>
+  </div>
+
+  <!-- Competitive Upgrade: Interactive Before/After Comparison Modal -->
+  <div class="imgc-modal-backdrop" id="imgc-compare-modal" role="dialog" aria-modal="true" aria-labelledby="imgc-cmp-title" hidden>
+    <div class="imgc-modal-card">
+      <div class="imgc-modal-head">
+        <h2 id="imgc-cmp-title">{{i18n.cmpTitle}}</h2>
+        <button type="button" class="imgc-util-btn" id="imgc-cmp-close" aria-label="{{i18n.cmpClose}}">&times;</button>
+      </div>
+      <div class="imgc-cmp-stage" id="imgc-cmp-stage" dir="ltr">
+        <img id="imgc-cmp-after" class="imgc-cmp-img" alt="{{i18n.cmpCompressed}}" width="800" height="450">
+        <div class="imgc-cmp-before-wrap" id="imgc-cmp-before-wrap">
+          <img id="imgc-cmp-before" class="imgc-cmp-img" alt="{{i18n.cmpOriginal}}" width="800" height="450">
+        </div>
+        <span class="imgc-cmp-tag imgc-cmp-tag-l">{{i18n.cmpOriginal}}</span>
+        <span class="imgc-cmp-tag imgc-cmp-tag-r">{{i18n.cmpCompressed}}</span>
+      </div>
+      <div class="imgc-cmp-controls">
+        <label for="imgc-cmp-slider" class="sr-only">{{i18n.cmpSliderLabel}}</label>
+        <input type="range" id="imgc-cmp-slider" min="0" max="100" value="50" class="imgc-range">
+        <div class="imgc-cmp-foot">
+          <span class="imgc-cmp-meta" id="imgc-cmp-meta" dir="ltr"></span>
+          <button type="button" class="imgc-btn-primary" id="imgc-cmp-download">{{i18n.btnDownload}}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

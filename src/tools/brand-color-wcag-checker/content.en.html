@@ -1,0 +1,105 @@
+<section>
+  <h2>How to Use the Brand Palette &amp; WCAG Contrast Checker</h2>
+  <p>Accessible color systems protect readability across bright mobile screens, dark interfaces, and low-vision audiences while keeping brand design unmistakable. Validate your colors in four steps:</p>
+  <ol>
+    <li><strong>Pick Colors or a Preset:</strong> Click <strong>Eyelysis Obsidian &amp; Gold</strong>, <strong>Editorial Navy</strong>, <strong>Botanical Earth</strong>, or <strong>Load Sample</strong>, or enter any 6-digit HEX code for <strong>Foreground</strong> and <strong>Background Surface</strong>.</li>
+    <li><strong>Inspect WCAG 2.1 Grades &amp; Auto-Fix:</strong> Check live pass/fail status across <strong>AA Normal (4.5:1)</strong>, <strong>AA Large (3.0:1)</strong>, <strong>AAA Normal (7.0:1)</strong>, and <strong>UI / Border (3.0:1)</strong>. If a brand hue fails, click <strong>Auto-Fix to AA (4.5:1)</strong> to find the nearest compliant shade without losing your brand hue.</li>
+    <li><strong>Generate a 5-Color Harmony &amp; Matrix:</strong> Choose a <strong>Color Harmony Rule</strong> (Complementary, Analogous, Triadic, Monochromatic, or Split-Complementary) and review the <strong>5x5 Brand Palette WCAG Contrast Matrix</strong> to spot safe text-on-surface pairs immediately.</li>
+    <li><strong>Export Design Tokens:</strong> Click <strong>Copy CSS Variables</strong>, <strong>Copy JSON Tokens</strong>, <strong>Download SVG Swatch Card</strong>, or <strong>Print / Save PDF</strong>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>WCAG 2.1 Relative Luminance &amp; Contrast Formula</h2>
+  <p>Visual legibility depends on perceived luminance difference rather than raw RGB distance. WCAG 2.1 converts each 8-bit sRGB channel into linearized light intensity, weights green highest because human eyes are most sensitive to green wavelengths, and computes the exact contrast ratio between lighter (L1) and darker (L2) surfaces:</p>
+  <div class="formula-box" dir="ltr">
+    C_srgb = Channel_8bit / 255<br>
+    C_lin = C_srgb / 12.92  (if C_srgb &lt;= 0.03928)  else  ((C_srgb + 0.055) / 1.055)^2.4<br>
+    Relative Luminance (L) = 0.2126 &times; R_lin + 0.7152 &times; G_lin + 0.0722 &times; B_lin<br>
+    Contrast Ratio = (max(L1, L2) + 0.05) / (min(L1, L2) + 0.05)
+  </div>
+  <p>Contrast ratios range from <strong>1.00:1</strong> (identical colors) to <strong>21.00:1</strong> (pure black on pure white). Because yellow and light gold carry high relative luminance, they pass effortlessly on dark charcoal surfaces but require deepening to antique bronze on cream or white backgrounds.</p>
+</section>
+
+<section>
+  <h2>Worked Real-World Example: Dual-Theme Brand System</h2>
+  <p>Consider the official Eyelysis palette built around Obsidian (<code>#191C22</code>), Gold (<code>#D4AA65</code>), and Porcelain (<code>#F6F2E9</code>). In Dark Mode, placing <code>#D4AA65</code> text or icons over <code>#191C22</code> delivers a contrast ratio of <strong>7.91:1</strong>, passing both WCAG AA and AAA for normal text, large headlines, and UI controls.</p>
+  <p>When designers switch the same brand to Light Mode over Porcelain (<code>#F6F2E9</code>), reusing raw <code>#D4AA65</code> drops contrast to just <strong>1.93:1</strong>—failing every WCAG tier and making links unreadable outdoors. Clicking <strong>Auto-Fix to AA</strong> preserves the warm gold hue while shifting lightness down to antique gold (around <code>#825B1D</code>), restoring a crisp <strong>5.43:1</strong> ratio on Porcelain and <strong>6.06:1</strong> on white cards without compromising brand identity.</p>
+</section>
+
+<section>
+  <h2>WCAG 2.1 Accessibility Thresholds Reference Table</h2>
+  <p>Use this standard compliance matrix when approving typography, buttons, form borders, and brand guidelines for web and mobile applications:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">WCAG Criterion</th>
+          <th scope="col">Target Element</th>
+          <th scope="col">Level AA Minimum</th>
+          <th scope="col">Level AAA Target</th>
+          <th scope="col">Design Implication</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1.4.3 Contrast</td>
+          <td>Normal body text (&lt; 24px)</td>
+          <td dir="ltr">4.5:1</td>
+          <td dir="ltr">7.0:1</td>
+          <td>Applies to paragraphs, links, labels, and captions</td>
+        </tr>
+        <tr>
+          <td>1.4.3 Contrast</td>
+          <td>Large text (&gt;= 24px or 18.66px bold)</td>
+          <td dir="ltr">3.0:1</td>
+          <td dir="ltr">4.5:1</td>
+          <td>Applies to display headings and KPI numbers</td>
+        </tr>
+        <tr>
+          <td>1.4.11 Non-text</td>
+          <td>Inputs, buttons, icons, chart bars</td>
+          <td dir="ltr">3.0:1</td>
+          <td dir="ltr">4.5:1 (best)</td>
+          <td>Ensures form borders and focus states stay visible</td>
+        </tr>
+        <tr>
+          <td>2.4.7 Focus</td>
+          <td>Keyboard focus indicator ring</td>
+          <td dir="ltr">3.0:1</td>
+          <td dir="ltr">4.5:1</td>
+          <td>Required for accessible Tab navigation</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Common Color Accessibility Mistakes and Pro Tips</h2>
+  <ul>
+    <li><strong>Testing Only Primary Text:</strong> Placeholder text, secondary muted captions, disabled-looking input borders, and footer links fail accessibility audits more often than headlines. Always test secondary shades inside the 5x5 matrix.</li>
+    <li><strong>Using One Accent Color Across Both Themes:</strong> Bright saturated accents rarely pass 4.5:1 on both dark and light surfaces. Define separate dark-theme and light-theme accent tokens in CSS <code>:root</code>.</li>
+    <li><strong>Relying on Color Alone for Status:</strong> Pair green/red status colors with clear text labels ("PASS" / "FAIL") or icons so color-blind users never miss critical warnings.</li>
+    <li><strong>Preparing Optimized Brand Visuals:</strong> After exporting your palette tokens, optimize your web graphics privately with our <a href="/tools/image-compressor-format-converter/">Private Image Compressor</a> or explore the <a href="/graphic-design/">Graphic Design utilities hub</a>.</li>
+  </ul>
+  <p>All accessibility checks run locally in your browser; review our <a href="/about/">About Eyelysis</a> and <a href="/disclaimer/">Disclaimer</a> pages for technical notes.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <h3>What is the minimum WCAG 2.1 contrast ratio for normal body text?</h3>
+  <p>WCAG 2.1 Level AA requires a contrast ratio of at least 4.5:1 for normal body text (smaller than 18pt / 24px regular or 14pt / 18.66px bold). Level AAA raises the standard to 7.0:1 for enhanced readability.</p>
+
+  <h3>How is large text defined under WCAG accessibility rules?</h3>
+  <p>Large text is defined as 18pt (24px) or larger in regular weight, or 14pt (about 18.66px) and larger in bold weight. Large text requires a minimum ratio of 3.0:1 for Level AA and 4.5:1 for Level AAA.</p>
+
+  <h3>Do buttons, borders, and icons need contrast checks too?</h3>
+  <p>Yes. WCAG 2.1 Success Criterion 1.4.11 (Non-text Contrast) requires interactive UI components—such as input borders, focus rings, toggle states, and meaningful icons—to maintain at least a 3.0:1 contrast ratio against adjacent colors.</p>
+
+  <h3>How does the Auto-Fix Accessible Shade feature work?</h3>
+  <p>Keeping your chosen brand hue and saturation intact, the tool searches smoothly along the lightness axis until it finds the closest darker or lighter shade of your foreground color that clears the 4.5:1 AA threshold against your background.</p>
+
+  <h3>Can I export my generated brand palette into CSS or SVG?</h3>
+  <p>Yes. Click Copy CSS Variables for ready-to-paste :root tokens, Copy JSON for design-system tooling, Download SVG Swatch Card for client brand decks, or Print / Save PDF for a clean one-page brand spec sheet.</p>
+</section>

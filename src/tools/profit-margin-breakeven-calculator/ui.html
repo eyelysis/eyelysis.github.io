@@ -1,0 +1,213 @@
+<div class="pmbe-app" id="pmbe-app">
+  <div class="pmbe-print-header">
+    <p class="pmbe-print-title">{{i18n.printTitle}}</p>
+    <p class="pmbe-print-meta" id="pmbe-print-meta">{{i18n.printGen}}</p>
+    <p class="pmbe-print-inputs" id="pmbe-print-inputs"></p>
+  </div>
+
+  <div class="pmbe-toolbar">
+    <div class="pmbe-presets-group" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="pmbe-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="pmbe-preset-btn is-active" data-pmbe-preset="ecom" aria-pressed="true">{{i18n.presetEcom}}</button>
+      <button type="button" class="pmbe-preset-btn" data-pmbe-preset="saas" aria-pressed="false">{{i18n.presetSaas}}</button>
+      <button type="button" class="pmbe-preset-btn" data-pmbe-preset="cafe" aria-pressed="false">{{i18n.presetCafe}}</button>
+    </div>
+    <div class="pmbe-toolbar-actions">
+      <button type="button" class="pmbe-util-btn" id="pmbe-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="pmbe-util-btn pmbe-util-muted" id="pmbe-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="pmbe-mode-bar" role="group" aria-label="{{i18n.modeLabel}}">
+    <button type="button" class="pmbe-mode-btn is-active" data-pmbe-mode="price" aria-pressed="true">{{i18n.modeByPrice}}</button>
+    <button type="button" class="pmbe-mode-btn" data-pmbe-mode="target" aria-pressed="false">{{i18n.modeByTarget}}</button>
+  </div>
+
+  <div class="pmbe-alert" id="pmbe-alert" role="alert" hidden></div>
+
+  <div class="pmbe-grid">
+    <form class="pmbe-inputs" id="pmbe-form" novalidate>
+      <div class="pmbe-card">
+        <div class="pmbe-card-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <h2>{{i18n.sectionUnit}}</h2>
+        </div>
+        <div class="pmbe-fields">
+          <div class="pmbe-field">
+            <label for="pmbe-currency">{{i18n.lblCurrency}}</label>
+            <select id="pmbe-currency" class="pmbe-input">
+              <option value="USD">{{i18n.currUSD}}</option>
+              <option value="SAR">{{i18n.currSAR}}</option>
+              <option value="AED">{{i18n.currAED}}</option>
+              <option value="JOD">{{i18n.currJOD}}</option>
+              <option value="EGP">{{i18n.currEGP}}</option>
+              <option value="EUR">{{i18n.currEUR}}</option>
+              <option value="GBP">{{i18n.currGBP}}</option>
+            </select>
+          </div>
+          <div class="pmbe-field">
+            <label for="pmbe-unit-cost">{{i18n.lblUnitCost}}</label>
+            <input id="pmbe-unit-cost" type="number" inputmode="decimal" min="0" step="any" value="28" class="pmbe-input" dir="ltr">
+          </div>
+          <div class="pmbe-field" id="pmbe-price-wrap">
+            <label for="pmbe-sell-price">{{i18n.lblSellPrice}}</label>
+            <input id="pmbe-sell-price" type="number" inputmode="decimal" min="0" step="any" value="75" class="pmbe-input" dir="ltr">
+          </div>
+          <div class="pmbe-field" id="pmbe-target-margin-wrap" hidden>
+            <label for="pmbe-target-unit-margin">{{i18n.lblTargetUnitMargin}}</label>
+            <input id="pmbe-target-unit-margin" type="number" inputmode="decimal" min="1" max="95" step="0.5" value="50" class="pmbe-input" dir="ltr">
+          </div>
+          <div class="pmbe-field">
+            <label for="pmbe-var-pct">{{i18n.lblVarFeePct}}</label>
+            <input id="pmbe-var-pct" type="number" inputmode="decimal" min="0" max="98" step="0.1" value="3.5" class="pmbe-input" dir="ltr">
+          </div>
+          <div class="pmbe-field pmbe-field-full">
+            <label for="pmbe-var-flat">{{i18n.lblVarFeeFlat}}</label>
+            <input id="pmbe-var-flat" type="number" inputmode="decimal" min="0" step="0.1" value="5.5" class="pmbe-input" dir="ltr">
+          </div>
+        </div>
+      </div>
+
+      <div class="pmbe-card">
+        <div class="pmbe-card-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          <h2>{{i18n.sectionBreakEven}}</h2>
+        </div>
+        <div class="pmbe-fields">
+          <div class="pmbe-field">
+            <label for="pmbe-fixed">{{i18n.lblFixedCosts}}</label>
+            <input id="pmbe-fixed" type="number" inputmode="decimal" min="0" step="any" value="6500" class="pmbe-input" dir="ltr">
+          </div>
+          <div class="pmbe-field">
+            <label for="pmbe-units">{{i18n.lblMonthlyUnits}}</label>
+            <input id="pmbe-units" type="number" inputmode="decimal" min="0" step="1" value="320" class="pmbe-input" dir="ltr">
+          </div>
+          <div class="pmbe-field pmbe-field-full">
+            <label for="pmbe-target-profit">{{i18n.lblTargetProfit}}</label>
+            <input id="pmbe-target-profit" type="number" inputmode="decimal" min="0" step="any" value="8000" class="pmbe-input" dir="ltr">
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="pmbe-results" aria-live="polite">
+      <div class="pmbe-kpi-head">
+        <h2>{{i18n.kpiTitle}}</h2>
+        <span class="pmbe-status" id="pmbe-status">{{i18n.statusHealthy}}</span>
+      </div>
+
+      <div class="pmbe-kpi-grid">
+        <div class="pmbe-kpi pmbe-kpi-featured">
+          <span class="pmbe-kpi-label">{{i18n.kpiMargin}}</span>
+          <strong class="pmbe-kpi-val" id="pmbe-out-margin" dir="ltr">51.8%</strong>
+          <span class="pmbe-kpi-sub" id="pmbe-out-gross-sub">{{i18n.kpiGrossSub}}: 62.7%</span>
+        </div>
+        <div class="pmbe-kpi">
+          <span class="pmbe-kpi-label">{{i18n.kpiMarkup}}</span>
+          <strong class="pmbe-kpi-val" id="pmbe-out-markup" dir="ltr">167.9%</strong>
+          <span class="pmbe-kpi-sub" id="pmbe-out-unit-sub">{{i18n.kpiUnitProfitSub}}: $38.88</span>
+        </div>
+        <div class="pmbe-kpi">
+          <span class="pmbe-kpi-label">{{i18n.kpiBeUnits}}</span>
+          <strong class="pmbe-kpi-val" id="pmbe-out-be-units" dir="ltr">168</strong>
+          <span class="pmbe-kpi-sub" id="pmbe-out-be-rev-sub">{{i18n.kpiBeRevSub}}: $12,600.00</span>
+        </div>
+        <div class="pmbe-kpi pmbe-kpi-profit" id="pmbe-profit-card">
+          <span class="pmbe-kpi-label">{{i18n.kpiNetMonthly}}</span>
+          <strong class="pmbe-kpi-val" id="pmbe-out-monthly-profit" dir="ltr">$5,940.00</strong>
+          <span class="pmbe-kpi-sub" id="pmbe-out-monthly-rev-sub">{{i18n.kpiNetRevSub}}: $24,000.00</span>
+        </div>
+        <div class="pmbe-kpi">
+          <span class="pmbe-kpi-label">{{i18n.kpiSafety}}</span>
+          <strong class="pmbe-kpi-val" id="pmbe-out-safety" dir="ltr">47.7%</strong>
+          <span class="pmbe-kpi-sub">{{i18n.kpiSafetySub}}</span>
+        </div>
+        <div class="pmbe-kpi">
+          <span class="pmbe-kpi-label" id="pmbe-sixth-label">{{i18n.kpiTargetUnits}}</span>
+          <strong class="pmbe-kpi-val" id="pmbe-out-target-units" dir="ltr">373</strong>
+          <span class="pmbe-kpi-sub" id="pmbe-out-target-rev-sub">{{i18n.kpiTargetRevSub}}: $27,975.00</span>
+        </div>
+      </div>
+
+      <!-- Competitive Upgrade: Unit Breakdown & Break-Even Price Strip -->
+      <div class="pmbe-unit-strip">
+        <div class="pmbe-unit-item">
+          <span class="pmbe-unit-label">{{i18n.unitBePrice}}</span>
+          <strong class="pmbe-unit-val" id="pmbe-out-be-price" dir="ltr">$55.76</strong>
+        </div>
+        <div class="pmbe-unit-item">
+          <span class="pmbe-unit-label">{{i18n.unitTotalVar}}</span>
+          <strong class="pmbe-unit-val" id="pmbe-out-total-var" dir="ltr">$36.13</strong>
+        </div>
+        <div class="pmbe-unit-item">
+          <span class="pmbe-unit-label">{{i18n.unitGrossProfit}}</span>
+          <strong class="pmbe-unit-val" id="pmbe-out-gross-unit" dir="ltr">$47.00</strong>
+        </div>
+        <div class="pmbe-unit-item">
+          <span class="pmbe-unit-label">{{i18n.unitNetMargin}}</span>
+          <strong class="pmbe-unit-val" id="pmbe-out-net-margin" dir="ltr">24.8%</strong>
+        </div>
+      </div>
+
+      <div class="pmbe-card">
+        <div class="pmbe-chart-head">
+          <h3>{{i18n.chartTitle}}</h3>
+          <p>{{i18n.chartSub}}</p>
+        </div>
+        <div class="pmbe-legend">
+          <span class="pmbe-leg-item"><span class="pmbe-dot pmbe-dot-rev"></span>{{i18n.legendRev}}</span>
+          <span class="pmbe-leg-item"><span class="pmbe-dot pmbe-dot-cost"></span>{{i18n.legendCost}}</span>
+          <span class="pmbe-leg-item"><span class="pmbe-dot pmbe-dot-loss"></span>{{i18n.legendLoss}}</span>
+          <span class="pmbe-leg-item"><span class="pmbe-dot pmbe-dot-be"></span>{{i18n.legendProfit}}</span>
+        </div>
+        <div class="pmbe-svg-wrap" id="pmbe-chart-wrap" dir="ltr"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pmbe-card">
+    <div class="pmbe-chart-head">
+      <h3>{{i18n.matrixTitle}}</h3>
+      <p>{{i18n.matrixSub}}</p>
+    </div>
+    <div class="table-scroll">
+      <table class="pmbe-table">
+        <thead>
+          <tr>
+            <th scope="col">{{i18n.colScenario}}</th>
+            <th scope="col">{{i18n.colPrice}}</th>
+            <th scope="col">{{i18n.colMargin}}</th>
+            <th scope="col">{{i18n.colMarkup}}</th>
+            <th scope="col">{{i18n.colBeUnits}}</th>
+            <th scope="col">{{i18n.colMonthlyProfit}}</th>
+          </tr>
+        </thead>
+        <tbody id="pmbe-matrix-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="pmbe-export-bar">
+    <div class="pmbe-export-actions">
+      <button type="button" class="pmbe-btn-primary" id="pmbe-copy">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>{{i18n.btnCopy}}</span>
+      </button>
+      <button type="button" class="pmbe-btn-secondary" id="pmbe-csv">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>{{i18n.btnCsv}}</span>
+      </button>
+      <button type="button" class="pmbe-btn-secondary" id="pmbe-print">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>{{i18n.btnPrint}}</span>
+      </button>
+    </div>
+    <p class="pmbe-feedback" id="pmbe-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>

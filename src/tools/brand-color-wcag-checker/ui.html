@@ -1,0 +1,133 @@
+<div class="wcag-app" id="wcag-app">
+  <div class="wcag-print-header">
+    <p class="wcag-print-title">{{i18n.printTitle}}</p>
+    <p class="wcag-print-meta" id="wcag-print-meta">{{i18n.printGen}}</p>
+  </div>
+
+  <div class="wcag-toolbar">
+    <div class="wcag-presets" role="group" aria-label="{{i18n.presetsLabel}}">
+      <span class="wcag-presets-label">{{i18n.presetsLabel}}:</span>
+      <button type="button" class="wcag-preset-btn is-active" data-wcag-preset="eyelysis" aria-pressed="true">{{i18n.presetEyelysis}}</button>
+      <button type="button" class="wcag-preset-btn" data-wcag-preset="navy" aria-pressed="false">{{i18n.presetNavy}}</button>
+      <button type="button" class="wcag-preset-btn" data-wcag-preset="earth" aria-pressed="false">{{i18n.presetEarth}}</button>
+    </div>
+    <div class="wcag-toolbar-actions">
+      <button type="button" class="wcag-util-btn" id="wcag-load-sample">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>{{i18n.btnLoadSample}}</span>
+      </button>
+      <button type="button" class="wcag-util-btn wcag-util-muted" id="wcag-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>{{i18n.btnReset}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="wcag-alert" id="wcag-alert" role="alert" hidden></div>
+
+  <!-- Section 1: Contrast Pair Checker & Live Preview -->
+  <div class="wcag-pair-grid">
+    <div class="wcag-card">
+      <h2 class="wcag-card-title">{{i18n.sectionContrast}}</h2>
+      <div class="wcag-color-inputs">
+        <div class="wcag-field">
+          <label for="wcag-fg-hex">{{i18n.lblFg}}</label>
+          <div class="wcag-color-row">
+            <input type="color" id="wcag-fg-picker" value="#D4AA65" class="wcag-picker" aria-label="{{i18n.lblFg}}">
+            <input type="text" id="wcag-fg-hex" value="#D4AA65" maxlength="7" class="wcag-input" dir="ltr" spellcheck="false">
+          </div>
+          <span class="wcag-color-specs" id="wcag-fg-specs" dir="ltr">rgb(212, 170, 101) · hsl(37°, 56%, 61%)</span>
+        </div>
+        <div class="wcag-field">
+          <label for="wcag-bg-hex">{{i18n.lblBg}}</label>
+          <div class="wcag-color-row">
+            <input type="color" id="wcag-bg-picker" value="#191C22" class="wcag-picker" aria-label="{{i18n.lblBg}}">
+            <input type="text" id="wcag-bg-hex" value="#191C22" maxlength="7" class="wcag-input" dir="ltr" spellcheck="false">
+          </div>
+          <span class="wcag-color-specs" id="wcag-bg-specs" dir="ltr">rgb(25, 28, 34) · hsl(220°, 15%, 12%)</span>
+        </div>
+      </div>
+
+      <div class="wcag-pair-actions">
+        <button type="button" class="wcag-util-btn" id="wcag-swap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m7 16-4-4 4-4"/><path d="M3 12h18"/><path d="m17 8 4 4-4 4"/></svg>
+          <span>{{i18n.btnSwap}}</span>
+        </button>
+        <button type="button" class="wcag-btn-primary" id="wcag-autofix">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3-1.9 5.8L4.3 10.7l5.8 1.9L12 18.4l1.9-5.8 5.8-1.9-5.8-1.9Z"/></svg>
+          <span>{{i18n.btnAutoFix}}</span>
+        </button>
+        <button type="button" class="wcag-btn-secondary" id="wcag-autofix-aaa">
+          <span>{{i18n.btnAutoFixAaa}}</span>
+        </button>
+      </div>
+
+      <div class="wcag-score-box" aria-live="polite">
+        <div class="wcag-ratio-block">
+          <span class="wcag-ratio-label">{{i18n.ratioLabel}}</span>
+          <strong class="wcag-ratio-val" id="wcag-out-ratio" dir="ltr">7.91:1</strong>
+        </div>
+        <div class="wcag-badges-grid">
+          <div class="wcag-badge" id="wcag-b-aan"><span>{{i18n.badgeAaNormal}}</span><strong id="wcag-s-aan">{{i18n.passLabel}}</strong></div>
+          <div class="wcag-badge" id="wcag-b-aal"><span>{{i18n.badgeAaLarge}}</span><strong id="wcag-s-aal">{{i18n.passLabel}}</strong></div>
+          <div class="wcag-badge" id="wcag-b-aaan"><span>{{i18n.badgeAaaNormal}}</span><strong id="wcag-s-aaan">{{i18n.passLabel}}</strong></div>
+          <div class="wcag-badge" id="wcag-b-ui"><span>{{i18n.badgeUiComp}}</span><strong id="wcag-s-ui">{{i18n.passLabel}}</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Interactive Preview Surface -->
+    <div class="wcag-preview-card" id="wcag-preview-surface">
+      <p class="wcag-preview-h" id="wcag-preview-h">{{i18n.previewHeading}}</p>
+      <p class="wcag-preview-body" id="wcag-preview-body">{{i18n.previewBody}}</p>
+      <div class="wcag-preview-controls">
+        <span class="wcag-preview-btn" id="wcag-preview-btn">{{i18n.previewBtn}}</span>
+        <span class="wcag-preview-outline" id="wcag-preview-outline">AA / AAA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: 5-Color Brand Harmony Palette -->
+  <div class="wcag-card">
+    <div class="wcag-pal-head">
+      <div>
+        <h2 class="wcag-card-title">{{i18n.sectionPalette}}</h2>
+        <p class="wcag-pal-sub">{{i18n.clickToTest}}</p>
+      </div>
+      <div class="wcag-harm-wrap">
+        <label for="wcag-harmony">{{i18n.lblHarmony}}</label>
+        <select id="wcag-harmony" class="wcag-input">
+          <option value="complementary">{{i18n.harmComp}}</option>
+          <option value="analogous">{{i18n.harmAnalog}}</option>
+          <option value="triadic">{{i18n.harmTriad}}</option>
+          <option value="monochromatic">{{i18n.harmMono}}</option>
+          <option value="split">{{i18n.harmSplit}}</option>
+        </select>
+      </div>
+    </div>
+    <div class="wcag-swatches-grid" id="wcag-swatches-grid"></div>
+  </div>
+
+  <!-- Section 3: 5x5 Contrast Matrix -->
+  <div class="wcag-card">
+    <h3 class="wcag-card-title">{{i18n.matrixTitle}}</h3>
+    <p class="wcag-pal-sub">{{i18n.matrixSub}}</p>
+    <div class="table-scroll">
+      <table class="wcag-matrix-table">
+        <thead id="wcag-matrix-head"></thead>
+        <tbody id="wcag-matrix-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Export Bar -->
+  <div class="wcag-export-bar">
+    <div class="wcag-export-actions">
+      <button type="button" class="wcag-btn-primary" id="wcag-copy-css">{{i18n.btnCopyCss}}</button>
+      <button type="button" class="wcag-btn-secondary" id="wcag-copy-json">{{i18n.btnCopyJson}}</button>
+      <button type="button" class="wcag-btn-secondary" id="wcag-export-svg">{{i18n.btnExportSvg}}</button>
+      <button type="button" class="wcag-btn-secondary" id="wcag-print-pdf">{{i18n.btnPrintPdf}}</button>
+    </div>
+    <p class="wcag-feedback" id="wcag-feedback" role="status" aria-live="polite"></p>
+  </div>
+</div>
